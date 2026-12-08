@@ -8,11 +8,15 @@ Fill each item from a primary source before it is used in the paper (spec §8).
 | IANA codepoint SecP256r1MLKEM768 | 0x11EB (4587) | | iana.org | |
 | IANA codepoint SecP384r1MLKEM1024 | 0x11ED (4589) | | iana.org | |
 | OpenSSL 3.5 `*` key-share syntax in `-groups` | `*` marks a key share | | SSL_CTX_set1_curves.pod (openssl-3.5) | |
-| Probe toolchain versions | OpenSSL 3.5.x, OpenSSH ≥10, ssh-audit 3.9.0 | (paste `synthetic/digests.txt` probe line) | verify.sh | |
+| Probe toolchain versions | OpenSSL 3.5.x, OpenSSH ≥10, ssh-audit 3.9.0 | OpenSSL 3.5.10, OpenSSH 10.0, ssh-audit 3.9.0, tshark 4.4.19, ML-KEM yes | verify.sh (evidence/smoke-2026-12-08) | 2026-12-08 |
 
 ## Smoke-run findings
 
 (Record any row of SMOKE_TABLE that does not match. The table itself is never edited.)
+
+- 2026-12-08, MacBook Air (Apple Silicon), linux/arm64: **all 8 pre-registered predictions held**, and all 11 integration tests passed (98.95 s). libssl versions: bookworm 3.0.22-1~deb12u2, trixie 3.5.10-1~deb13u1, Alpine 3.21 3.3.7-r2, Alpine 3.23 3.5.10-r0. Evidence: `evidence/smoke-2026-12-08/`.
+- Not yet captured: the per-profile records (P2 HRR for Go 1.24, the s_client group cross-check). The integration tests assert but do not save records. Run `run_image` with `--out` on the smoke images next.
+- `digests.txt` shows "unknown" for most base images, because BuildKit does not leave build-arg bases as local tags. Fix in W2 by pulling each base explicitly before recording digests (review I4).
 
 ## Open review items (week-1 review, 8 Dec 2026)
 
