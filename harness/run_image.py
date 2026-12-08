@@ -23,6 +23,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def _harness_sha() -> str:
+    pinned = REPO / "HARNESS_COMMIT"  # written when the tree is copied without .git history
+    if pinned.exists():
+        return pinned.read_text().strip()
     r = subprocess.run(["git", "-C", str(REPO), "describe", "--always", "--dirty"], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else "unknown"
 
