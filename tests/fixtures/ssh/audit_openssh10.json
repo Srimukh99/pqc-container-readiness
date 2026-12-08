@@ -1,0 +1,1 @@
+{"banner": {"raw": "SSH-2.0-OpenSSH_10.0p2 Debian-7", "protocol": "2.0", "software": "OpenSSH_10.0p2"}, "kex": [{"algorithm": "mlkem768x25519-sha256"}, {"algorithm": "sntrup761x25519-sha512"}, {"algorithm": "sntrup761x25519-sha512@openssh.com"}, {"algorithm": "curve25519-sha256"}], "key": [{"algorithm": "ssh-ed25519"}]}

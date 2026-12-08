@@ -1,0 +1,5 @@
+OpenSSH_10.0p2 Debian-7, OpenSSL 3.5.1 1 Jul 2025
+debug1: Remote protocol version 2.0, remote software version OpenSSH_9.2p1 Debian-2+deb12u7
+debug1: SSH2_MSG_KEXINIT received
+debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
+debug1: kex: host key algorithm: ssh-ed25519

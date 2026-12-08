@@ -1,0 +1,10 @@
+[project]
+name = "pqc-container-readiness"
+version = "0.1.0"
+description = "Measure post-quantum key-exchange readiness of container images and score CBOM tools against live handshakes"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs Docker (run on the Mac)"]
+addopts = "-m 'not integration'"
