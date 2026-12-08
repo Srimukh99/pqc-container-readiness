@@ -27,7 +27,40 @@ def pct(k, n):
     return f"{k}/{n} = {100*p:.0f}% (95% CI {100*lo:.0f}–{100*hi:.0f}%)" if n else "0/0"
 
 
-def main(path):
+def agreement_block(ok, label_fn, title):
+    out = ["", f"## {title}", ""]
+    cm = Counter((label_fn(r), r["pq_by_default"]) for r in ok)
+    n = sum(v for (p, o), v in cm.items() if p is not None and o is not None)
+    agree = sum(v for (p, o), v in cm.items() if p is not None and p == o)
+    out += ["| Predicted \\ Observed | PQ | classical |", "|---|---|---|",
+            f"| PQ | {cm[(True, True)]} | {cm[(True, False)]} |",
+            f"| classical | {cm[(False, True)]} | {cm[(False, False)]} |",
+            f"| no prediction | {cm[(None, True)]} | {cm[(None, False)]} |", "",
+            f"Agreement where a prediction was made: {pct(agree, n)}."]
+    po = cm[(True, True)] + cm[(True, False)]; pc = cm[(False, True)] + cm[(False, False)]
+    oo = cm[(True, True)] + cm[(False, True)]; oc2 = cm[(True, False)] + cm[(False, False)]
+    if n:
+        pe = (po * oo + pc * oc2) / (n * n)
+        kappa = (agree / n - pe) / (1 - pe) if pe < 1 else float("nan")
+        out.append(f"Cohen's kappa: {kappa:.2f}.")
+    out += ["", "### Misses", ""]
+    for r in ok:
+        lab = label_fn(r)
+        if lab is not None and lab != r["pq_by_default"]:
+            out.append(f"- {r['image']}:{r['port']} predicted {lab}, observed {r['pq_by_default']}")
+    return out
+
+
+def load_v2(path):
+    v2 = {}
+    for line in open(path):
+        r = json.loads(line)
+        v2[(r["image"], r["protocol"])] = r
+    return v2
+
+
+def main(path, v2_path=None):
+    v2 = load_v2(v2_path) if v2_path else None
     latest = {}
     for line in open(path):
         r = json.loads(line)
@@ -81,28 +114,17 @@ def main(path):
         out.append(f"| {r['image']} | {r.get('stratum')} | {r['port']} | {r['protocol']} | {pred.get('label')} | {obs} | {p1} | "
                    f"{(tls.get('P2') or {}).get('hrr', '–')} | {g('P2')} | {r['platform']} | {(pred.get('reason') or '')[:70]} |")
 
-    # agreement
-    pairs = [((r.get("prediction") or {}).get(r["protocol"], {}).get("label"), r["pq_by_default"]) for r in ok]
-    cm = Counter(pairs)
-    n = sum(v for (p, o), v in cm.items() if p is not None and o is not None)
-    agree = sum(v for (p, o), v in cm.items() if p is not None and p == o)
-    out += ["", "## Pre-registered model vs handshakes", "",
-            "| Predicted \\ Observed | PQ | classical |", "|---|---|---|",
-            f"| PQ | {cm[(True, True)]} | {cm[(True, False)]} |",
-            f"| classical | {cm[(False, True)]} | {cm[(False, False)]} |",
-            f"| no prediction | {cm[(None, True)]} | {cm[(None, False)]} |", "",
-            f"Agreement where a prediction was made: {pct(agree, n)}."]
-    po = cm[(True, True)] + cm[(True, False)]; pc = cm[(False, True)] + cm[(False, False)]
-    oo = cm[(True, True)] + cm[(False, True)]; oc2 = cm[(True, False)] + cm[(False, False)]
-    if n:
-        pe = (po * oo + pc * oc2) / (n * n)
-        kappa = (agree / n - pe) / (1 - pe) if pe < 1 else float("nan")
-        out.append(f"Cohen's kappa: {kappa:.2f}.")
-    out += ["", "### Misses", ""]
-    for r in ok:
-        pred = (r.get("prediction") or {}).get(r["protocol"], {})
-        if pred.get("label") is not None and pred.get("label") != r["pq_by_default"]:
-            out.append(f"- {r['image']}:{r['port']} predicted {pred['label']} ({pred.get('reason')}), observed {r['pq_by_default']}")
+    # agreement: pre-registered (locked) predictions, then optional post-hoc v2
+    def label_v1(r):
+        return (r.get("prediction") or {}).get(r["protocol"], {}).get("label")
+    out += agreement_block(ok, label_v1, "Pre-registered model (locked v1) vs handshakes")
+    if v2:
+        def label_v2(r):
+            return (v2.get((r["image"], r["protocol"])) or {}).get("label")
+        out += agreement_block(ok, label_v2, "Post-hoc second pass (v2; NOT pre-registered) vs handshakes")
+        flips = [r for r in ok if label_v1(r) != label_v2(r)]
+        out += ["", "### Changes v1 -> v2", ""]
+        out += [f"- {r['image']}:{r['port']} v1={label_v1(r)} v2={label_v2(r)} observed={r['pq_by_default']}" for r in flips]
 
     out += ["", "## Capable but not serving TLS (plaintext listeners with a PQ-capable stack predicted)", ""]
     for img, rs in sorted(by_image.items()):
@@ -120,4 +142,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
