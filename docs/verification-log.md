@@ -27,3 +27,9 @@ Fill each item from a primary source before it is used in the paper (spec §8).
 - **Pin base images and the apt snapshot (review I4).** After the first `synthetic/build.sh` run, copy the digests from `synthetic/digests.txt` into every `FROM image@sha256:...` line, and pin `snapshot.debian.org` in the probe Dockerfile. Do this before any data is used in the paper (W2, at the pre-registration tag).
 - **Keep pcaps (review M5).** Not yet kept. The s_client output is stored in each record (`client_log`). Mount a results directory for pcaps before the corpus run.
 - **Cross-check groups on the first real run (review I1).** Compare the group in the capture with the s_client `client_log` (OpenSSL 3.5 `-brief` prints the negotiated group) and record any mismatch here.
+
+## 2026-12-08 Java hybrid TLS (corrects spec assumption "JDK 27 only")
+- JEP 527 (hybrid key exchange for TLS 1.3, X25519MLKEM768 first in default named groups) targets JDK 27.
+- Oracle's JDK 25.0.5 release notes list "Post-Quantum Hybrid Key Exchange for TLS 1.3" (JDK-8314323), enabled by default and most preferred (https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html, retrieved 2026-12-08).
+- Matches the corpus run: eclipse-temurin:25 (25.0.5.1) observed PQ; eclipse-temurin:21 (21.0.13.1) classical.
+- Locked v1 predictor said classical for Temurin 25 (wrong fact). predict_v2 adds the 25.0.5 rule and is labelled post-hoc.

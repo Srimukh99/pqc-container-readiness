@@ -294,7 +294,17 @@ def _openssl_layer(version: str | None, groups: str | None) -> tuple[bool | None
     return (capable and _list_has_hybrid(groups)), f"OpenSSL {version}; Groups={groups}"
 
 
-def predict(facts: Facts, entrypoint: list[str]) -> dict:
+def _java_hybrid(v: str | None, corrected: bool) -> bool | None:
+    """JEP 527 hybrid TLS: JDK 27; corrected (post-hoc) rule adds the 25.0.5 backport (Oracle 25.0.5 release notes)."""
+    if not v:
+        return None
+    k = _vkey(v)
+    if k >= (27,):
+        return True
+    return bool(corrected and k[:1] == (25,) and len(k) > 2 and k[2] >= 5)
+
+
+def predict(facts: Facts, entrypoint: list[str], _java_corrected: bool = False) -> dict:
     """Return {'tls': (label, reason), 'ssh': (label, reason)} per spec 6.1 layers."""
     cmd = " ".join(entrypoint).lower()
     groups, gsrc = openssl_groups(facts.configs)
@@ -312,7 +322,7 @@ def predict(facts: Facts, entrypoint: list[str]) -> dict:
         tls = (_vkey(v) >= (3, 5), f"Node bundled OpenSSL {v}")
     elif "java" in cmd or ("catalina" in cmd) or (facts.java_versions and not facts.system_openssl):
         v = next(iter(facts.java_versions.values()), None)
-        tls = ((_vkey(v) >= (27,)) if v else None, f"Java JSSE {v} (hybrid only from JDK 27)")
+        tls = (_java_hybrid(v, _java_corrected), f"Java JSSE {v} (hybrid from JDK 27; 25.0.5+ backport in v2)")
     else:
         tls = _openssl_layer(facts.system_openssl, groups)
         if gsrc:
@@ -347,4 +357,4 @@ def predict_v2(facts: Facts, entrypoint: list[str]) -> dict:
     """Post-hoc second pass (NOT pre-registered): same model as predict(), with continuation lines joined.
     Pair with analyze_tar(..., follow_links=True) for the symlink and Go-binary fixes."""
     joined = Facts(**{**asdict(facts), "configs": {p: join_continuations(t) for p, t in facts.configs.items()}})
-    return predict(joined, entrypoint)
+    return predict(joined, entrypoint, _java_corrected=True)

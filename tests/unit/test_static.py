@@ -196,3 +196,11 @@ def test_go_binary_outside_bin():
     t = tar_with_links({"server": gobin("go1.24.3")}, {})
     assert analyze_tar(io.BytesIO(t.getvalue())).go_binaries == {}
     assert analyze_tar(t, follow_links=True).go_binaries == {"server": "1.24.3"}
+
+
+def test_java_25_05_backport_only_in_v2():
+    f = Facts(java_versions={"opt/java/openjdk": "25.0.5.1"})
+    assert predict(f, ["java"])["tls"][0] is False
+    assert predict_v2(f, ["java"])["tls"][0] is True
+    assert predict_v2(Facts(java_versions={"o": "25.0.4"}), ["java"])["tls"][0] is False
+    assert predict_v2(Facts(java_versions={"o": "21.0.13.1"}), ["java"])["tls"][0] is False
