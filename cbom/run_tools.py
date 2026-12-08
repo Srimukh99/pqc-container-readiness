@@ -73,6 +73,8 @@ def main() -> None:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     meta: dict = {}
+    subprocess.run("docker ps -q --filter ancestor=ghcr.io/cyclonedx/cdxgen:latest | xargs -r docker kill",
+                   shell=True, capture_output=True)
     cdx = ensure_tools(meta)
     (out / "tools.json").write_text(json.dumps(meta, indent=1))
     for image, want_id in measured_images(Path(a.corpus)).items():
@@ -95,21 +97,31 @@ def main() -> None:
         got_id = sh(["docker", "image", "inspect", "--format", "{{.Id}}", image], 30)[1].strip()
         (out / f"{safe}.meta.json").write_text(json.dumps({"image": image, "image_id": got_id,
                                                            "scan_image_id": want_id, "platform": platform}))
+        tar_path = out / f"{safe}.image.tar"
+        sh(["docker", "save", "-o", str(tar_path), image], 600)
         jobs = {
             "theia-stock": ["docker", "run", "--rm", *SOCK, THEIA_STOCK[0], "image", image],
             "theia-pr": ["docker", "run", "--rm", *SOCK, THEIA_PR[0], "image", image],
-            "cdxgen": ["docker", "run", "--rm", *SOCK, "-e", "DOCKER_HOST=unix:///var/run/docker.sock", cdx,
-                       "-t", "docker", "--include-crypto", "--spec-version", "1.6", "-o", "/dev/stdout", image],
         }
+        # cdxgen: scan the saved tar (no registry lookups), write to a file, short timeout, two project types
+        for ptype in ("docker", "oci"):
+            jobs[f"cdxgen-{ptype}"] = ["docker", "run", "--rm", "-v", f"{out.resolve()}:/work", cdx, "-t", ptype,
+                                      "--include-crypto", "--spec-version", "1.6", "-o", f"/work/{safe}.cdxgen-{ptype}.out",
+                                      f"/work/{tar_path.name}"]
         for tool, cmd in jobs.items():
             dest = out / f"{safe}.{tool}.json"
-            if dest.exists():
+            if dest.exists() and dest.stat().st_size > 0:
                 continue
             t0 = time.time()
-            rc, so, se = sh(cmd, a.timeout)
+            rc, so, se = sh(cmd, 240 if tool.startswith("cdxgen") else a.timeout)
+            produced = out / f"{safe}.{tool}.out"
+            if produced.exists():
+                so = produced.read_text()
+                produced.unlink()
             dest.write_text(so)
             (out / f"{safe}.{tool}.log").write_text(f"rc={rc} seconds={time.time() - t0:.0f}\n{se[-2000:]}")
             print(f"[{tool}] {image} rc={rc} bytes={len(so)} {time.time() - t0:.0f}s", flush=True)
+        tar_path.unlink(missing_ok=True)
         if not image.startswith("pqcr-syn/"):
             subprocess.run(["docker", "image", "rm", image], capture_output=True)
     print("cbom run complete", flush=True)
