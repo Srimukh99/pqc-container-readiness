@@ -105,15 +105,22 @@ def main() -> None:
         print(f"[{i}/{len(rows)}] {image} ({row['stratum']}, {cond})", flush=True)
         run_args = expand_run_args(row["run_args"], certs)
         meta = {"stratum": row["stratum"], "software": row["software"], "corpus_notes": row["notes"]}
+        platform = a.platform
         try:
-            d.pull_if_missing(image, a.platform)
+            try:
+                d.pull_if_missing(image, platform)
+            except d.DockerError as e:
+                if "no matching manifest" not in str(e):
+                    raise
+                platform = "linux/amd64"  # no arm64 build: run emulated (recorded in each record)
+                d.pull_if_missing(image, platform)
             ep = entrypoint_of(image, run_args)
-            facts = static_facts(image, a.platform)
+            facts = static_facts(image, platform)
             pred = predict(facts, ep)
             meta.update(static=facts.to_dict(), entrypoint=ep,
                         prediction={k: {"label": v[0], "reason": v[1]} for k, v in pred.items()})
             slow = row["software"] in SLOW_START or cond == "C1-runtime"
-            recs = run_image(image, platform=a.platform, condition=cond, probe_image=a.probe_image,
+            recs = run_image(image, platform=platform, condition=cond, probe_image=a.probe_image,
                              extra_run_args=run_args, start_timeout_s=120 if slow else 45)
             lines = [{**json.loads(r.to_json()), **meta} for r in recs]
         except Exception as e:  # record and continue; never stop the batch for one image

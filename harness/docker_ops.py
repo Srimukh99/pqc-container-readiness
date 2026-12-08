@@ -45,8 +45,9 @@ def exposed_ports(image: str) -> list[int]:
 
 def run_target(image: str, platform: str, network: str, extra_args: list[str]) -> str:
     """Start the target detached with no published ports. extra_args: run flags, then '--', then the command."""
+    # extra_args = docker run flags, optionally followed by '--' and a command override
     flags, cmd = (extra_args[: extra_args.index("--")], extra_args[extra_args.index("--") + 1:]) \
-        if "--" in extra_args else ([], list(extra_args))
+        if "--" in extra_args else (list(extra_args), [])
     return _docker(
         "run", "-d", "--platform", platform, "--network", network, "--network-alias", TARGET_ALIAS,
         "--cap-drop", "ALL", "--cap-add", "CHOWN", "--cap-add", "SETUID", "--cap-add", "SETGID",

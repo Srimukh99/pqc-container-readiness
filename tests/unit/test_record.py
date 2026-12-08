@@ -52,3 +52,12 @@ def test_discovery_targets_alias():
 def test_pq_by_default_none_without_server_hello():
     nohello = TlsObservation(None, False, None, 40, True, "server_alert")
     assert classify_pq_by_default(rec(tls={"P1": nohello})) is None
+
+
+def test_run_target_splits_flags_and_command(monkeypatch):
+    from harness import docker_ops
+    seen = {}
+    monkeypatch.setattr(docker_ops, "_docker", lambda *a, **k: seen.setdefault("args", a) and "cid")
+    docker_ops.run_target("img", "linux/arm64", "net", ["-e", "A=1"])
+    args = seen["args"]
+    assert args[args.index("img") - 2:args.index("img")] == ("-e", "A=1") and args[-1] == "img"
