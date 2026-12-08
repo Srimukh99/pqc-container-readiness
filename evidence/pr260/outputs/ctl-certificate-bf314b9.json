@@ -1,0 +1,186 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:e755dc78-7257-40d3-9f44-28dcef2fa8f3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T08:36:40-06:00",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "b4f6b052-ecef-4469-8e0c-eb57cc876b54",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "8ce7cba4-5483-453c-bc00-e2e9e6ae85e5",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "b3d7f506-5d3c-4291-921e-7cb9f87dfcb1",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "e9c57075-be31-46d9-ae3b-648664f9d356",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d25174be-ab1e-485d-83f6-b9da353afd9b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "e9c57075-be31-46d9-ae3b-648664f9d356",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA51++lv+zQLGFvUryv4zwmN0JaS+ZTbYjffTldoQ/x5NT0ht+K8HvRshQi/+GIpHB051rpL4sytfyAxoYuPNhZZY3nFh+VMTJRxvMsVBvWobPOqTY3LMlGnwwK8lwt6HBbRpOL3tpADmrRpapVexB9qyotLeY5zF3VdrLTHorVDUhbPPosg0CuFd0+p/4V6cTvFV7AcBe73f+PoncgHAtWMFCogfjwG1L6aLfoSfDmjNauYtwlxBRG1AqyS4f6AtrKznYa+0ZOGCuqM/j8NzUE71WQQcn84hNh+mER1nUQ1XDn1odi9M+NgubQq9tywwK2sv/XbjmCpfnCynb7+MphwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "1042c44f-ba77-44bd-8a74-f9e6727e6440",
+      "type": "cryptographic-asset",
+      "name": "Linagora CA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cert.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Linagora CA",
+          "issuerName": "Linagora CA",
+          "notValidBefore": "2015-09-14T08:50:19Z",
+          "notValidAfter": "2025-09-11T08:50:19Z",
+          "signatureAlgorithmRef": "b3d7f506-5d3c-4291-921e-7cb9f87dfcb1",
+          "subjectPublicKeyRef": "d25174be-ab1e-485d-83f6-b9da353afd9b",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "b3d7f506-5d3c-4291-921e-7cb9f87dfcb1",
+      "dependsOn": [
+        "b4f6b052-ecef-4469-8e0c-eb57cc876b54",
+        "8ce7cba4-5483-453c-bc00-e2e9e6ae85e5"
+      ]
+    }
+  ]
+}

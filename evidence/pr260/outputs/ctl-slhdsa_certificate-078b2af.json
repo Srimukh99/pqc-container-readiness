@@ -1,0 +1,135 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ea4fbab6-abb0-4e36-b9a3-7565e5f8719c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T08:36:41-06:00",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "cae960d0-02af-4ad3-aced-1ac9d1085097",
+      "type": "cryptographic-asset",
+      "name": "SLH-DSA-SHA2-128s",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slhdsa_sha2_128s.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "128s",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ]
+        },
+        "oid": "2.16.840.1.101.3.4.3.20"
+      }
+    },
+    {
+      "bom-ref": "3503143a-67fd-4d24-b5ab-56a840815369",
+      "type": "cryptographic-asset",
+      "name": "SLH-DSA-SHA2-128s",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slhdsa_sha2_128s.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "128s",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ]
+        },
+        "oid": "2.16.840.1.101.3.4.3.20"
+      }
+    },
+    {
+      "bom-ref": "ab69fcc6-5e85-4d96-88df-e7c4f40ff3b7",
+      "type": "cryptographic-asset",
+      "name": "SLH-DSA-SHA2-128s",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slhdsa_sha2_128s.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "3503143a-67fd-4d24-b5ab-56a840815369",
+          "value": "MDAwCwYJYIZIAWUDBAMUAyEAK4EJ7Hd8qk4fAkzPz5SX2ZGAUJKA9CVq8rB6+AKJtJQ=",
+          "size": 256,
+          "format": "DER"
+        },
+        "oid": "2.16.840.1.101.3.4.3.20"
+      }
+    },
+    {
+      "bom-ref": "3e960721-54ad-491f-9977-ffb8d34a4e00",
+      "type": "cryptographic-asset",
+      "name": "O=Bogus SLH-DSA-SHA2-128s CA,L=Paris,C=FR",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slhdsa_sha2_128s.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=Bogus SLH-DSA-SHA2-128s CA,L=Paris,C=FR",
+          "issuerName": "O=Bogus SLH-DSA-SHA2-128s CA,L=Paris,C=FR",
+          "notValidBefore": "2024-10-16T13:42:12Z",
+          "notValidAfter": "2034-10-14T13:42:12Z",
+          "signatureAlgorithmRef": "cae960d0-02af-4ad3-aced-1ac9d1085097",
+          "subjectPublicKeyRef": "ab69fcc6-5e85-4d96-88df-e7c4f40ff3b7",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    }
+  ]
+}
