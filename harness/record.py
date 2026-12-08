@@ -9,21 +9,26 @@ from harness.probes.tls import HYBRID_GROUPS, TlsObservation
 
 AMD64_TIMEOUT_FACTOR = 3
 
+# status values
+OK, NO_LISTENER, EXITED, NO_TLS, NO_TLS13, TIMEOUT, ERROR = (
+    "ok", "no_listener", "exited", "no_tls_handshake", "no_tls13", "timeout", "error")
+
 
 @dataclass
 class EndpointRecord:
     image: str
-    digest: str | None
+    digest: str | None       # registry index digest (RepoDigests), if pulled from a registry
     platform: str
     condition: str
     port: int
-    protocol: str  # "tls" | "ssh" | "unknown"
-    status: str    # "ok" | "no_listener" | "exited" | "no_tls_handshake" | "timeout"
+    protocol: str            # "tls" | "ssh" | "unknown"
+    status: str
+    image_id: str = ""       # local per-platform image ID
     tls: dict[str, TlsObservation] | None = None
     ssh_kex: str | None = None
     ssh_audit: SshAudit | None = None
     pq_by_default: bool | None = None
-    probe_image: str = ""
+    probe_image: str = ""    # tag@image-id of the probe toolchain
     started_at: str = ""
     harness_sha: str = ""
     notes: list[str] = field(default_factory=list)
@@ -42,11 +47,15 @@ class EndpointRecord:
 
 
 def classify_pq_by_default(rec: EndpointRecord) -> bool | None:
-    """Headline label (spec 9.1): P1 selects a hybrid group for TLS; negotiated KEX is PQ for SSH."""
-    if rec.status != "ok":
+    """Headline label (spec 9.1). TLS: P1 completes and its ServerHello selects a hybrid group.
+    SSH: the negotiated KEX is post-quantum. None when the outcome is unknown."""
+    if rec.status != OK:
         return None
-    if rec.protocol == "tls" and rec.tls and "P1" in rec.tls:
-        return rec.tls["P1"].selected_group in HYBRID_GROUPS
+    if rec.protocol == "tls":
+        p1 = (rec.tls or {}).get("P1")
+        if p1 is None or p1.selected_group is None:
+            return None
+        return p1.selected_group in HYBRID_GROUPS
     if rec.protocol == "ssh":
         return rec.ssh_kex in PQ_SSH_KEX if rec.ssh_kex else None
     return None

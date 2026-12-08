@@ -27,7 +27,8 @@ def test_audit_pq_offered():
 
 
 def test_audit_garbage_is_empty():
-    assert parse_audit("not json").banner is None
+    a = parse_audit("not json")
+    assert a.banner is None and a.kex_offered is None and a.audit_ok is False
 
 
 def test_split_output_roundtrip():
@@ -37,4 +38,4 @@ def test_split_output_roundtrip():
 
 def test_ssh_command_is_noninteractive():
     cmd = " ".join(ssh_command("t", 22, 10))
-    assert "BatchMode=yes" in cmd and "ssh-audit -j" in cmd
+    assert "BatchMode=yes" in cmd and "ssh-audit -j -t 10" in cmd and " -T " not in cmd

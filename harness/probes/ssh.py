@@ -20,8 +20,9 @@ _KEX = re.compile(r"debug1: kex: algorithm: (\S+)")
 @dataclass
 class SshAudit:
     banner: str | None
-    kex_offered: list[str] = field(default_factory=list)
-    pq_offered: list[str] = field(default_factory=list)
+    kex_offered: list[str] | None = None  # None = audit failed (unknown), [] = server offered nothing
+    pq_offered: list[str] | None = None
+    audit_ok: bool = False
 
 
 def ssh_command(host: str, port: int, timeout_s: int) -> list[str]:
@@ -29,7 +30,7 @@ def ssh_command(host: str, port: int, timeout_s: int) -> list[str]:
     script = (
         f"echo {SSHVV}; timeout {timeout_s + 5} ssh -vv -o BatchMode=yes -o StrictHostKeyChecking=no "
         f"-o UserKnownHostsFile=/dev/null -o ConnectTimeout={timeout_s} -p {port} probe@{h} true 2>&1; "
-        f"echo {AUDIT}; timeout {timeout_s + 5} ssh-audit -j -T {timeout_s} -p {port} {h} 2>/dev/null; echo; echo {END}"
+        f"echo {AUDIT}; timeout {timeout_s + 5} ssh-audit -j -t {timeout_s} -p {port} {h} 2>/dev/null; echo; echo {END}"
     )
     return ["bash", "-c", script]
 
@@ -44,9 +45,11 @@ def parse_audit(json_text: str) -> SshAudit:
         data = json.loads(json_text)
     except (json.JSONDecodeError, TypeError):
         return SshAudit(None)
+    if not isinstance(data, dict) or "kex" not in data:
+        return SshAudit(None)
     banner = (data.get("banner") or {}).get("raw")
     kex = [k.get("algorithm") for k in data.get("kex") or [] if k.get("algorithm")]
-    return SshAudit(banner, kex, [k for k in kex if k in PQ_SSH_KEX])
+    return SshAudit(banner, kex, [k for k in kex if k in PQ_SSH_KEX], audit_ok=True)
 
 
 def split_output(text: str) -> tuple[str, str]:

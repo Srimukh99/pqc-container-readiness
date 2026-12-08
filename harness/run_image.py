@@ -10,17 +10,20 @@ import datetime as dt
 import subprocess
 import time
 import uuid
+from pathlib import Path
 
 from harness import docker_ops as d
 from harness.probes import ssh, tls
-from harness.record import EndpointRecord, classify_pq_by_default, effective_timeouts
+from harness.record import (EndpointRecord, ERROR, EXITED, NO_LISTENER, NO_TLS, NO_TLS13, OK, TIMEOUT,
+                            classify_pq_by_default, effective_timeouts)
 
 SWEEP_PORTS = [22, 443, 8443, 5432, 3306, 6379, 5671, 8883, 9093]
 DEFAULT_PROBE_IMAGE = "pqcr-probe:latest"
+REPO = Path(__file__).resolve().parent.parent
 
 
 def _harness_sha() -> str:
-    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(REPO), "describe", "--always", "--dirty"], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else "unknown"
 
 
@@ -50,13 +53,14 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
               extra_run_args: list[str] | None = None, prune: bool = False) -> list[EndpointRecord]:
     start_s, probe_s = effective_timeouts(platform, start_timeout_s, probe_timeout_s)
     network = f"pqcr-{uuid.uuid4().hex[:8]}"
-    started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    base = dict(image=image, platform=platform, condition=condition, probe_image=probe_image,
-                started_at=started, harness_sha=_harness_sha())
+    probe_id = d.image_identity(probe_image)[1]  # raises if the probe image is missing: never measure blind
+    base = dict(image=image, platform=platform, condition=condition, probe_image=f"{probe_image}@{probe_id}",
+                started_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                harness_sha=_harness_sha(), digest=None)
     cid = None
     try:
         d.pull_if_missing(image, platform)
-        digest = d.inspect_digest(image)
+        base["digest"], base["image_id"] = d.image_identity(image)
         ports = sorted(set(d.exposed_ports(image)) | set(SWEEP_PORTS))
         d.create_network(network)
         cid = d.run_target(image, platform, network, extra_run_args or [])
@@ -65,45 +69,56 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
         deadline = time.monotonic() + start_s
         while time.monotonic() < deadline:
             if not d.container_running(cid):
-                return [EndpointRecord(digest=digest, port=0, protocol="unknown", status="exited", **base)]
+                return [EndpointRecord(port=0, protocol="unknown", status=EXITED, notes=[d.exit_info(cid)], **base)]
             found = parse_discovery(d.exec_probe(probe_image, network, discovery_command(ports), 30))
             if found:
-                time.sleep(2)  # let slow servers finish binding every port
+                time.sleep(2)  # let slower services finish binding
                 found = parse_discovery(d.exec_probe(probe_image, network, discovery_command(ports), 30)) or found
                 break
             time.sleep(2)
         if not found:
-            status = "exited" if not d.container_running(cid) else "no_listener"
-            return [EndpointRecord(digest=digest, port=0, protocol="unknown", status=status, **base)]
+            status = EXITED if not d.container_running(cid) else NO_LISTENER
+            return [EndpointRecord(port=0, protocol="unknown", status=status, notes=[d.exit_info(cid)], **base)]
 
         records = []
         for port, banner in sorted(found.items()):
-            if banner.startswith("SSH-"):
-                rec = _probe_ssh(probe_image, network, port, probe_s, digest, base)
-            else:
-                rec = _probe_tls(probe_image, network, port, probe_s, digest, base)
+            rec = (_probe_ssh if banner.startswith("SSH-") else _probe_tls)(probe_image, network, port, probe_s, base)
             rec.pq_by_default = classify_pq_by_default(rec)
             records.append(rec)
         return records
+    except d.DockerError as e:
+        if "probe container failed" in str(e):
+            raise
+        return [EndpointRecord(port=0, protocol="unknown", status=ERROR, notes=[str(e)], **base)]
     finally:
         d.cleanup(cid, network, image, prune)
 
 
-def _probe_tls(probe_image, network, port, probe_s, digest, base) -> EndpointRecord:
-    obs = {}
+def _probe_tls(probe_image, network, port, probe_s, base) -> EndpointRecord:
+    obs, notes = {}, []
     for profile in tls.PROFILES:
         out = d.exec_probe(probe_image, network, tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s), probe_s)
-        obs[profile] = tls.parse_capture(out)
+        if out == d.PROBE_TIMEOUT:
+            notes.append(f"{profile}: probe timed out")
+        obs[profile] = tls.parse_capture("" if out == d.PROBE_TIMEOUT else out, port)
+        if not obs[profile].capture_ok:
+            notes.append(f"{profile}: capture did not start")
+    if any(not o.capture_ok for o in obs.values()):
+        return EndpointRecord(port=port, protocol="unknown", status=ERROR, tls=obs, notes=notes, **base)
     if not any(o.is_tls for o in obs.values()):
-        return EndpointRecord(digest=digest, port=port, protocol="unknown", status="no_tls_handshake", **base)
-    return EndpointRecord(digest=digest, port=port, protocol="tls", status="ok", tls=obs, **base)
+        return EndpointRecord(port=port, protocol="unknown", status=NO_TLS, notes=notes, **base)
+    if all(o.outcome == tls.SERVER_ALERT and o.alert == tls.ALERT_PROTOCOL_VERSION for o in obs.values()):
+        return EndpointRecord(port=port, protocol="tls", status=NO_TLS13, tls=obs, notes=notes, **base)
+    return EndpointRecord(port=port, protocol="tls", status=OK, tls=obs, notes=notes, **base)
 
 
-def _probe_ssh(probe_image, network, port, probe_s, digest, base) -> EndpointRecord:
+def _probe_ssh(probe_image, network, port, probe_s, base) -> EndpointRecord:
     out = d.exec_probe(probe_image, network, ssh.ssh_command(d.TARGET_ALIAS, port, probe_s), probe_s * 3)
+    if out == d.PROBE_TIMEOUT:
+        return EndpointRecord(port=port, protocol="ssh", status=TIMEOUT, **base)
     vv, audit_json = ssh.split_output(out)
     kex = ssh.parse_kex_line(vv)
-    return EndpointRecord(digest=digest, port=port, protocol="ssh", status="ok" if kex else "timeout",
+    return EndpointRecord(port=port, protocol="ssh", status=OK if kex else TIMEOUT,
                           ssh_kex=kex, ssh_audit=ssh.parse_audit(audit_json), **base)
 
 
@@ -119,6 +134,7 @@ def main() -> None:
     a = ap.parse_args()
     recs = run_image(a.image, platform=a.platform, condition=a.condition, probe_image=a.probe_image,
                      extra_run_args=a.run_arg, prune=a.prune)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "a") as f:
         for r in recs:
             f.write(r.to_json() + "\n")

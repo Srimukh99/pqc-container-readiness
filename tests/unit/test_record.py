@@ -47,3 +47,8 @@ def test_parse_discovery():
 
 def test_discovery_targets_alias():
     assert "/dev/tcp/target/$p" in " ".join(discovery_command([22, 443]))
+
+
+def test_pq_by_default_none_without_server_hello():
+    nohello = TlsObservation(None, False, None, 40, True, "server_alert")
+    assert classify_pq_by_default(rec(tls={"P1": nohello})) is None

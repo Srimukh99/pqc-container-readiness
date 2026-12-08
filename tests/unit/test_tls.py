@@ -12,31 +12,31 @@ def load(name):
 
 
 def test_parse_direct_hybrid():
-    o = parse_capture(load("direct_hybrid.txt"))
+    o = parse_capture(load("direct_hybrid.txt"), 443)
     assert (o.selected_group, o.hrr, o.is_tls) == (0x11EC, False, True)
 
 
 def test_parse_hrr_then_hybrid():
-    o = parse_capture(load("hrr_hybrid.txt"))
+    o = parse_capture(load("hrr_hybrid.txt"), 443)
     assert o.hrr and o.hrr_group == 0x11EC and o.selected_group == 0x11EC
 
 
 def test_parse_direct_classical():
-    assert parse_capture(load("direct_x25519.txt")).selected_group == 0x001D
+    assert parse_capture(load("direct_x25519.txt"), 443).selected_group == 0x001D
 
 
 def test_parse_alert_only():
-    o = parse_capture(load("alert_handshake_failure.txt"))
+    o = parse_capture(load("alert_handshake_failure.txt"), 443)
     assert o.selected_group is None and o.alert == 40
 
 
 def test_classify_non_tls_output():
-    assert parse_capture(f"{BEGIN}\n{END}").is_tls is False
+    assert parse_capture(f"{BEGIN}\n{END}", 443).is_tls is False
 
 
 def test_colon_separated_random_and_hex_group():
-    text = f"{BEGIN}\n2\t{':'.join(HRR[i:i+2] for i in range(0, 64, 2))}\t0x11ec\t\n{END}"
-    o = parse_capture(text)
+    text = f"{BEGIN}\n443\t2\t{':'.join(HRR[i:i+2] for i in range(0, 64, 2))}\t\t0x11ec\t\n{END}"
+    o = parse_capture(text, 443)
     assert o.hrr and o.hrr_group == 0x11EC and o.selected_group is None
 
 
@@ -47,3 +47,26 @@ def test_probe_command_disables_verification():
 
 def test_probe_command_decodes_nonstandard_port_as_tls():
     assert "tcp.port==8443,tls" in " ".join(probe_command("t", 8443, "P1", 10))
+
+
+def test_client_hello_only_is_not_tls():
+    o = parse_capture(load("client_hello_only.txt"), 443)
+    assert o.is_tls is False and o.selected_group is None and o.outcome == "no_server_tls"
+
+
+def test_server_alert_protocol_version():
+    o = parse_capture(load("alert_protocol_version.txt"), 443)
+    assert o.is_tls and o.outcome == "server_alert" and o.alert == 70
+
+
+def test_capture_failed_marker():
+    assert parse_capture(f"CAPTURE_FAILED\n{BEGIN}\n{END}", 443).capture_ok is False
+
+
+def test_client_log_kept():
+    o = parse_capture(f"---SCLIENT---\nProtocol version: TLSv1.3\n---SCLIENT-END---\n{BEGIN}\n{END}", 443)
+    assert "TLSv1.3" in o.client_log
+
+
+def test_hrr_outcome_label():
+    assert parse_capture(load("hrr_hybrid.txt"), 443).outcome == "hrr+server_hello"

@@ -24,7 +24,7 @@ b go124-tls        synthetic/go124-tls
     echo "$img $(docker image inspect --format '{{index .RepoDigests 0}}' "$img" 2>/dev/null || echo unknown)"
   done
   for img in nginx-bookworm nginx-trixie nginx-alpine321 nginx-alpine323; do
-    echo "pqcr-syn/$img libssl: $(docker run --rm --entrypoint sh "pqcr-syn/$img:test" -c 'openssl version' 2>/dev/null)"
+    echo "pqcr-syn/$img libssl: $(docker run --rm --entrypoint sh "pqcr-syn/$img:test" -c 'dpkg-query -W -f "\${Package} \${Version}\n" "libssl3*" 2>/dev/null || apk info -v 2>/dev/null | grep -E "^libssl"' | tr "\n" " ")"
   done
   echo "probe: $(docker run --rm pqcr-probe:latest | tr '\n' ' ')"
 } > synthetic/digests.txt
