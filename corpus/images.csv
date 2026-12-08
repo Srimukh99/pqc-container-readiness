@@ -1,0 +1,90 @@
+image,stratum,software,condition,run_args,notes
+pqcr-syn/nginx-bookworm:test,S0-synthetic,nginx,C0,,smoke
+pqcr-syn/nginx-trixie:test,S0-synthetic,nginx,C0,,smoke
+pqcr-syn/nginx-trixie-classical-override:test,S0-synthetic,nginx,C0,,smoke
+pqcr-syn/nginx-alpine321:test,S0-synthetic,nginx,C0,,smoke
+pqcr-syn/nginx-alpine323:test,S0-synthetic,nginx,C0,,smoke
+pqcr-syn/sshd-bookworm:test,S0-synthetic,sshd,C0,,smoke
+pqcr-syn/sshd-trixie:test,S0-synthetic,sshd,C0,,smoke
+pqcr-syn/go124-tls:test,S0-synthetic,go,C0,,smoke
+pqcr-syn/nginx-ubuntu2204:test,S0-synthetic,nginx,C0,,distro layer
+pqcr-syn/nginx-ubuntu2404:test,S0-synthetic,nginx,C0,,distro layer
+pqcr-syn/nginx-ubuntu2604:test,S0-synthetic,nginx,C0,,distro layer
+pqcr-syn/sshd-ubuntu2204:test,S0-synthetic,sshd,C0,,distro layer
+pqcr-syn/sshd-ubuntu2404:test,S0-synthetic,sshd,C0,,distro layer
+pqcr-syn/nginx-ubi9:test,S0-synthetic,nginx,C0,,distro layer (crypto-policies)
+pqcr-syn/nginx-ubi10:test,S0-synthetic,nginx,C0,,distro layer (crypto-policies)
+pqcr-syn/nginx-al2023:test,S0-synthetic,nginx,C0,,distro layer (crypto-policies opt-in)
+pqcr-syn/nginx-fedora:test,S0-synthetic,nginx,C0,,distro layer
+pqcr-syn/sshd-centos10:test,S0-synthetic,sshd,C0,,distro layer
+pqcr-syn/sshd-al2023:test,S0-synthetic,sshd,C0,,distro layer
+nginx:latest,S1-official,nginx,C0,,
+nginx:alpine,S1-official,nginx,C0,,
+httpd:latest,S1-official,httpd,C0,,TLS off by default expected
+httpd:alpine,S1-official,httpd,C0,,
+haproxy:latest,S1-official,haproxy,C0,,needs config; expect exited
+haproxy:alpine,S1-official,haproxy,C0,,
+traefik:latest,S1-official,traefik,C0,,Go
+caddy:latest,S1-official,caddy,C0,,Go; HTTPS needs a domain
+caddy:alpine,S1-official,caddy,C0,,
+postgres:latest,S1-official,postgres,C0,-e POSTGRES_PASSWORD=pqcr,ssl off by default expected
+postgres:alpine,S1-official,postgres,C0,-e POSTGRES_PASSWORD=pqcr,
+mysql:latest,S1-official,mysql,C0,-e MYSQL_ROOT_PASSWORD=pqcr,auto-generated TLS certs expected
+mysql:lts,S1-official,mysql,C0,-e MYSQL_ROOT_PASSWORD=pqcr,
+mariadb:latest,S1-official,mariadb,C0,-e MARIADB_ROOT_PASSWORD=pqcr,
+percona:latest,S1-official,mysql,C0,-e MYSQL_ROOT_PASSWORD=pqcr,
+redis:latest,S1-official,redis,C0,,
+redis:alpine,S1-official,redis,C0,,
+memcached:latest,S1-official,memcached,C0,,
+rabbitmq:latest,S1-official,rabbitmq,C0,,
+rabbitmq:alpine,S1-official,rabbitmq,C0,,
+mongo:latest,S1-official,mongo,C0,,
+nats:latest,S1-official,nats,C0,,Go
+registry:latest,S1-official,registry,C0,,Go
+tomcat:latest,S1-official,tomcat,C0,,Java
+jetty:latest,S1-official,jetty,C0,,Java
+couchdb:latest,S1-official,couchdb,C0,-e COUCHDB_USER=a -e COUCHDB_PASSWORD=pqcr,
+cassandra:latest,S1-official,cassandra,C0,,Java
+elasticsearch:9.2.0,S1-official,elasticsearch,C0,"-e discovery.type=single-node -e ES_JAVA_OPTS=-Xmx256m",Java; TLS on by default in 8+
+wordpress:latest,S1-official,wordpress,C0,,
+ghost:latest,S1-official,ghost,C0,,Node
+nextcloud:latest,S1-official,nextcloud,C0,,
+python:3.12,S1-runtime,python,C1-runtime,"-v {CERTS}:/certs:ro -- python3 -c {PY}",
+python:3.13,S1-runtime,python,C1-runtime,"-v {CERTS}:/certs:ro -- python3 -c {PY}",
+python:3.13-alpine,S1-runtime,python,C1-runtime,"-v {CERTS}:/certs:ro -- python3 -c {PY}",
+python:3.14,S1-runtime,python,C1-runtime,"-v {CERTS}:/certs:ro -- python3 -c {PY}",
+node:20,S1-runtime,node,C1-runtime,"-v {CERTS}:/certs:ro -- node -e {NODE}",
+node:22,S1-runtime,node,C1-runtime,"-v {CERTS}:/certs:ro -- node -e {NODE}",
+node:24,S1-runtime,node,C1-runtime,"-v {CERTS}:/certs:ro -- node -e {NODE}",
+node:lts-alpine,S1-runtime,node,C1-runtime,"-v {CERTS}:/certs:ro -- node -e {NODE}",
+eclipse-temurin:21,S1-runtime,java,C1-runtime,"-v {CERTS}:/certs:ro -- java /certs/Server.java",
+eclipse-temurin:25,S1-runtime,java,C1-runtime,"-v {CERTS}:/certs:ro -- java /certs/Server.java",
+golang:1.23,S1-runtime,go,C1-runtime,"-v {CERTS}:/certs:ro -w /tmp -e GOFLAGS=-mod=mod -e GOTOOLCHAIN=local -- go run /certs/server.go",
+golang:1.24,S1-runtime,go,C1-runtime,"-v {CERTS}:/certs:ro -w /tmp -e GOTOOLCHAIN=local -- go run /certs/server.go",
+golang:1.25,S1-runtime,go,C1-runtime,"-v {CERTS}:/certs:ro -w /tmp -e GOTOOLCHAIN=local -- go run /certs/server.go",
+cgr.dev/chainguard/nginx:latest,S3-hardened,nginx,C0,,Chainguard free tier
+cgr.dev/chainguard/redis:latest,S3-hardened,redis,C0,,
+cgr.dev/chainguard/postgres:latest,S3-hardened,postgres,C0,-e POSTGRES_PASSWORD=pqcr,
+cgr.dev/chainguard/haproxy:latest,S3-hardened,haproxy,C0,,
+cgr.dev/chainguard/caddy:latest,S3-hardened,caddy,C0,,
+cgr.dev/chainguard/traefik:latest,S3-hardened,traefik,C0,,
+registry.access.redhat.com/ubi9/nginx-124:latest,S3-hardened,nginx,C0,,UBI
+registry.access.redhat.com/ubi10/nginx-126:latest,S3-hardened,nginx,C0,,UBI (tag to verify)
+registry.access.redhat.com/ubi9/httpd-24:latest,S3-hardened,httpd,C0,,UBI; mod_ssl on 8443
+registry.access.redhat.com/ubi10/httpd-24:latest,S3-hardened,httpd,C0,,UBI (tag to verify)
+registry.access.redhat.com/ubi9/postgresql-16:latest,S3-hardened,postgres,C0,-e POSTGRESQL_USER=u -e POSTGRESQL_PASSWORD=pqcr -e POSTGRESQL_DATABASE=d,UBI
+public.ecr.aws/nginx/nginx:latest,S4-ecr,nginx,C0,,ECR Public
+public.ecr.aws/bitnami/nginx:latest,S4-ecr,nginx,C0,,may be frozen legacy
+traefik/whoami:latest,S2-community,go,C0,,Go
+grafana/grafana:latest,S2-community,grafana,C0,,Go
+prom/prometheus:latest,S2-community,prometheus,C0,,Go
+hashicorp/vault:latest,S2-community,vault,C0,"--cap-add IPC_LOCK -- server -dev",Go
+minio/minio:latest,S2-community,minio,C0,"-- server /data",Go
+envoyproxy/envoy:distroless-v1.36-latest,S2-community,envoy,C0,,BoringSSL
+kong:latest,S2-community,kong,C0,-e KONG_DATABASE=off,OpenResty; admin TLS 8444
+gitea/gitea:latest,S2-community,gitea,C0,,Go + built-in or OpenSSH sshd
+linuxserver/openssh-server:latest,S2-community,sshd,C0,-e PASSWORD_ACCESS=true -e USER_PASSWORD=pqcr,OpenSSH on 2222
+atmoz/sftp:latest,S2-community,sshd,C0,-- u:pqcr:1001,OpenSSH
+jenkins/jenkins:lts,S2-community,jenkins,C0,,Java; sshd agent port off by default
+portainer/portainer-ce:latest,S2-community,portainer,C0,,Go; HTTPS 9443
+keycloak/keycloak:latest,S2-community,keycloak,C0,"-- start-dev",Java

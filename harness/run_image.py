@@ -17,7 +17,7 @@ from harness.probes import ssh, tls
 from harness.record import (EndpointRecord, ERROR, EXITED, NO_LISTENER, NO_TLS, NO_TLS13, OK, TIMEOUT,
                             classify_pq_by_default, effective_timeouts)
 
-SWEEP_PORTS = [22, 443, 8443, 5432, 3306, 6379, 5671, 8883, 9093]
+SWEEP_PORTS = [22, 443, 2222, 5432, 3306, 6379, 5671, 8200, 8443, 8444, 8883, 9093, 9200, 9443]
 DEFAULT_PROBE_IMAGE = "pqcr-probe:latest"
 REPO = Path(__file__).resolve().parent.parent
 
@@ -97,7 +97,8 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
 def _probe_tls(probe_image, network, port, probe_s, base) -> EndpointRecord:
     obs, notes = {}, []
     for profile in tls.PROFILES:
-        out = d.exec_probe(probe_image, network, tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s), probe_s)
+        cmd = tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s, tls.STARTTLS_PORTS.get(port))
+        out = d.exec_probe(probe_image, network, cmd, probe_s)
         if out == d.PROBE_TIMEOUT:
             notes.append(f"{profile}: probe timed out")
         obs[profile] = tls.parse_capture("" if out == d.PROBE_TIMEOUT else out, port)

@@ -70,3 +70,8 @@ def test_client_log_kept():
 
 def test_hrr_outcome_label():
     assert parse_capture(load("hrr_hybrid.txt"), 443).outcome == "hrr+server_hello"
+
+
+def test_starttls_postgres_has_no_port_override():
+    cmd = " ".join(probe_command("t", 5432, "P1", 10, "postgres"))
+    assert "-starttls postgres" in cmd and "tcp.port==5432,tls" not in cmd

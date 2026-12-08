@@ -48,20 +48,27 @@ class TlsObservation:
     client_log: str = ""     # tail of openssl s_client output, kept as evidence
 
 
-def probe_command(host: str, port: int, profile: str, timeout_s: int) -> list[str]:
-    """Argv run inside the probe container: start a capture, wait until it is live, handshake, dump fields."""
+STARTTLS_PORTS = {5432: "postgres", 3306: "mysql"}
+
+
+def probe_command(host: str, port: int, profile: str, timeout_s: int, starttls: str | None = None) -> list[str]:
+    """Argv run inside the probe container: start a capture, wait until it is live, handshake, dump fields.
+    With starttls ('postgres' | 'mysql') the handshake runs inside that protocol and tshark's own
+    dissector hands off to TLS, so no port override is applied."""
     groups = PROFILES[profile]
+    st = f"-starttls {starttls} " if starttls else ""
+    decode = "" if starttls else f"-d tcp.port=={port},tls "
     fields = " ".join(f"-e {f}" for f in TSHARK_FIELDS)
     script = (
         f"dumpcap -i eth0 -f 'tcp port {port}' -w /tmp/c.pcap -q 2>/tmp/d.err & TP=$!; "
         f"ok=0; for i in $(seq 100); do grep -q 'Capturing on' /tmp/d.err 2>/dev/null && {{ ok=1; break; }}; sleep 0.1; done; "
         f"[ $ok = 1 ] || echo {CAPTURE_FAILED}; "
         f"timeout {timeout_s} openssl s_client -connect {shlex.quote(host)}:{port} "
-        f"-groups {shlex.quote(groups)} -tls1_3 -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; "
+        f"{st}-groups {shlex.quote(groups)} -tls1_3 -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; "
         f"sleep 0.5; kill -INT $TP 2>/dev/null; "
         f"for i in $(seq 50); do kill -0 $TP 2>/dev/null || break; sleep 0.1; done; kill -9 $TP 2>/dev/null; "
         f"echo {CLIENT_BEGIN}; tail -c 1500 /tmp/o.txt; echo; echo {CLIENT_END}; "
-        f"echo {BEGIN}; tshark -r /tmp/c.pcap -d tcp.port=={port},tls -Y tls -T fields "
+        f"echo {BEGIN}; tshark -r /tmp/c.pcap {decode}-Y tls -T fields "
         f"-E separator=/t {fields} 2>/dev/null; echo {END}"
     )
     return ["bash", "-c", script]
