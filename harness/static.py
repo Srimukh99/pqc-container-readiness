@@ -130,9 +130,11 @@ def analyze_tar(fileobj, follow_links: bool = False) -> Facts:
                 continue
             if not m.isfile() or m.size > MAX_READ:
                 continue
-            if follow_links and path.startswith(POLICY_DIRS) and m.size <= MAX_SIDE:
-                side[path] = tar.extractfile(m).read().decode("utf-8", "replace")
             kind = _wanted(path)
+            data: bytes | None = None
+            if follow_links and path.startswith(POLICY_DIRS) and m.size <= MAX_SIDE:
+                data = tar.extractfile(m).read()  # a stream tar cannot be re-read, so keep it for below
+                side[path] = data.decode("utf-8", "replace")
             if (kind is None and follow_links and m.mode & 0o111 and m.size >= 1024
                     and not path.startswith(NOT_GO_DIRS) and ".so" not in posixpath.basename(path)):
                 kind = "bin"
@@ -140,7 +142,8 @@ def analyze_tar(fileobj, follow_links: bool = False) -> Facts:
                 continue
             if kind == "bin" and m.size < 1024:
                 continue
-            data = tar.extractfile(m).read()
+            if data is None:
+                data = tar.extractfile(m).read()
             if kind == "config":
                 if path.endswith("release") and "JAVA_VERSION" in data[:4096].decode("utf-8", "replace"):
                     mm = re.search(r'JAVA_VERSION="([^"]+)"', data.decode("utf-8", "replace"))

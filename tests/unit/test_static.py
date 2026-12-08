@@ -204,3 +204,12 @@ def test_java_25_05_backport_only_in_v2():
     assert predict_v2(f, ["java"])["tls"][0] is True
     assert predict_v2(Facts(java_versions={"o": "25.0.4"}), ["java"])["tls"][0] is False
     assert predict_v2(Facts(java_versions={"o": "21.0.13.1"}), ["java"])["tls"][0] is False
+
+
+def test_policy_file_matching_both_side_and_config_globs():
+    """etc/crypto-policies/config is both a side file and a config glob: it must be read once (stream tar)."""
+    t = tar_with_links({"etc/crypto-policies/config": b"DEFAULT\n", "usr/lib64/libcrypto.so.3": libcrypto("3.5.1"),
+                        "etc/crypto-policies/back-ends/opensslcnf.config": POLICY}, {})
+    f = analyze_tar(t, follow_links=True)
+    assert f.configs["etc/crypto-policies/config"] == "DEFAULT\n"
+    assert predict_v2(f, ["nginx"])["tls"][0] is False
