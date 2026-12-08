@@ -106,33 +106,29 @@ Cohen's kappa: 0.72.
 
 | Predicted \ Observed | PQ | classical |
 |---|---|---|
-| PQ | 22 | 0 |
-| classical | 0 | 9 |
-| no prediction | 6 | 6 |
+| PQ | 26 | 0 |
+| classical | 1 | 15 |
+| no prediction | 1 | 0 |
 
-Agreement where a prediction was made: 31/31 = 100% (95% CI 89–100%).
-Cohen's kappa: 1.00.
+Agreement where a prediction was made: 41/42 = 98% (95% CI 88–100%).
+Cohen's kappa: 0.95.
 
 ### Misses
 
+- mysql:latest:3306 predicted False, observed True
+- mysql:lts:3306 predicted False, observed None
 
 ### Changes v1 -> v2
 
 - pqcr-syn/go124-tls:test:443 v1=None v2=True observed=True
-- pqcr-syn/nginx-ubi9:test:443 v1=True v2=None observed=False
-- pqcr-syn/nginx-ubi10:test:443 v1=True v2=None observed=True
-- pqcr-syn/nginx-al2023:test:443 v1=True v2=None observed=False
-- pqcr-syn/nginx-fedora:test:443 v1=True v2=None observed=True
-- pqcr-syn/sshd-centos10:test:22 v1=True v2=None observed=True
-- pqcr-syn/sshd-al2023:test:22 v1=True v2=None observed=False
+- pqcr-syn/nginx-ubi9:test:443 v1=True v2=False observed=False
+- pqcr-syn/nginx-al2023:test:443 v1=True v2=False observed=False
+- pqcr-syn/sshd-al2023:test:22 v1=True v2=False observed=False
 - eclipse-temurin:25:8443 v1=False v2=True observed=True
-- registry.access.redhat.com/ubi9/httpd-24:latest:8443 v1=True v2=None observed=False
-- registry.access.redhat.com/ubi10/httpd-24:latest:8443 v1=True v2=None observed=True
+- registry.access.redhat.com/ubi9/httpd-24:latest:8443 v1=True v2=False observed=False
 - portainer/portainer-ce:latest:9443 v1=None v2=True observed=True
-- mysql:latest:3306 v1=True v2=None observed=True
-- mysql:lts:3306 v1=True v2=None observed=None
-- elasticsearch:9.2.0:9200 v1=False v2=None observed=False
-- elasticsearch:9.2.0:9300 v1=False v2=None observed=False
+- mysql:latest:3306 v1=True v2=False observed=True
+- mysql:lts:3306 v1=True v2=False observed=None
 
 ## Capable but not serving TLS (plaintext listeners with a PQ-capable stack predicted)
 
@@ -185,3 +181,10 @@ Cohen's kappa: 1.00.
 - registry.access.redhat.com/ubi10/nginx-126:latest: exited at start. exit_code=0; logs_tail=This is a S2I  rhel base image.  To use it in OpenShift, run:    oc new-app nginx:1.26~https://github.com/sclorg/nginx-container.git --co
 - registry.access.redhat.com/ubi9/nginx-124:latest: exited at start. exit_code=0; logs_tail=This is a S2I  rhel base image.  To use it in OpenShift, run:    oc new-app nginx:1.24~https://github.com/sclorg/nginx-container.git --co
 - registry.access.redhat.com/ubi9/postgresql-16:latest: error (pull/platform). DockerError: docker pull --platform linux/arm64 failed (rc=1): Error response from daemon: failed to resolve reference "registry.access.redhat.com/ubi9/postgres
+
+## Interpretation (written by hand, 2026-12-08)
+
+- v2 is post-hoc: it was written after seeing the locked-v1 misses, so its agreement (41/42, 98%) is an in-sample figure. Only the locked v1 figure (35/40, 88%) is out-of-sample.
+- What each fix closed: symlinks fixed nginx-ubi9, nginx-al2023, sshd-al2023 and ubi9 httpd; the Java 25.0.5 rule fixed Temurin 25; wider Go search fixed go124-tls and portainer (v1 had no prediction); line continuations fixed no image in this corpus (the Chainguard images were not measured), so that fix is covered by a unit test only.
+- New v2 miss: mysql:latest and mysql:lts. The Oracle Linux policy file the image points to lists `*X25519:secp256r1:...` with no hybrid group, yet mysql:latest negotiated a hybrid group in the handshake. v1 was right here only because it did not see the policy. Cause not yet established: mysqld may not apply the system policy, or may set its own groups. Needs a check inside the image (not done; do not state a cause in the paper until it is).
+- mysql:lts P1 got TLS alert 40 (handshake failure); no group was recorded, so it is excluded from agreement. Still unexplained.
