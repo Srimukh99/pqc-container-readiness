@@ -93,15 +93,49 @@ def _wanted(path: str) -> str | None:
     return None
 
 
-def analyze_tar(fileobj) -> Facts:
-    """Stream a `docker export` tar and collect facts."""
+POLICY_DIRS = ("usr/share/crypto-policies/", "etc/crypto-policies/")
+NOT_GO_DIRS = ("usr/share/", "usr/lib/", "lib/", "lib64/", "usr/lib64/", "proc/", "sys/", "var/lib/")
+MAX_SIDE = 256 * 1024
+
+
+def _resolve_link(link: str, target: str, links: dict[str, str], side: dict[str, str]) -> str | None:
+    """Follow a symlink chain inside the image (never the host), at most 8 hops. Returns file text or None."""
+    cur_link, cur = link, target
+    for _ in range(8):
+        base = cur if cur.startswith("/") else posixpath.join("/" + posixpath.dirname(cur_link), cur)
+        norm = posixpath.normpath(base).lstrip("/")
+        if norm in side:
+            return side[norm]
+        if norm in links:
+            cur_link, cur = norm, links[norm]
+            continue
+        return None
+    return None
+
+
+def analyze_tar(fileobj, follow_links: bool = False) -> Facts:
+    """Stream a `docker export` tar and collect facts.
+
+    follow_links=True enables the post-hoc second-pass collection (not pre-registered): crypto-policy
+    symlinks are resolved inside the image, and executables outside the usual bin dirs are checked for Go
+    build info."""
     f = Facts()
+    links: dict[str, str] = {}
+    side: dict[str, str] = {}
     with tarfile.open(fileobj=fileobj, mode="r|*") as tar:
         for m in tar:
+            path = m.name.lstrip("./")
+            if follow_links and m.issym() and (_wanted(path) == "config" or path.startswith(POLICY_DIRS)):
+                links[path] = m.linkname
+                continue
             if not m.isfile() or m.size > MAX_READ:
                 continue
-            path = m.name.lstrip("./")
+            if follow_links and path.startswith(POLICY_DIRS) and m.size <= MAX_SIDE:
+                side[path] = tar.extractfile(m).read().decode("utf-8", "replace")
             kind = _wanted(path)
+            if (kind is None and follow_links and m.mode & 0o111 and m.size >= 1024
+                    and not path.startswith(NOT_GO_DIRS) and ".so" not in posixpath.basename(path)):
+                kind = "bin"
             if kind is None:
                 continue
             if kind == "bin" and m.size < 1024:
@@ -135,6 +169,13 @@ def analyze_tar(fileobj) -> Facts:
                     gv = go_build_version(data)
                     if gv:
                         f.go_binaries[path] = gv
+    if follow_links:
+        for link, target in links.items():
+            if _wanted(link) != "config" or link in f.configs:
+                continue
+            text = _resolve_link(link, target, links, {**side, **f.configs})
+            if text is not None:
+                f.configs[link] = text
     return f
 
 
@@ -156,6 +197,24 @@ def _libssl_from_pkgdb(path: str, text: str) -> str | None:
 
 def _vkey(v: str | None) -> tuple[int, ...]:
     return tuple(int(x) for x in re.findall(r"\d+", v or "")[:3]) if v else ()
+
+
+def join_continuations(text: str) -> str:
+    """Join `\\`-continued lines. Comment lines never continue; a trailing `\\` at EOF is dropped."""
+    out: list[str] = []
+    buf = ""
+    for line in text.splitlines():
+        if not buf and line.lstrip().startswith("#"):
+            out.append("")
+            continue
+        if line.rstrip().endswith("\\"):
+            buf += (line.lstrip() if buf else line).rstrip()[:-1]
+            continue
+        out.append(buf + line.lstrip() if buf else line)
+        buf = ""
+    if buf:
+        out.append(buf)
+    return "\n".join(out) + "\n"
 
 
 def _strip_comments(text: str) -> list[str]:
@@ -282,3 +341,10 @@ def predict(facts: Facts, entrypoint: list[str]) -> dict:
     else:
         ssh = (None, "no OpenSSH server")
     return {"tls": tls, "ssh": ssh}
+
+
+def predict_v2(facts: Facts, entrypoint: list[str]) -> dict:
+    """Post-hoc second pass (NOT pre-registered): same model as predict(), with continuation lines joined.
+    Pair with analyze_tar(..., follow_links=True) for the symlink and Go-binary fixes."""
+    joined = Facts(**{**asdict(facts), "configs": {p: join_continuations(t) for p, t in facts.configs.items()}})
+    return predict(joined, entrypoint)

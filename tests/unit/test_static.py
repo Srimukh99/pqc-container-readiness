@@ -1,7 +1,7 @@
 import io
 import tarfile
 
-from harness.static import Facts, analyze_tar, go_build_version, predict, sshd_kex
+from harness.static import Facts, analyze_tar, go_build_version, join_continuations, predict, predict_v2, sshd_kex
 
 ELF = b"\x7fELF" + b"\0" * 60
 
@@ -13,6 +13,23 @@ def tar_of(files: dict[str, bytes]) -> io.BytesIO:
             ti = tarfile.TarInfo(name)
             ti.size = len(data)
             t.addfile(ti, io.BytesIO(data))
+    buf.seek(0)
+    return buf
+
+
+def tar_with_links(files: dict[str, bytes], links: dict[str, str], mode: int = 0o644) -> io.BytesIO:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as t:
+        for name, data in files.items():
+            ti = tarfile.TarInfo(name)
+            ti.size = len(data)
+            ti.mode = mode if not name.endswith(("server", "bin/app")) else 0o755
+            t.addfile(ti, io.BytesIO(data))
+        for name, target in links.items():
+            ti = tarfile.TarInfo(name)
+            ti.type = tarfile.SYMTYPE
+            ti.linkname = target
+            t.addfile(ti)
     buf.seek(0)
     return buf
 
@@ -126,3 +143,56 @@ def test_sshd_match_block_ignored():
 def test_sshd_append_keeps_default():
     f = Facts(openssh_server="10.0", configs={"etc/ssh/sshd_config": "KexAlgorithms +diffie-hellman-group14-sha256\n"})
     assert predict(f, [])["ssh"][0] is True
+
+
+POLICY = b"Groups = X25519:secp256r1:secp384r1\n"
+
+
+def test_symlink_policy_followed():
+    t = tar_with_links({"usr/lib64/libcrypto.so.3": libcrypto("3.5.1"),
+                        "usr/share/crypto-policies/DEFAULT/opensslcnf.txt": POLICY},
+                       {"etc/crypto-policies/back-ends/opensslcnf.config": "/usr/share/crypto-policies/DEFAULT/opensslcnf.txt"})
+    assert predict(analyze_tar(io.BytesIO(t.getvalue())), ["nginx"])["tls"][0] is True  # v1 blind
+    f = analyze_tar(io.BytesIO(t.getvalue()), follow_links=True)
+    label, reason = predict_v2(f, ["nginx"])["tls"]
+    assert label is False and "opensslcnf.config" in reason
+
+
+def test_symlink_loop_terminates():
+    t = tar_with_links({"usr/lib64/libcrypto.so.3": libcrypto("3.5.1")},
+                       {"etc/crypto-policies/back-ends/opensslcnf.config": "/etc/crypto-policies/back-ends/opensslcnf.config"})
+    f = analyze_tar(t, follow_links=True)
+    assert "etc/crypto-policies/back-ends/opensslcnf.config" not in f.configs
+
+
+def test_absolute_symlink_stays_in_image():
+    t = tar_with_links({"usr/lib64/libcrypto.so.3": libcrypto("3.5.1")},
+                       {"etc/crypto-policies/back-ends/opensslcnf.config": "/../../../etc/passwd"})
+    f = analyze_tar(t, follow_links=True)
+    assert "etc/crypto-policies/back-ends/opensslcnf.config" not in f.configs
+
+
+def test_relative_symlink_followed():
+    t = tar_with_links({"etc/crypto-policies/policies/x.txt": POLICY},
+                       {"etc/crypto-policies/back-ends/opensslcnf.config": "../policies/x.txt"})
+    f = analyze_tar(t, follow_links=True)
+    assert f.configs["etc/crypto-policies/back-ends/opensslcnf.config"].startswith("Groups")
+
+
+def test_continuation_joined():
+    assert join_continuations("Groups = \\\n  X25519MLKEM768:\\\n  X25519\n").split() == ["Groups", "=", "X25519MLKEM768:X25519"]
+    assert "Groups" not in join_continuations("# note \\\nGroups = x\n").split("\n")[0]
+    assert join_continuations("a = b \\").strip() == "a = b"
+
+
+def test_continuation_changes_prediction():
+    cnf = b"[system_default_sect]\nGroups = \\\n  X25519MLKEM768:\\\n  X25519\n"
+    f = analyze_tar(tar_of({"usr/lib/libcrypto.so.3": libcrypto("3.5.10"), "etc/ssl/openssl.cnf": cnf}))
+    assert predict(f, ["nginx"])["tls"][0] is False           # v1 reads only the `\\` and misses the list
+    assert predict_v2(f, ["nginx"])["tls"][0] is True
+
+
+def test_go_binary_outside_bin():
+    t = tar_with_links({"server": gobin("go1.24.3")}, {})
+    assert analyze_tar(io.BytesIO(t.getvalue())).go_binaries == {}
+    assert analyze_tar(t, follow_links=True).go_binaries == {"server": "1.24.3"}
