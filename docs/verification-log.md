@@ -4,11 +4,15 @@ Fill each item from a primary source before it is used in the paper (spec §8).
 
 | Item | Expected | Verified value | Source | Date |
 |---|---|---|---|---|
-| IANA codepoint X25519MLKEM768 | 0x11EC (4588) | | iana.org TLS Supported Groups | |
-| IANA codepoint SecP256r1MLKEM768 | 0x11EB (4587) | | iana.org | |
-| IANA codepoint SecP384r1MLKEM1024 | 0x11ED (4589) | | iana.org | |
+| IANA codepoint X25519MLKEM768 | 0x11EC (4588) | 4588 (0x11EC) ✅ | RFC 10024 (Aug 2026, Standards Track) https://www.rfc-editor.org/rfc/rfc10024.html | 2026-12-08 |
+| IANA codepoint SecP256r1MLKEM768 | 0x11EB (4587) | 4587 (0x11EB) ✅ | RFC 10024 | 2026-12-08 |
+| IANA codepoint SecP384r1MLKEM1024 | 0x11ED (4589) | 4589 (0x11ED) ✅ | RFC 10024 | 2026-12-08 |
 | OpenSSL 3.5 `*` key-share syntax in `-groups` | `*` marks a key share | | SSL_CTX_set1_curves.pod (openssl-3.5) | |
 | Probe toolchain versions | OpenSSL 3.5.x, OpenSSH ≥10, ssh-audit 3.9.0 | OpenSSL 3.5.10, OpenSSH 10.0, ssh-audit 3.9.0, tshark 4.4.19, ML-KEM yes | verify.sh (evidence/smoke-2026-12-08) | 2026-12-08 |
+
+| Hybrid TLS standard | RFC 10024 | RFC 10024, "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3", Aug 2026. X25519MLKEM768 puts ML-KEM first. ✅ | rfc-editor.org | 2026-12-08 |
+| PQ SSH standard | RFC 10042 | RFC 10042 "PQ SSH", Aug 2026 (from draft-ietf-sshm-mlkem-hybrid-kex) ✅ | https://www.rfc-editor.org/rfc/rfc10042.html | 2026-12-08 |
+| CVE-2026-2673 | DEFAULT-modified list skips HRR | ✅ Low severity, OpenSSL 3.5 and 3.6. Trigger: the server list uses `DEFAULT` plus additions or removals, which flattens the tuples so no HRR is sent. The client must send classical-only key shares. The built-in list and explicit lists are not affected. FIPS module not affected. Fixed in 3.5.6 and 3.6.2. Distro backports exist (e.g. Ubuntu 25.10 3.5.3-1ubuntu3.3; RHEL9 3.5.5-3.el9_8), so judge by package version, not upstream version. | OpenSSL advisory 13 Mar 2026; Snyk/Ubuntu/RHEL trackers | 2026-12-08 |
 
 ## Smoke-run findings
 
