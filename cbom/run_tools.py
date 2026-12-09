@@ -26,11 +26,13 @@ CDXGEN_TAGS = ["ghcr.io/cyclonedx/cdxgen:v13.8.0", "ghcr.io/cyclonedx/cdxgen:lat
 SOCK = ["-v", "/var/run/docker.sock:/var/run/docker.sock"]
 
 
-def sh(cmd: list[str], timeout: int) -> tuple[int, str, str]:
+def sh(cmd: list[str], timeout: int, name: str | None = None) -> tuple[int, str, str]:
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired as e:
+        if name:  # the docker CLI dies on timeout but the container keeps running; stop it
+            subprocess.run(["docker", "kill", name], capture_output=True)
         return 124, (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""), "timeout"
 
 
@@ -67,13 +69,15 @@ def main() -> None:
     ap.add_argument("--corpus", default=str(REPO / "results" / "corpus.jsonl"))
     ap.add_argument("--out", default=str(REPO / "results" / "cbom"))
     ap.add_argument("--only", default="")
-    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--platform", default="linux/arm64")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     meta: dict = {}
-    subprocess.run("docker ps -q --filter ancestor=ghcr.io/cyclonedx/cdxgen:latest | xargs -r docker kill",
+    subprocess.run("docker ps -q --filter name=pqcr-cbom- | xargs docker kill; "
+                   "docker ps -q --filter ancestor=pqcr-theia-pr --filter ancestor=pqcr-theia-stock "
+                   "--filter ancestor=ghcr.io/cyclonedx/cdxgen:latest | xargs docker kill",
                    shell=True, capture_output=True)
     cdx = ensure_tools(meta)
     (out / "tools.json").write_text(json.dumps(meta, indent=1))
@@ -113,7 +117,10 @@ def main() -> None:
             if dest.exists() and dest.stat().st_size > 0:
                 continue
             t0 = time.time()
-            rc, so, se = sh(cmd, 240 if tool.startswith("cdxgen") else a.timeout)
+            cname = f"pqcr-cbom-{tool}"
+            subprocess.run(["docker", "rm", "-f", cname], capture_output=True)
+            cmd = cmd[:3] + ["--name", cname] + cmd[3:]  # after "docker run --rm"
+            rc, so, se = sh(cmd, 240 if tool.startswith("cdxgen") else a.timeout, name=cname)
             produced = out / f"{safe}.{tool}.out"
             if produced.exists():
                 so = produced.read_text()
