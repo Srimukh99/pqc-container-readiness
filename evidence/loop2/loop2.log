@@ -1,0 +1,222 @@
+=== loop2 queued 2026-12-10T16:51:03Z
+=== loop2 start 2026-12-10T17:17:04Z
+[v2] consul:latest
+[v2] zookeeper:latest
+[v2] solr:latest
+[v2] neo4j:latest
+[v2] cassandra:latest
+[v2] mongo:latest
+[v2] couchdb:latest
+[v2] kibana:9.2.0
+[v2] nextcloud:latest
+[v2] drupal:latest
+[v2] joomla:latest
+[v2] matomo:latest
+[v2] mediawiki:latest
+[v2] owncloud:latest
+[v2] phpmyadmin:latest
+[v2] chronograf:latest
+[v2] flink:latest
+[v2] couchbase:latest
+[v2] rethinkdb:latest
+[v2] kapacitor:latest
+[v2] arangodb:latest
+[v2] xwiki:latest
+[v2] tomee:latest
+restatic complete
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T14:55:10Z
+Compiler: /usr/bin/cc 13.3.0
+OpenSSL: 3.0.13
+libcurl: 8.5.0
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.j
+[skip] consul:latest: docker pull --platform linux/arm64 failed (rc=1): Error response from daemon: failed to resolve refe
+[theia-rebased] zookeeper:latest rc=0 bytes=5357996 41s
+[cdxgen139-docker] zookeeper:latest rc=0 bytes=3078010 13s
+[cbomgen] zookeeper:latest rc=0 bytes=963202 2s
+[theia-rebased] solr:latest rc=0 bytes=6394259 67s
+[cdxgen139-docker] solr:latest rc=0 bytes=7661118 85s
+[cbomgen] solr:latest rc=0 bytes=935099 3s
+[theia-rebased] neo4j:latest rc=0 bytes=8440871 43s
+[cdxgen139-docker] neo4j:latest rc=0 bytes=12250440 99s
+[cbomgen] neo4j:latest rc=0 bytes=1275153 3s
+[theia-rebased] cassandra:latest rc=0 bytes=1361 47s
+[cdxgen139-docker] cassandra:latest rc=0 bytes=4570183 21s
+[cbomgen] cassandra:latest rc=0 bytes=91748 3s
+[theia-rebased] mongo:latest rc=0 bytes=6395037 37s
+[cdxgen139-docker] mongo:latest rc=0 bytes=4821204 18s
+[cbomgen] mongo:latest rc=0 bytes=1142369 21s
+[theia-rebased] couchdb:latest rc=0 bytes=8465447 54s
+[cdxgen139-docker] couchdb:latest rc=0 bytes=4285774 20s
+[cbomgen] couchdb:latest rc=0 bytes=1293489 2s
+[theia-rebased] kibana:9.2.0 rc=124 bytes=0 300s
+[cdxgen139-docker] kibana:9.2.0 rc=0 bytes=7652106 211s
+[cbomgen] kibana:9.2.0 rc=0 bytes=1239462 10s
+[theia-rebased] nextcloud:latest rc=0 bytes=9256637 234s
+[cdxgen139-docker] nextcloud:latest rc=0 bytes=9470452 58s
+[cbomgen] nextcloud:latest rc=0 bytes=1402250 9s
+[theia-rebased] drupal:latest rc=0 bytes=8500623 114s
+[cdxgen139-docker] drupal:latest rc=0 bytes=7459266 43s
+[cbomgen] drupal:latest rc=0 bytes=1351085 7s
+[theia-rebased] joomla:latest rc=124 bytes=0 300s
+[cdxgen139-docker] joomla:latest rc=0 bytes=8564179 30s
+[cbomgen] joomla:latest rc=0 bytes=1367088 7s
+[theia-rebased] matomo:latest rc=0 bytes=9025945 95s
+[cdxgen139-docker] matomo:latest rc=0 bytes=7255130 24s
+[cbomgen] matomo:latest rc=0 bytes=1351177 8s
+[theia-rebased] mediawiki:latest rc=0 bytes=8488644 207s
+[cdxgen139-docker] mediawiki:latest rc=0 bytes=8585213 62s
+[cbomgen] mediawiki:latest rc=0 bytes=1357999 11s
+[theia-rebased] owncloud:latest rc=0 bytes=9026080 75s
+[cdxgen139-docker] owncloud:latest rc=0 bytes=6774773 26s
+[cbomgen] owncloud:latest rc=0 bytes=1692905 3s
+[theia-rebased] phpmyadmin:latest rc=0 bytes=9156482 92s
+[cdxgen139-docker] phpmyadmin:latest rc=0 bytes=7663018 18s
+[cbomgen] phpmyadmin:latest rc=0 bytes=1370057 6s
+[theia-rebased] chronograf:latest rc=0 bytes=8447686 34s
+[cdxgen139-docker] chronograf:latest rc=0 bytes=2533110 7s
+[cbomgen] chronograf:latest rc=0 bytes=1296440 3s
+[theia-rebased] flink:latest rc=0 bytes=6399308 48s
+[cdxgen139-docker] flink:latest rc=0 bytes=19680371 89s
+[cbomgen] flink:latest rc=0 bytes=960480 4s
+[theia-rebased] couchbase:latest rc=0 bytes=7120386 142s
+[cdxgen139-docker] couchbase:latest rc=0 bytes=23241291 185s
+[cbomgen] couchbase:latest rc=0 bytes=949500 5s
+[theia-rebased] rethinkdb:latest rc=0 bytes=8447686 38s
+[cdxgen139-docker] rethinkdb:latest rc=0 bytes=2492776 5s
+[cbomgen] rethinkdb:latest rc=0 bytes=1300044 2s
+[theia-rebased] kapacitor:latest rc=0 bytes=5746712 31s
+[cdxgen139-docker] kapacitor:latest rc=0 bytes=2973860 10s
+[cbomgen] kapacitor:latest rc=0 bytes=1021923 2s
+[theia-rebased] arangodb:latest rc=0 bytes=2273029 69s
+[cdxgen139-docker] arangodb:latest rc=0 bytes=1199331 20s
+[cbomgen] arangodb:latest rc=0 bytes=949722 2s
+[theia-rebased] xwiki:latest rc=124 bytes=0 300s
+[cdxgen139-docker] xwiki:latest rc=124 bytes=0 240s
+[cbomgen] xwiki:latest rc=0 bytes=1115023 20s
+[theia-rebased] tomee:latest rc=0 bytes=6398264 45s
+[cdxgen139-docker] tomee:latest rc=0 bytes=5279400 81s
+[cbomgen] tomee:latest rc=0 bytes=951398 3s
+cbom run complete
+wrote 69 predictions to results/predictions-defaults-c3.json
+7c8913ca558b20c77cf57f6391607981c3b020b638ea5571c7dc8f2a128b26b2  results/predictions-v2-c3.jsonl
+97effda1e96eb1d779e031605b70ab1ae6ebdce9d45086ae04fbe7e3ce53f3ab  results/predictions-defaults-c3.json
+=== predictions complete 2026-12-10T18:38:46Z; waiting for results/loop2-go
+=== measuring 2026-12-10T18:41:17Z
+[1/23] consul:latest (S6-blind, C2-minimal-config)
+    port=0 unknown error pq=None predicted={}
+[2/23] zookeeper:latest (S6-blind, C2-minimal-config)
+    port=2181 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.2 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.2 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.2 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[3/23] solr:latest (S6-blind, C2-minimal-config)
+    port=8983 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[4/23] neo4j:latest (S6-blind, C2-minimal-config)
+    port=7473 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=7474 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=7687 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[5/23] cassandra:latest (S6-blind, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[8/23] kibana:9.2.0 (S6-blind, C2-minimal-config)
+    port=5601 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.2.2 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[9/23] nextcloud:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[10/23] drupal:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[11/23] joomla:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[12/23] matomo:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[13/23] mediawiki:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[14/23] owncloud:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 1.1.0 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 1.1.0 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[15/23] phpmyadmin:latest (S6-blind, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[16/23] chronograf:latest (S6-blind, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[17/23] flink:latest (S6-blind, C2-minimal-config)
+    port=6123 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8081 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[18/23] couchbase:latest (S6-blind, C0)
+    port=8091 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8092 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=18091 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=18092 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[19/23] rethinkdb:latest (S6-blind, C2-minimal-config)
+    port=8080 tls ok pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=28015 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=29015 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[20/23] kapacitor:latest (S6-blind, C2-minimal-config)
+    port=0 unknown no_listener pq=None predicted={'tls': {'label': True, 'reason': 'Go 1.26.10 crypto/tls default (usr/bin/kapacitor)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[21/23] arangodb:latest (S6-blind, C2-minimal-config)
+    port=8529 tls ok pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[22/23] xwiki:latest (S6-blind, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[23/23] tomee:latest (S6-blind, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'Java JSSE 25.0.5.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+corpus run complete
+=== loop2 complete 2026-12-10T18:50:53Z
