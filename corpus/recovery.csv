@@ -1,0 +1,8 @@
+image,stratum,software,condition,run_args,notes
+haproxy:latest,S1-official,haproxy,C2-minimal-config,"-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",recovery: minimal TLS config (no groups set)
+haproxy:alpine,S1-official,haproxy,C2-minimal-config,"-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",recovery: minimal TLS config (no groups set)
+cgr.dev/chainguard/haproxy:latest,S3-hardened,haproxy,C2-minimal-config,"-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",recovery: minimal TLS config (no groups set)
+cassandra:latest,S1-official,cassandra,C0,"--memory 2g -e MAX_HEAP_SIZE=512M -e HEAP_NEWSIZE=128M",recovery: 2 GB memory (OOM at 512 MB)
+couchdb:latest,S1-official,couchdb,C0,"-e COUCHDB_USER=admin -e COUCHDB_PASSWORD=pqcr",recovery: admin credentials
+ghost:latest,S1-official,ghost,C0,"-e NODE_ENV=development",recovery: SQLite dev mode instead of MySQL
+nextcloud:latest,S1-official,nextcloud,C0,"--memory 1g --pids-limit 2048",recovery: more memory and processes

@@ -34,6 +34,8 @@ def ensure_certs(probe_image: str, certs: Path) -> Path:
                         "-subj /CN=target -keyout /out/s.key -out /out/s.crt && "
                         "openssl pkcs12 -export -in /out/s.crt -inkey /out/s.key -out /out/s.p12 "
                         "-passout pass:changeit && chmod 644 /out/*"], check=True)
+    if not (certs / "s.pem").exists():  # cert + key in one file, for HAProxy's `crt`
+        (certs / "s.pem").write_bytes((certs / "s.crt").read_bytes() + (certs / "s.key").read_bytes())
     for asset in (REPO / "corpus" / "assets").iterdir():
         (certs / asset.name).write_bytes(asset.read_bytes())
     return certs
