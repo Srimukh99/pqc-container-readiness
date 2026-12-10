@@ -22,7 +22,7 @@ from harness.run_image import REPO
 
 THEIA_STOCK = ("pqcr-theia-stock", "https://github.com/cbomkit/cbomkit-theia.git#v1.1.2")
 THEIA_PR = ("pqcr-theia-pr", "https://github.com/Srimukh99/cbomkit-theia.git#feat/opensslconf-tls-groups")
-THEIA_FIX = ("pqcr-theia-fix", "https://github.com/Srimukh99/cbomkit-theia.git#7195236")  # PR #261 + groups-only fix
+THEIA_FIX = ("pqcr-theia-fix", "https://github.com/Srimukh99/cbomkit-theia.git#feat/opensslconf-tls-groups")  # PR #261 incl. groups-only fix 7195236
 CDXGEN_TAGS = ["ghcr.io/cyclonedx/cdxgen:v13.8.0", "ghcr.io/cyclonedx/cdxgen:latest"]
 # cdxgen moved to the @cdxgen/cdxgen npm package for v13; build it from npm at a pinned version.
 CDXGEN_NPM = ("pqcr-cdxgen:13.9.0", "13.9.0")
