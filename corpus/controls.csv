@@ -1,0 +1,3 @@
+image,stratum,software,condition,run_args,notes
+pqcr-syn/nginx-cnf-classical:test,S0-control,nginx,C0,,Groups set only in openssl.cnf (classical)
+pqcr-syn/nginx-cnf-hybrid:test,S0-control,nginx,C0,,Groups set only in openssl.cnf (hybrid first)
