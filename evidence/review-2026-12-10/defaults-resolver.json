@@ -1,0 +1,922 @@
+[
+ {
+  "image": "pqcr-syn/nginx-bookworm:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "openssl<3.5",
+  "inventory": {
+   "openssl": [
+    "3.0.22"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-trixie:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-trixie-classical-override:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-alpine321:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "openssl<3.5",
+  "inventory": {
+   "openssl": [
+    "3.3.7"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-alpine323:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-bookworm:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.0.22"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "9.2"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-trixie:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/go124-tls:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "go>=1.24",
+  "inventory": {
+   "openssl": [],
+   "crypto_policies": null,
+   "go": [
+    "1.24.13"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-ubuntu2204:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "openssl<3.5",
+  "inventory": {
+   "openssl": [
+    "3.0.2"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-ubuntu2404:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "openssl<3.5",
+  "inventory": {
+   "openssl": [
+    "3.0.13"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-ubuntu2604:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.5"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.27.3"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-ubuntu2204:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.0.2"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "8.9"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-ubuntu2404:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.0.13"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "9.6"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-ubi9:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "el9-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": "20260714-1.git65b74f7.el9",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-ubi10:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "el10-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": "20260811-1.git4dcd294.el10",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-al2023:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "el9-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.8"
+   ],
+   "crypto_policies": "20260224-1.gitea0f072.amzn2023.0.6",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-fedora:test",
+  "protocol": "tls",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "4.0.3"
+   ],
+   "crypto_policies": "20260713-2.gitc42da77.fc45",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-centos10:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": "20260811-1.git4dcd294.el10",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "9.9"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/sshd-al2023:test",
+  "protocol": "ssh",
+  "stratum": "S0-synthetic",
+  "observed": false,
+  "assumed": false,
+  "row": "el9-ssh-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.8"
+   ],
+   "crypto_policies": "20260224-1.gitea0f072.amzn2023.0.6",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "9.9"
+   ]
+  }
+ },
+ {
+  "image": "traefik:latest",
+  "protocol": "tls",
+  "stratum": "S1-official",
+  "observed": true,
+  "assumed": true,
+  "row": "go>=1.24",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.27.4"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "python:3.12",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "python:3.13",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "python:3.13-alpine",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "python:3.14",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "node:20",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": false,
+  "assumed": false,
+  "row": "node<22.20",
+  "inventory": {
+   "openssl": [
+    "3.0.19"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [
+    "20.20.2"
+   ],
+   "mysql": [],
+   "openssh": [
+    "9.2"
+   ]
+  }
+ },
+ {
+  "image": "node:22",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "node>=22.20|24",
+  "inventory": {
+   "openssl": [
+    "3.0.22"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [
+    "22.24.0"
+   ],
+   "mysql": [],
+   "openssh": [
+    "9.2"
+   ]
+  }
+ },
+ {
+  "image": "node:24",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "node>=22.20|24",
+  "inventory": {
+   "openssl": [
+    "3.0.22"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [
+    "24.24.0"
+   ],
+   "mysql": [],
+   "openssh": [
+    "9.2"
+   ]
+  }
+ },
+ {
+  "image": "node:lts-alpine",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "node>=22.20|24",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [
+    "26.15.0"
+   ],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "eclipse-temurin:21",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": false,
+  "assumed": false,
+  "row": "jdk<25.0.5",
+  "inventory": {
+   "openssl": [
+    "3.5.5"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.27.3"
+   ],
+   "java": [
+    "21.0.13.1"
+   ],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "eclipse-temurin:25",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "jdk>=25.0.5",
+  "inventory": {
+   "openssl": [
+    "3.5.5"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.27.3"
+   ],
+   "java": [
+    "25.0.5.1"
+   ],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "golang:1.23",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": false,
+  "assumed": false,
+  "row": "go<1.24",
+  "inventory": {
+   "openssl": [
+    "3.0.16"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.23.12"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "9.2"
+   ]
+  }
+ },
+ {
+  "image": "golang:1.24",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "go>=1.24",
+  "inventory": {
+   "openssl": [
+    "3.5.4"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.24.13"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "golang:1.25",
+  "protocol": "tls",
+  "stratum": "S1-runtime",
+  "observed": true,
+  "assumed": true,
+  "row": "go>=1.24",
+  "inventory": {
+   "openssl": [
+    "3.5.6"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.25.14"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.0"
+   ]
+  }
+ },
+ {
+  "image": "registry.access.redhat.com/ubi9/httpd-24:latest",
+  "protocol": "tls",
+  "stratum": "S3-hardened",
+  "observed": false,
+  "assumed": false,
+  "row": "el9-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": "20260714-1.git65b74f7.el9",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "registry.access.redhat.com/ubi10/httpd-24:latest",
+  "protocol": "tls",
+  "stratum": "S3-hardened",
+  "observed": true,
+  "assumed": true,
+  "row": "el10-policy",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": "20260811-1.git4dcd294.el10",
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "gitea/gitea:latest",
+  "protocol": "ssh",
+  "stratum": "S2-community",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.5.9"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.27.4"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.3"
+   ]
+  }
+ },
+ {
+  "image": "portainer/portainer-ce:latest",
+  "protocol": "tls",
+  "stratum": "S2-community",
+  "observed": true,
+  "assumed": true,
+  "row": "go>=1.24",
+  "inventory": {
+   "openssl": [],
+   "crypto_policies": null,
+   "go": [
+    "1.26.11"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "mysql:latest",
+  "protocol": "tls",
+  "stratum": "S1-official",
+  "observed": true,
+  "assumed": true,
+  "row": "mysql>=26",
+  "inventory": {
+   "openssl": [
+    "0.10.74",
+    "3.5.9"
+   ],
+   "crypto_policies": "20260714-1.git65b74f7.0.1.el9",
+   "go": [
+    "1.24.6"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [
+    "26.10.0.1"
+   ],
+   "openssh": []
+  }
+ },
+ {
+  "image": "mysql:lts",
+  "protocol": "tls",
+  "stratum": "S1-official",
+  "observed": null,
+  "assumed": false,
+  "row": "mysql<26",
+  "inventory": {
+   "openssl": [
+    "0.10.74",
+    "3.5.9"
+   ],
+   "crypto_policies": "20260714-1.git65b74f7.0.1.el9",
+   "go": [
+    "1.24.6"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [
+    "9.7.4.1"
+   ],
+   "openssh": []
+  }
+ },
+ {
+  "image": "mariadb:latest",
+  "protocol": "tls",
+  "stratum": "S1-official",
+  "observed": true,
+  "assumed": true,
+  "row": "openssl>=3.5",
+  "inventory": {
+   "openssl": [
+    "3.5.5"
+   ],
+   "crypto_policies": null,
+   "go": [
+    "1.24.6",
+    "1.27.3"
+   ],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "elasticsearch:9.2.0",
+  "protocol": "tls",
+  "stratum": "S1-official",
+  "observed": false,
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)",
+  "inventory": {}
+ },
+ {
+  "image": "kong:latest",
+  "protocol": "tls",
+  "stratum": "S2-community",
+  "observed": false,
+  "assumed": false,
+  "row": "openssl<3.5",
+  "inventory": {
+   "openssl": [
+    "3.0.13"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "linuxserver/openssh-server:latest",
+  "protocol": "ssh",
+  "stratum": "S2-community",
+  "observed": true,
+  "assumed": true,
+  "row": "openssh>=8.5",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": [
+    "10.3"
+   ]
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-cnf-classical:test",
+  "protocol": "tls",
+  "stratum": "S0-control",
+  "observed": false,
+  "assumed": false,
+  "row": "stated",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ },
+ {
+  "image": "pqcr-syn/nginx-cnf-hybrid:test",
+  "protocol": "tls",
+  "stratum": "S0-control",
+  "observed": true,
+  "assumed": true,
+  "row": "stated",
+  "inventory": {
+   "openssl": [
+    "3.5.10"
+   ],
+   "crypto_policies": null,
+   "go": [],
+   "java": [],
+   "node": [],
+   "mysql": [],
+   "openssh": []
+  }
+ }
+]

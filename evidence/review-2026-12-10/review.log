@@ -1,0 +1,809 @@
+=== start Wed Dec  9 22:50:24 CST 2026
+===== crypto-policy back-ends
+----- registry.access.redhat.com/ubi10/httpd-24:latest
+NAME="Red Hat Enterprise Linux"
+VERSION="10.3 (Coughlan)"
+crypto-policies-20260811-1.git4dcd294.el10.noarch
+openssl-libs-3.5.9-1.el10_3.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  7 09:21 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  7 09:21 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  7 09:21 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- registry.access.redhat.com/ubi9/httpd-24:latest
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+crypto-policies-20260714-1.git65b74f7.el9.noarch
+openssl-libs-3.5.9-1.el9_9.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  8 21:52 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  8 21:52 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  8 21:52 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-ubi10:test
+NAME="Red Hat Enterprise Linux"
+VERSION="10.3 (Coughlan)"
+crypto-policies-20260811-1.git4dcd294.el10.noarch
+openssl-libs-3.5.9-1.el10_3.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  7 09:21 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  7 09:21 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  7 09:21 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-ubi9:test
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+crypto-policies-20260714-1.git65b74f7.el9.noarch
+openssl-libs-3.5.9-1.el9_9.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  2 08:01 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  2 08:01 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  2 08:01 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-al2023:test
+NAME="Amazon Linux"
+VERSION="2023"
+crypto-policies-20260224-1.gitea0f072.amzn2023.0.6.noarch
+openssl-libs-3.5.8-1.amzn2023.0.4.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Nov 27 04:12 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Nov 27 04:12 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Nov 27 04:12 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/sshd-al2023:test
+NAME="Amazon Linux"
+VERSION="2023"
+crypto-policies-20260224-1.gitea0f072.amzn2023.0.6.noarch
+openssl-libs-3.5.8-1.amzn2023.0.4.aarch64
+openssh-server-9.9p1-16.amzn2023.0.1.aarch64
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Nov 27 04:12 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Nov 27 04:12 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Nov 27 04:12 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+
+===== MySQL runtime
+----- mysql:lts (system)
+9.7.4
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> 20A026A5FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups X25519 -> 207076A1FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> 20E0E28AFFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:lts (hybrid-cnf)
+9.7.4
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> 2070E788FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups X25519 -> 20F00890FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> 20509DA1FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:latest (system)
+26.10.0
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_kex	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+mysqlx_tls_kex	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+replication_tls_kex	
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_kex	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: X25519, 253 bits 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:latest (hybrid-cnf)
+26.10.0
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_kex	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+mysqlx_tls_kex	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+replication_tls_kex	
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_kex	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: X25519, 253 bits 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+review diag complete
+build pqcr-cbomgen:1.9.3 failed: src/version_resolver.c.o
+5.247 [ 14%] Building C object CMakeFiles/cbom-tests.dir/src/path_utils.c.o
+5.260 [ 14%] Building C object CMakeFiles/cbom-tests.dir/tests/test_globals.c.o
+5.294 [ 14%] Linking C executable cbom-tests
+5.336 [ 14%] Built target cbom-tests
+5.336 gmake: *** [Makefile:146: all] Error 2
+------
+Dockerfile:4
+--------------------
+   3 |         libssl-dev libjson-c-dev libyaml-dev libjansson-dev libcurl4-openssl-dev libncurses-dev && rm -rf /var/lib/apt/lists/*
+   4 | >>> RUN (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen \
+   5 | >>>      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen) \
+   6 | >>>     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit \
+   7 | >>>     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build
+   8 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen)     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build" did not complete successfully: exit code: 2
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y1evtscuxgc1qhjit6d83pvnp
+
+build pqcr-cbomgen:1.9.3 failed: .c.o
+5.134 [ 14%] Building C object CMakeFiles/cbom-cert-tests.dir/src/path_utils.c.o
+5.153 [ 14%] Building C object CMakeFiles/cbom-cert-tests.dir/tests/test_globals.c.o
+5.180 [ 14%] Linking C executable cbom-cert-tests
+5.222 [ 14%] Built target cbom-cert-tests
+5.223 gmake: *** [Makefile:146: all] Error 2
+------
+Dockerfile:4
+--------------------
+   3 |         libssl-dev libjson-c-dev libyaml-dev libjansson-dev libcurl4-openssl-dev libncurses-dev && rm -rf /var/lib/apt/lists/*
+   4 | >>> RUN (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen \
+   5 | >>>      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen) \
+   6 | >>>     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit \
+   7 | >>>     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build
+   8 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen)     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build" did not complete successfully: exit code: 2
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y73k691d703adzw6tzo8n8dqt
+
+=== done Wed Dec  9 22:52:10 CST 2026
+=== start Wed Dec  9 22:54:29 CST 2026
+[theia-rebased] pqcr-syn/nginx-bookworm:test rc=0 bytes=16859 31s
+[theia-rebased] pqcr-syn/nginx-trixie:test rc=0 bytes=16859 27s
+[theia-rebased] pqcr-syn/nginx-trixie-classical-override:test rc=0 bytes=16859 27s
+[theia-rebased] pqcr-syn/nginx-alpine321:test rc=0 bytes=2281783 63s
+[theia-rebased] pqcr-syn/nginx-alpine323:test rc=0 bytes=2277879 66s
+[theia-rebased] pqcr-syn/sshd-bookworm:test rc=0 bytes=4240 35s
+[theia-rebased] pqcr-syn/sshd-trixie:test rc=0 bytes=9012 32s
+[theia-rebased] pqcr-syn/go124-tls:test rc=0 bytes=711300 1s
+[theia-rebased] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=17189 32s
+[theia-rebased] pqcr-syn/nginx-ubuntu2404:test rc=0 bytes=16859 29s
+[theia-rebased] pqcr-syn/nginx-ubuntu2604:test rc=0 bytes=16859 20s
+[theia-rebased] pqcr-syn/sshd-ubuntu2204:test rc=0 bytes=5360 27s
+[theia-rebased] pqcr-syn/sshd-ubuntu2404:test rc=0 bytes=4240 32s
+[theia-rebased] pqcr-syn/nginx-ubi9:test rc=0 bytes=7649141 115s
+[theia-rebased] pqcr-syn/nginx-ubi10:test rc=0 bytes=8700313 99s
+[theia-rebased] pqcr-syn/nginx-al2023:test rc=0 bytes=10586738 122s
+[theia-rebased] pqcr-syn/nginx-fedora:test rc=0 bytes=7046368 137s
+[theia-rebased] pqcr-syn/sshd-centos10:test rc=0 bytes=8660800 90s
+[theia-rebased] pqcr-syn/sshd-al2023:test rc=0 bytes=10585309 139s
+[theia-rebased] traefik:latest rc=0 bytes=5116217 55s
+[theia-rebased] python:3.12 rc=124 bytes=0 600s
+[theia-rebased] python:3.13 rc=124 bytes=0 600s
+[theia-rebased] python:3.13-alpine rc=0 bytes=5711536 73s
+[theia-rebased] python:3.14 rc=124 bytes=0 600s
+[theia-rebased] node:20 rc=124 bytes=0 600s
+[theia-rebased] node:22 rc=124 bytes=0 600s
+[theia-rebased] node:24 rc=124 bytes=0 600s
+[theia-rebased] node:lts-alpine rc=0 bytes=2279224 66s
+[theia-rebased] eclipse-temurin:21 rc=0 bytes=6396696 49s
+[theia-rebased] eclipse-temurin:25 rc=0 bytes=6388575 37s
+[theia-rebased] golang:1.23 rc=0 bytes=8233924 190s
+[theia-rebased] golang:1.24 rc=0 bytes=10786064 179s
+[theia-rebased] golang:1.25 rc=0 bytes=10786680 185s
+[theia-rebased] registry.access.redhat.com/ubi9/httpd-24:latest rc=0 bytes=7641119 134s
+[theia-rebased] registry.access.redhat.com/ubi10/httpd-24:latest rc=0 bytes=8692291 117s
+[theia-rebased] gitea/gitea:latest rc=0 bytes=5121266 65s
+[theia-rebased] portainer/portainer-ce:latest rc=0 bytes=556499 2s
+[theia-rebased] mysql:latest rc=0 bytes=10032838 145s
+[theia-rebased] mysql:lts rc=0 bytes=10500270 267s
+[theia-rebased] mariadb:latest rc=0 bytes=6392823 65s
+[theia-rebased] elasticsearch:9.2.0 rc=0 bytes=9111225 96s
+[theia-rebased] kong:latest rc=0 bytes=6410801 100s
+[theia-rebased] linuxserver/openssh-server:latest rc=0 bytes=5116217 62s
+[theia-rebased] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=36831 31s
+[theia-rebased] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=36891 27s
+cbom run complete
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T06:52:38Z
+Compiler: /usr/bin/cc 14.2.0
+OpenSSL: 3.5.10
+libcurl: 8.14.1
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.
+[cbomgen] pqcr-syn/nginx-bookworm:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-trixie:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-trixie-classical-override:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-alpine321:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-alpine323:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/sshd-bookworm:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/sshd-trixie:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/go124-tls:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubuntu2404:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-ubuntu2604:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-ubuntu2204:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/sshd-ubuntu2404:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-ubi9:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubi10:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-al2023:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-fedora:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-centos10:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-al2023:test rc=0 bytes=948 1s
+[cbomgen] traefik:latest rc=0 bytes=948 0s
+[cbomgen] python:3.12 rc=0 bytes=948 3s
+[cbomgen] python:3.13 rc=0 bytes=948 3s
+[cbomgen] python:3.13-alpine rc=0 bytes=948 0s
+[cbomgen] python:3.14 rc=0 bytes=948 3s
+[cbomgen] node:20 rc=0 bytes=948 3s
+[cbomgen] node:22 rc=0 bytes=948 3s
+[cbomgen] node:24 rc=0 bytes=948 3s
+[cbomgen] node:lts-alpine rc=0 bytes=948 1s
+[cbomgen] eclipse-temurin:21 rc=0 bytes=948 1s
+[cbomgen] eclipse-temurin:25 rc=0 bytes=948 1s
+[cbomgen] golang:1.23 rc=0 bytes=948 2s
+[cbomgen] golang:1.24 rc=0 bytes=948 2s
+[cbomgen] golang:1.25 rc=0 bytes=948 2s
+[cbomgen] registry.access.redhat.com/ubi9/httpd-24:latest rc=0 bytes=948 1s
+[cbomgen] registry.access.redhat.com/ubi10/httpd-24:latest rc=0 bytes=948 1s
+[cbomgen] gitea/gitea:latest rc=0 bytes=948 0s
+[cbomgen] portainer/portainer-ce:latest rc=0 bytes=948 0s
+[cbomgen] mysql:latest rc=0 bytes=948 2s
+[cbomgen] mysql:lts rc=0 bytes=948 2s
+[cbomgen] mariadb:latest rc=0 bytes=948 1s
+[cbomgen] elasticsearch:9.2.0 rc=0 bytes=948 2s
+[cbomgen] kong:latest rc=0 bytes=948 1s
+[cbomgen] linuxserver/openssh-server:latest rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=948 0s
+cbom run complete
+=== done Thu Dec 10 01:03:44 CST 2026
+=== start cbomgen-amd64 Thu Dec 10 08:47:02 CST 2026
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T14:48:05Z
+Compiler: /usr/bin/cc 14.2.0
+OpenSSL: 3.5.10
+libcurl: 8.14.1
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.
+[cbomgen] pqcr-syn/nginx-bookworm:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-trixie:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-trixie-classical-override:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-alpine321:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-alpine323:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/sshd-bookworm:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-trixie:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/go124-tls:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubuntu2404:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubuntu2604:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-ubuntu2204:test rc=0 bytes=948 0s
+[cbomgen] pqcr-syn/sshd-ubuntu2404:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubi9:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-ubi10:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-al2023:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/nginx-fedora:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-centos10:test rc=0 bytes=948 1s
+[cbomgen] pqcr-syn/sshd-al2023:test rc=0 bytes=948 1s
+[cbomgen] traefik:latest rc=0 bytes=948 1s
+[cbomgen] python:3.12 rc=0 bytes=948 4s
+[cbomgen] python:3.13 rc=0 bytes=948 4s
+[cbomgen] python:3.13-alpine rc=0 bytes=948 0s
+[cbomgen] python:3.14 rc=0 bytes=948 4s
+[cbomgen] node:20 rc=0 bytes=948 4s
+[cbomgen] node:22 rc=0 bytes=948 3s
+=== start cbomgen-noble Thu Dec 10 08:54:39 CST 2026
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T14:55:10Z
+Compiler: /usr/bin/cc 13.3.0
+OpenSSL: 3.0.13
+libcurl: 8.5.0
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.j
+[cbomgen] pqcr-syn/nginx-trixie:test rc=0 bytes=943296 2s
+cbom run complete
+smoke ok
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T14:55:10Z
+Compiler: /usr/bin/cc 13.3.0
+OpenSSL: 3.0.13
+libcurl: 8.5.0
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.j
+[cbomgen] pqcr-syn/nginx-bookworm:test rc=0 bytes=937177 2s
+[cbomgen] pqcr-syn/nginx-trixie-classical-override:test rc=0 bytes=943226 2s
+[cbomgen] pqcr-syn/nginx-alpine321:test rc=0 bytes=977236 1s
+[cbomgen] pqcr-syn/nginx-alpine323:test rc=0 bytes=961137 1s
+[cbomgen] pqcr-syn/sshd-bookworm:test rc=0 bytes=113406 2s
+[cbomgen] pqcr-syn/sshd-trixie:test rc=0 bytes=115702 2s
+[cbomgen] pqcr-syn/go124-tls:test rc=0 bytes=1134556 1s
+[cbomgen] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=947852 2s
+[cbomgen] pqcr-syn/nginx-ubuntu2404:test rc=0 bytes=946535 2s
+[cbomgen] pqcr-syn/nginx-ubuntu2604:test rc=0 bytes=1125073 17s
+[cbomgen] pqcr-syn/sshd-ubuntu2204:test rc=0 bytes=124229 2s
+[cbomgen] pqcr-syn/sshd-ubuntu2404:test rc=0 bytes=122775 2s
+[cbomgen] pqcr-syn/nginx-ubi9:test rc=0 bytes=1097343 2s
+[cbomgen] pqcr-syn/nginx-ubi10:test rc=0 bytes=1077077 2s
+[cbomgen] pqcr-syn/nginx-al2023:test rc=0 bytes=1123341 3s
+[cbomgen] pqcr-syn/nginx-fedora:test rc=0 bytes=1109661 5s
+[cbomgen] pqcr-syn/sshd-centos10:test rc=0 bytes=1036410 2s
+[cbomgen] pqcr-syn/sshd-al2023:test rc=0 bytes=1125309 3s
+[cbomgen] traefik:latest rc=0 bytes=957870 2s
+[cbomgen] python:3.12 rc=0 bytes=1388748 9s
+[cbomgen] python:3.13 rc=0 bytes=1388976 9s
+[cbomgen] python:3.13-alpine rc=0 bytes=957751 2s
+[cbomgen] python:3.14 rc=0 bytes=1388976 9s
+[cbomgen] node:20 rc=0 bytes=1464454 9s
+[cbomgen] node:22 rc=0 bytes=1394090 8s
+[cbomgen] node:24 rc=0 bytes=1394110 10s
+[cbomgen] node:lts-alpine rc=0 bytes=951103 2s
+[cbomgen] eclipse-temurin:21 rc=0 bytes=1132859 19s
+[cbomgen] eclipse-temurin:25 rc=0 bytes=1115325 19s
+[cbomgen] golang:1.23 rc=0 bytes=1497680 8s
+[cbomgen] golang:1.24 rc=0 bytes=4745917 9s
+[cbomgen] golang:1.25 rc=0 bytes=4743439 10s
+[cbomgen] registry.access.redhat.com/ubi9/httpd-24:latest rc=0 bytes=1106817 3s
+[cbomgen] registry.access.redhat.com/ubi10/httpd-24:latest rc=0 bytes=1096460 3s
+[cbomgen] gitea/gitea:latest rc=0 bytes=968307 2s
+[cbomgen] portainer/portainer-ce:latest rc=0 bytes=889347 1s
+[cbomgen] mysql:latest rc=0 bytes=1035785 3s
+[cbomgen] mysql:lts rc=0 bytes=1035767 4s
+[cbomgen] mariadb:latest rc=0 bytes=1160126 19s
+[cbomgen] elasticsearch:9.2.0 rc=0 bytes=1253835 3s
+[cbomgen] kong:latest rc=0 bytes=935862 3s
+[cbomgen] linuxserver/openssh-server:latest rc=0 bytes=1030343 2s
+[cbomgen] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=943256 2s
+[cbomgen] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=943196 2s
+cbom run complete
+=== done Thu Dec 10 09:08:30 CST 2026

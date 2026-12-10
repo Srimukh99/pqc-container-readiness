@@ -1,0 +1,390 @@
+=== start Wed Dec  9 22:50:24 CST 2026
+===== crypto-policy back-ends
+----- registry.access.redhat.com/ubi10/httpd-24:latest
+NAME="Red Hat Enterprise Linux"
+VERSION="10.3 (Coughlan)"
+crypto-policies-20260811-1.git4dcd294.el10.noarch
+openssl-libs-3.5.9-1.el10_3.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  7 09:21 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  7 09:21 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  7 09:21 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- registry.access.redhat.com/ubi9/httpd-24:latest
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+crypto-policies-20260714-1.git65b74f7.el9.noarch
+openssl-libs-3.5.9-1.el9_9.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  8 21:52 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  8 21:52 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  8 21:52 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-ubi10:test
+NAME="Red Hat Enterprise Linux"
+VERSION="10.3 (Coughlan)"
+crypto-policies-20260811-1.git4dcd294.el10.noarch
+openssl-libs-3.5.9-1.el10_3.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  7 09:21 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  7 09:21 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  7 09:21 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+KexAlgorithms mlkem768x25519-sha256,mlkem768nistp256-sha256,mlkem1024nistp384-sha384,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-ubi9:test
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+crypto-policies-20260714-1.git65b74f7.el9.noarch
+openssl-libs-3.5.9-1.el9_9.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Dec  2 08:01 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Dec  2 08:01 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Dec  2 08:01 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/nginx-al2023:test
+NAME="Amazon Linux"
+VERSION="2023"
+crypto-policies-20260224-1.gitea0f072.amzn2023.0.6.noarch
+openssl-libs-3.5.8-1.amzn2023.0.4.aarch64
+package openssh-server is not installed
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Nov 27 04:12 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Nov 27 04:12 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Nov 27 04:12 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+----- pqcr-syn/sshd-al2023:test
+NAME="Amazon Linux"
+VERSION="2023"
+crypto-policies-20260224-1.gitea0f072.amzn2023.0.6.noarch
+openssl-libs-3.5.8-1.amzn2023.0.4.aarch64
+openssh-server-9.9p1-16.amzn2023.0.1.aarch64
+policy: DEFAULT
+lrwxrwxrwx 1 root root 46 Nov 27 04:12 /etc/crypto-policies/back-ends/openssh.config -> /usr/share/crypto-policies/DEFAULT/openssh.txt
+lrwxrwxrwx 1 root root 52 Nov 27 04:12 /etc/crypto-policies/back-ends/opensshserver.config -> /usr/share/crypto-policies/DEFAULT/opensshserver.txt
+lrwxrwxrwx 1 root root 49 Nov 27 04:12 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+8:# Note that you can include other files from the main configuration
+9:# file using the .include directive.
+10:#.include filename
+76:.include /etc/pki/tls/openssl.d
+85:.include = /etc/crypto-policies/back-ends/opensslcnf.config
+
+===== MySQL runtime
+----- mysql:lts (system)
+9.7.4
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> 20A026A5FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups X25519 -> 207076A1FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> 20E0E28AFFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:lts (hybrid-cnf)
+9.7.4
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> 2070E788FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups X25519 -> 20F00890FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> 20509DA1FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:latest (system)
+26.10.0
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_kex	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+mysqlx_tls_kex	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+replication_tls_kex	
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_kex	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: X25519, 253 bits 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+----- mysql:latest (hybrid-cnf)
+26.10.0
+admin_ssl_ca	
+admin_ssl_capath	
+admin_ssl_cert	
+admin_ssl_cipher	
+admin_ssl_crl	
+admin_ssl_crlpath	
+admin_ssl_key	
+admin_tls_ciphersuites	
+admin_tls_kex	
+admin_tls_version	TLSv1.2,TLSv1.3
+binlog_group_commit_sync_delay	0
+binlog_group_commit_sync_no_delay_count	0
+group_concat_max_len	1024
+group_replication_consistency	BEFORE_ON_PRIMARY_FAILOVER
+innodb_log_group_home_dir	./
+mysqlx_ssl_ca	
+mysqlx_ssl_capath	
+mysqlx_ssl_cert	
+mysqlx_ssl_cipher	
+mysqlx_ssl_crl	
+mysqlx_ssl_crlpath	
+mysqlx_ssl_key	
+mysqlx_tls_kex	
+performance_schema_show_processlist	OFF
+replica_checkpoint_group	512
+replication_tls_kex	
+slave_checkpoint_group	512
+ssl_ca	ca.pem
+ssl_capath	
+ssl_cert	server-cert.pem
+ssl_cipher	
+ssl_crl	
+ssl_crlpath	
+ssl_fips_mode	OFF
+ssl_key	server-key.pem
+ssl_session_cache_mode	ON
+ssl_session_cache_timeout	300
+tls_certificates_enforced_validation	OFF
+tls_ciphersuites	
+tls_kex	
+tls_version	TLSv1.2,TLSv1.3
+Current_tls_ca	ca.pem
+Current_tls_capath	
+Current_tls_cert	server-cert.pem
+Current_tls_cipher	
+Current_tls_ciphersuites	
+Current_tls_crl	
+Current_tls_crlpath	
+Current_tls_key	server-key.pem
+Current_tls_version	TLSv1.2,TLSv1.3
+Mysqlx_ssl_cipher	
+Mysqlx_ssl_version	
+Ssl_cipher	
+Ssl_version	
+  client groups X25519MLKEM768:X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups X25519 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: X25519, 253 bits 
+  client groups secp256r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, prime256v1, 256 bits 
+  client groups X25519MLKEM768 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Negotiated TLS1.3 group: X25519MLKEM768 
+  client groups secp384r1 -> verify error:num=19:self-signed certificate in certificate chain CONNECTION ESTABLISHED Verification error: self-signed certificate in certificate chain Peer Temp Key: ECDH, secp384r1, 384 bits 
+review diag complete
+build pqcr-cbomgen:1.9.3 failed: src/version_resolver.c.o
+5.247 [ 14%] Building C object CMakeFiles/cbom-tests.dir/src/path_utils.c.o
+5.260 [ 14%] Building C object CMakeFiles/cbom-tests.dir/tests/test_globals.c.o
+5.294 [ 14%] Linking C executable cbom-tests
+5.336 [ 14%] Built target cbom-tests
+5.336 gmake: *** [Makefile:146: all] Error 2
+------
+Dockerfile:4
+--------------------
+   3 |         libssl-dev libjson-c-dev libyaml-dev libjansson-dev libcurl4-openssl-dev libncurses-dev && rm -rf /var/lib/apt/lists/*
+   4 | >>> RUN (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen \
+   5 | >>>      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen) \
+   6 | >>>     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit \
+   7 | >>>     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build
+   8 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen)     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build" did not complete successfully: exit code: 2
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y1evtscuxgc1qhjit6d83pvnp
+
+build pqcr-cbomgen:1.9.3 failed: .c.o
+5.134 [ 14%] Building C object CMakeFiles/cbom-cert-tests.dir/src/path_utils.c.o
+5.153 [ 14%] Building C object CMakeFiles/cbom-cert-tests.dir/tests/test_globals.c.o
+5.180 [ 14%] Linking C executable cbom-cert-tests
+5.222 [ 14%] Built target cbom-cert-tests
+5.223 gmake: *** [Makefile:146: all] Error 2
+------
+Dockerfile:4
+--------------------
+   3 |         libssl-dev libjson-c-dev libyaml-dev libjansson-dev libcurl4-openssl-dev libncurses-dev && rm -rf /var/lib/apt/lists/*
+   4 | >>> RUN (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen \
+   5 | >>>      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen) \
+   6 | >>>     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit \
+   7 | >>>     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build
+   8 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c (git clone --depth 1 --branch v1.9.3 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen      || git clone --depth 1 https://github.com/CipherIQ/cbom-generator.git /opt/cbomgen)     && cd /opt/cbomgen && git log -1 --format=%H > /opt/cbomgen.commit     && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 && cmake --install build" did not complete successfully: exit code: 2
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y73k691d703adzw6tzo8n8dqt
+
+=== done Wed Dec  9 22:52:10 CST 2026
