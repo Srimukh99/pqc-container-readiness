@@ -15,6 +15,7 @@ _MENTION = re.compile(r"x25519mlkem768|secp256r1mlkem768|secp384r1mlkem1024|mlke
 @dataclass
 class CbomClaim:
     tls_groups: set[str] = field(default_factory=set)
+    config_groups: set[str] = field(default_factory=set)  # e.g. theia:openssl:Groups property (unstructured)
     mentions_hybrid: bool = False
 
     @property
@@ -30,6 +31,11 @@ def parse_cbom(doc) -> CbomClaim:
             for k, v in o.items():
                 if k == "tlsGroups" and isinstance(v, list):
                     claim.tls_groups |= {str(g).lower() for g in v}
+                elif k == "properties" and isinstance(v, list):
+                    for p in v:
+                        if isinstance(p, dict) and str(p.get("name", "")).lower().endswith(":groups"):
+                            claim.config_groups |= {g.strip().lower() for g in str(p.get("value", "")).split(":") if g.strip()}
+                    walk(v)
                 else:
                     walk(v)
         elif isinstance(o, list):
@@ -47,3 +53,11 @@ def score(claim: CbomClaim, observed_pq: bool) -> str:
     if not claim.tls_groups:
         return "silent"
     return "correct" if claim.claims_hybrid == observed_pq else "wrong"
+
+
+def score_loose(claim: CbomClaim, observed_pq: bool) -> str:
+    """As score(), but also accepts groups recorded as an unstructured config property."""
+    groups = claim.tls_groups or claim.config_groups
+    if not groups:
+        return "silent"
+    return "correct" if bool(groups & HYBRID) == observed_pq else "wrong"

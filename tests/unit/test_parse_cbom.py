@@ -33,3 +33,12 @@ def test_score_cases():
     assert score(hyb, True) == "correct" and score(cls, False) == "correct"
     assert score(cls, True) == "wrong" and score(hyb, False) == "wrong"
     assert score(none, True) == "silent" and score(none, False) == "silent"
+
+
+def test_config_property_groups_are_loose_only():
+    from cbom.parse_cbom import score_loose
+    doc = {"components": [{"name": "openssl.cnf", "properties": [
+        {"name": "theia:openssl:Groups", "value": "X25519MLKEM768:X25519"}]}]}
+    c = parse_cbom(doc)
+    assert c.tls_groups == set() and c.config_groups == {"x25519mlkem768", "x25519"}
+    assert score(c, True) == "silent" and score_loose(c, True) == "correct" and score_loose(c, False) == "wrong"

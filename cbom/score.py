@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from analysis.analyze import pct
-from cbom.parse_cbom import parse_cbom, score
+from cbom.parse_cbom import parse_cbom, score, score_loose
 
 TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci"]
 
@@ -46,6 +46,7 @@ def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False) -> str:
     obs = observed_by_image(Path(corpus))
     rows = []
     res: dict[str, Counter] = {t: Counter() for t in TOOLS}
+    loose: dict[str, Counter] = {t: Counter() for t in TOOLS}
     wrong: list[str] = []
     for img, o in sorted(obs.items()):
         if exclude_synthetic and o["stratum"].startswith("S0"):
@@ -55,10 +56,14 @@ def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False) -> str:
             doc = load(Path(cbom_dir), img, t)
             if doc in ("missing", "failed"):
                 outcome, shown = doc, "–"
+                loose[t][outcome] += 1
             else:
                 c = parse_cbom(doc)
                 outcome = score(c, o["pq"])
-                shown = ",".join(sorted(c.tls_groups)) or ("mentions" if c.mentions_hybrid else "none")
+                loose[t][score_loose(c, o["pq"])] += 1
+                shown = ",".join(sorted(c.tls_groups)) or (
+                    "prop:" + ",".join(sorted(c.config_groups)) if c.config_groups else
+                    ("mentions" if c.mentions_hybrid else "none"))
                 if outcome == "wrong":
                     wrong.append(f"- {t} on {img}: states {shown}, handshake {'PQ' if o['pq'] else 'classical'}")
             res[t][outcome] += 1
@@ -69,6 +74,12 @@ def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False) -> str:
            "| Tool | correct | wrong | silent | failed/missing |", "|---|---|---|---|---|"]
     for t in TOOLS:
         c = res[t]
+        n = sum(c.values())
+        out.append(f"| {t} | {pct(c['correct'], n)} | {c['wrong']} | {c['silent']} | {c['failed'] + c['missing']} |")
+    out += ["", "Same, counting groups recorded only as an unstructured config property (e.g. theia:openssl:Groups):", "",
+            "| Tool | correct | wrong | silent | failed/missing |", "|---|---|---|---|---|"]
+    for t in TOOLS:
+        c = loose[t]
         n = sum(c.values())
         out.append(f"| {t} | {pct(c['correct'], n)} | {c['wrong']} | {c['silent']} | {c['failed'] + c['missing']} |")
     out += ["", "## Per image", "", "| Image | Stratum | Handshake | " + " | ".join(TOOLS) + " |",
