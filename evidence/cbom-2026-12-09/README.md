@@ -6,7 +6,7 @@ Tools (see tools.json):
 |---|---|---|
 | theia-stock | cbomkit-theia v1.1.2 (upstream tag) | all |
 | theia-pr | cbomkit-theia main + PR #261 as of 38d8b5f | all |
-| theia-fix | cbomkit-theia PR #261 incl. the groups-only fix 6002753 | 2 controls + 4 regression images |
+| theia-fix | cbomkit-theia PR #261 incl. the groups-only fix c3ed7f0 | 2 controls + 4 regression images |
 | cdxgen-docker / cdxgen-oci | cdxgen 13.2.0 (ghcr.io/cyclonedx/cdxgen:latest at run time) | all |
 | cdxgen139-docker | cdxgen 13.9.0, the latest release (npm @cdxgen/cdxgen, Nov 27 2026) | all |
 
@@ -35,7 +35,7 @@ unstructured config property (cbomkit-theia's `theia:openssl:Groups`).
    component and therefore no `tlsGroups`; stock v1.1.2 and cdxgen record nothing. Loose score: PR build 2/2
    on controls, everyone else 0.
    -> Gap in PR #261 as built: groups configured without a CipherString/MinProtocol never reach `tlsGroups`.
-   **Fixed in 6002753:** theia-fix emits `tlsGroups` [x25519, secp256r1] and [X25519MLKEM768, x25519] on the TLS 1.3
+   **Fixed in c3ed7f0:** theia-fix emits `tlsGroups` [x25519, secp256r1] and [X25519MLKEM768, x25519] on the TLS 1.3
    suites of the two controls, matching both handshakes (2/2 correct, 0 wrong), with the assumed OpenSSL defaults
    recorded as `theia:openssl:assumedDefault`. On the four regression images (Debian, Ubuntu 22.04, UBI 9 nginx,
    UBI 9 httpd) its output has the same components as theia-pr: no new claims where no Groups line exists.

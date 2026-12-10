@@ -1,4 +1,4 @@
-**Update: Groups-only configs now reach `tlsGroups` (commit 6002753)**
+**Update: Groups-only configs now reach `tlsGroups` (commit c3ed7f0)**
 
 While measuring container images against live TLS handshakes, I found a gap in this PR as it stood: a config that sets only `Groups` (no `MinProtocol`/`MaxProtocol`, no TLS 1.3 cipher suite) produced no protocol component, so the groups were recorded only as the `theia:openssl:Groups` property and never as `cipherSuite.tlsGroups`. That is the common shape of a system-wide hardening drop-in, and OpenSSL still negotiates TLS 1.3 with its default suites in that case, so the configured groups do decide the key exchange.
 
