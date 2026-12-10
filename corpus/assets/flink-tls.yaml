@@ -1,0 +1,8 @@
+security.ssl.rest.enabled: true
+security.ssl.rest.keystore: /certs/s.p12
+security.ssl.rest.keystore-password: changeit
+security.ssl.rest.key-password: changeit
+security.ssl.rest.truststore: /certs/s.p12
+security.ssl.rest.truststore-password: changeit
+security.ssl.rest.keystore-type: PKCS12
+security.ssl.rest.truststore-type: PKCS12
