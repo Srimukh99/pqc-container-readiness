@@ -49,6 +49,8 @@ ROWS = {
     "stated": ("Groups stated in a configuration file (fixed cbomkit-theia tlsGroups)", "the image's own file"),
     "postgres": ("PostgreSQL sets its own group list: ssl_groups default X25519:prime256v1 (18), "
                  "ssl_ecdh_curve prime256v1 before 18", "PostgreSQL 18 documentation, ssl_groups"),
+    "influxdb2": ("InfluxDB 2 sets Go CurvePreferences to P-521, P-384, P-256 in its server code (no X25519, no hybrid)",
+                  "influxdb cmd/influxd/launcher/launcher.go"),
     "envoy<1.37": ("Envoy sets its own ECDH curves (default X25519, P-256); hybrid groups recognised only from "
                    "1.37.6 builds", "Envoy TlsParameters.ecdh_curves; HashiCorp Consul PQ TLS compatibility table"),
 }
@@ -56,8 +58,8 @@ ROWS = {
 OPENSSL_SERVERS = {"nginx", "httpd", "haproxy", "redis", "mongo", "memcached", "mosquitto", "mariadb", "python",
                    "kong", "sshd", "wordpress"}
 JAVA_SERVERS = {"java", "elasticsearch", "tomcat", "jetty", "keycloak", "jenkins"}
-GO_SERVERS = {"go", "traefik", "portainer", "caddy", "vault", "registry", "grafana", "prometheus", "influxdb",
-              "nats", "gitea"}
+GO_SERVERS = {"go", "traefik", "portainer", "caddy", "vault", "registry", "grafana", "prometheus",
+              "nats", "gitea", "consul", "chronograf", "kapacitor", "telegraf", "nats-streaming"}
 ERLANG_SERVERS = {"rabbitmq", "couchdb"}
 
 
@@ -73,12 +75,13 @@ def ver(s: str | None) -> tuple[int, ...] | None:
 def inventory(cbom: dict) -> dict:
     """The versions a consumer can read from cdxgen's own components."""
     inv: dict = {"openssl": [], "crypto_policies": None, "go": [], "java": [], "node": [], "mysql": [], "openssh": [],
-                 "postgres": [], "envoy": [], "erlang": [], "servers": set()}
+                 "postgres": [], "envoy": [], "erlang": [], "influxdb": [], "servers": set()}
     for c in cbom.get("components", []):
         n, v = (c.get("name") or ""), c.get("version")
         if not v or v == "None":
             continue
-        if n in ("openssl", "openssl-libs", "libssl3", "libssl3t64", "libssl"):
+        purl = c.get("purl") or ""
+        if n in ("openssl", "openssl-libs", "libssl3", "libssl3t64", "libssl") or re.match(r"openssl-\d+(\.\d+)?-libssl$", n):
             inv["openssl"].append(ver(v))
         elif n == "crypto-policies":
             inv["crypto_policies"] = v
@@ -92,12 +95,14 @@ def inventory(cbom: dict) -> dict:
             inv["node"].append(ver(v))
         elif n.startswith("mysql-community-server"):
             inv["mysql"].append(ver(v))
+        elif n in ("influxdb2", "influxdb") and not purl.startswith("pkg:golang"):
+            inv["influxdb"].append(ver(v))
         elif n in ("openssh-server", "openssh"):
             inv["openssh"].append(ver(v))
         elif (re.match(r"postgresql(-?\d+)?(-server)?$", n) or n == "postgres") and "arch=source" not in (c.get("purl") or ""):
             # a Debian "source" entry is the origin of a client library (libpq), not an installed server
             inv["postgres"].append(ver(v))
-        elif n == "envoy":
+        elif n == "envoy" and not purl.startswith("pkg:golang"):  # a Go module named envoy is not the proxy
             inv["envoy"].append(ver(v))
         elif n in ("erlang", "erlang-base", "erts", "esl-erlang", "rabbitmq-server", "couchdb"):
             inv["erlang"].append(ver(v))
@@ -105,7 +110,7 @@ def inventory(cbom: dict) -> dict:
                     "memcached", "mosquitto", "mariadb-server", "openresty"):
             if n == srv:
                 inv["servers"].add(srv)
-    for k in ("openssl", "go", "java", "node", "mysql", "openssh", "postgres", "envoy", "erlang"):
+    for k in ("openssl", "go", "java", "node", "mysql", "openssh", "postgres", "envoy", "erlang", "influxdb"):
         inv[k] = sorted({x for x in inv[k] if x})
     inv["servers"] = sorted(inv["servers"])
     return inv
@@ -119,6 +124,8 @@ def infer_service(inv: dict) -> str:
         return "postgres"
     if inv["envoy"]:
         return "envoy"
+    if inv["influxdb"]:
+        return "influxdb"
     if inv["erlang"]:
         return "rabbitmq"
     if inv["java"]:
@@ -158,6 +165,8 @@ def resolve(service: str, proto: str, inv: dict, stated: list[str] | None) -> tu
         return None, "no openssh version in inventory"
     if service == "postgres":
         return False, "postgres"
+    if service == "influxdb":
+        return False, "influxdb2"
     if service == "envoy":
         if inv["envoy"] and inv["envoy"][-1] >= (1, 37):
             return None, "envoy>=1.37 (no documented default)"
