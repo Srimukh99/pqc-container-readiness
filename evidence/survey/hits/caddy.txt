@@ -1,0 +1,4 @@
+src/caddy/modules/caddyhttp/reverseproxy/httptransport.go:905:			cfg.CurvePreferences = append(cfg.CurvePreferences, curveID)
+src/caddy/modules/caddytls/connpolicy.go:415:			cfg.CurvePreferences = append(cfg.CurvePreferences, curveID)
+src/caddy/modules/caddytls/connpolicy.go:1020:	if len(cfg.CurvePreferences) == 0 {
+src/caddy/modules/caddytls/connpolicy.go:1021:		cfg.CurvePreferences = defaultCurves

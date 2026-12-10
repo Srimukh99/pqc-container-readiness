@@ -1,0 +1,3 @@
+src/prometheus/web/tls_config.go:61:	CurvePreferences []Curve       `yaml:"curve_preferences"`
+src/prometheus/web/tls_config.go:276:	for _, c := range c.CurvePreferences {
+src/prometheus/web/tls_config.go:280:		cfg.CurvePreferences = cp

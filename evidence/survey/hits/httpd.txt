@@ -1,0 +1,6 @@
+src/httpd/modules/ssl/ssl_engine_kernel.c:2554:    if (SSL_client_hello_get0_ext(ssl, TLSEXT_TYPE_supported_groups, &data, &clienthello_vars->ecgroups_len) == 1) {
+src/httpd/modules/ssl/ssl_engine_init.c:2449:            SSL_CTX_set_tmp_ecdh(mctx->ssl_ctx, eckey);
+src/httpd/modules/ssl/ssl_engine_init.c:2456:        if (!SSL_CTX_set1_curves(mctx->ssl_ctx, &curve_nid, 1)) {
+src/httpd/modules/ssl/ssl_engine_init.c:2473:#if defined(SSL_CTX_set_ecdh_auto)
+src/httpd/modules/ssl/ssl_engine_init.c:2474:        SSL_CTX_set_ecdh_auto(mctx->ssl_ctx, 1);
+src/httpd/modules/ssl/ssl_engine_init.c:2478:            SSL_CTX_set_tmp_ecdh(mctx->ssl_ctx, eckey);

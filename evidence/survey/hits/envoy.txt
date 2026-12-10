@@ -1,0 +1,45 @@
+src/envoy/source/extensions/filters/listener/tls_inspector/tls_inspector.cc:328:  if (SSL_early_callback_ctx_extension_get(ssl_client_hello, TLSEXT_TYPE_supported_groups, &ec_data,
+src/envoy/source/common/runtime/runtime_features.cc:201:RUNTIME_GUARD(envoy_reloadable_features_p384_default_ecdh_curves);
+src/envoy/source/common/runtime/runtime_features.cc:202:RUNTIME_GUARD(envoy_reloadable_features_pqc_default_ecdh_curves);
+src/envoy/source/common/tls/server_context_impl.cc:57:    // or their equivalent curve expressed in TLSv1.2 `TLSEXT_TYPE_supported_groups`
+src/envoy/source/common/tls/server_context_impl.cc:152:        effective.cipher_suites, effective.ecdh_curves, effective.signature_algorithms,
+src/envoy/source/common/tls/server_context_impl.cc:551:  // Otherwise we are < TLSv1.3 and need to look at both the curves in the supported_groups for
+src/envoy/source/common/tls/server_context_impl.cc:555:  if (!SSL_early_callback_ctx_extension_get(&ssl_client_hello, TLSEXT_TYPE_supported_groups,
+src/envoy/source/common/tls/context_config_impl.cc:180:      ecdh_curves_(StringUtil::nonEmptyStringOrDefault(
+src/envoy/source/common/tls/context_config_impl.cc:181:          RepeatedPtrUtil::join(config.tls_params().ecdh_curves(), ":"), default_curves)),
+src/envoy/source/common/tls/context_config_impl.cc:346:  if (Runtime::runtimeFeatureEnabled("envoy.reloadable_features.p384_default_ecdh_curves")) {
+src/envoy/source/common/tls/context_config_impl.cc:406:              Runtime::runtimeFeatureEnabled("envoy.reloadable_features.pqc_default_ecdh_curves")
+src/envoy/source/common/tls/context_config_impl.h:40:  const std::string& ecdhCurves() const override { return ecdh_curves_; }
+src/envoy/source/common/tls/context_config_impl.h:102:  // when envoy.reloadable_features.p384_default_ecdh_curves is disabled.
+src/envoy/source/common/tls/context_config_impl.h:118:  const std::string ecdh_curves_;
+src/envoy/source/common/tls/utility.cc:773:                                                            absl::string_view ecdh_curves,
+src/envoy/source/common/tls/utility.cc:797:  if (!ecdh_curves.empty() &&
+src/envoy/source/common/tls/utility.cc:798:      !SSL_CTX_set1_curves_list(ssl_ctx, std::string(ecdh_curves).c_str())) {
+src/envoy/source/common/tls/utility.cc:800:        absl::StrCat("Failed to initialize ECDH curves ", ecdh_curves));
+src/envoy/source/common/tls/utility.cc:859:  if (!effective.ecdh_curves.empty() &&
+src/envoy/source/common/tls/utility.cc:860:      SSL_set1_curves_list(ssl, effective.ecdh_curves.c_str()) != 1) {
+src/envoy/source/common/tls/utility.cc:895:      .ecdh_curves = provides_ciphers_and_curves ? EMPTY_STRING : params.ecdh_curves,
+src/envoy/source/common/tls/context_impl.cc:161:          capabilities_.provides_ciphers_and_curves ? "" : config.ecdhCurves(),
+src/envoy/source/common/tls/utility.h:255: * Validates cipher_suites, ecdh_curves, and signature_algorithms strings against ssl_ctx,
+src/envoy/source/common/tls/utility.h:260:                                                   absl::string_view ecdh_curves,
+src/envoy/source/common/tls/utility.h:318:  const std::string& ecdh_curves;
+src/envoy/source/common/tls/server_context_config_impl.cc:140:              Runtime::runtimeFeatureEnabled("envoy.reloadable_features.pqc_default_ecdh_curves")
+src/envoy/source/common/ssl/tls_certificate_config_impl.cc:169:        .ecdh_curves = absl::StrJoin(params.ecdh_curves(), ":"),
+src/envoy/source/common/quic/quic_server_transport_socket_factory.cc:168:      config_(std::move(config)), tls_params_{.ecdh_curves = config_->ecdhCurves(),
+src/envoy/compat/openssl/source/SSL_get_curve_name.cc:61:        // OpenSSL 3.5 introduced a change/bug in SSL_set1_groups_list() where it
+src/envoy/compat/openssl/source/SSL_get_curve_name.cc:65:          if (ossl.ossl_SSL_set1_groups_list(ssl.get(), kCurveCandidates[i].name)) {
+src/envoy/compat/openssl/source/SSL_CTX_set1_curves_list.cc:4:int SSL_CTX_set1_curves_list(SSL_CTX* ctx, const char* curves) {
+src/envoy/compat/openssl/source/SSL_CTX_set1_curves_list.cc:5:  // OpenSSL introduced a bug in 3.5, making SSL_CTX_set1_curves_list() return 1
+src/envoy/compat/openssl/source/SSL_CTX_set1_curves_list.cc:12:  return ossl.ossl_SSL_CTX_set1_curves_list(ctx, curves);
+src/envoy/compat/openssl/source/SSL_CTX_set1_groups_list.cc:3:int SSL_CTX_set1_groups_list(SSL_CTX* ctx, const char* groups) {
+src/envoy/compat/openssl/source/SSL_CTX_set1_groups_list.cc:4:  return SSL_CTX_set1_curves_list(ctx, groups);
+src/envoy/compat/openssl/source/SSL_set_compliance_policy.cc:68:      ossl.ossl_SSL_set1_groups(ssl, kGroups, OPENSSL_ARRAY_SIZE(kGroups)) &&
+src/envoy/compat/openssl/source/SSL_get_curve_id.c:18: * state here all groups from ssl/t1_trce.c, see `static const ssl_trace_tbl ssl_groups_tbl[]`
+src/envoy/compat/openssl/source/SSL_CTX_set1_group_ids.c:54:  return ossl.ossl_SSL_CTX_set1_groups(ctx, nids, num_group_ids);
+src/envoy/compat/openssl/source/SSL_CTX_set_compliance_policy.cc:58:      ossl.ossl_SSL_CTX_set1_groups(ctx, kGroups, OPENSSL_ARRAY_SIZE(kGroups)) &&
+src/envoy/compat/openssl/source/SSL_set1_curves_list.cc:4:int SSL_set1_curves_list(SSL* ssl, const char* curves) {
+src/envoy/compat/openssl/source/SSL_set1_curves_list.cc:5:  // OpenSSL introduced a bug in 3.5, making SSL_set1_curves_list() return 1
+src/envoy/compat/openssl/source/SSL_set1_curves_list.cc:12:  return ossl.ossl_SSL_set1_curves_list(ssl, curves);
+src/envoy/envoy/ssl/tls_certificate_config.h:20:  std::string ecdh_curves;
+src/envoy/envoy/ssl/context_config.h:43:  virtual const std::string& ecdhCurves() const PURE;
+src/envoy/changelogs/1.40.0.yaml:1628:    the runtime flag ``envoy.reloadable_features.pqc_default_ecdh_curves`` to ``false``.

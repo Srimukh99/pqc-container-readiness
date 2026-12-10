@@ -1,0 +1,16 @@
+src/nats/server/ciphersuites.go:57:func defaultCurvePreferences() []tls.CurveID {
+src/nats/server/configs/tls_curve_prefs.conf:9:  curve_preferences: [
+src/nats/server/configs/tls_bad_curve_prefs.conf:9:  curve_preferences: [
+src/nats/server/configs/tls_empty_curve_prefs.conf:9:  curve_preferences: [
+src/nats/server/opts.go:932:	CurvePreferences     []tls.CurveID
+src/nats/server/opts.go:990:        curve_preferences: [
+src/nats/server/opts.go:3208:	"curve_preferences":            {},
+src/nats/server/opts.go:5294:func parseCurvePreferences(curveName string) (tls.CurveID, error) {
+src/nats/server/opts.go:5415:		case "curve_preferences":
+src/nats/server/opts.go:5418:				return nil, &configErr{tk, "error parsing tls config, 'curve_preferences' cannot be empty"}
+src/nats/server/opts.go:5420:			tc.CurvePreferences = make([]tls.CurveID, 0, len(ra))
+src/nats/server/opts.go:5423:				cps, err := parseCurvePreferences(r.(string))
+src/nats/server/opts.go:5427:				tc.CurvePreferences = append(tc.CurvePreferences, cps)
+src/nats/server/opts.go:5631:	if tc.CurvePreferences == nil {
+src/nats/server/opts.go:5632:		tc.CurvePreferences = defaultCurvePreferences()
+src/nats/server/opts.go:6033:		CurvePreferences:   tc.CurvePreferences,

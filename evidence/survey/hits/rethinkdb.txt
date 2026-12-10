@@ -1,0 +1,3 @@
+src/rethinkdb/src/clustering/administration/main/command_line.cc:1005:    SSL_CTX_set_tmp_ecdh(tls_ctx_out->get(), ec_key);
+src/rethinkdb/src/clustering/administration/main/command_line.cc:1012:    if (0 == SSL_CTX_set1_curves_list(tls_ctx_out->get(), curves.c_str())) {
+src/rethinkdb/src/clustering/administration/main/command_line.cc:1019:    if (0 == SSL_CTX_set_ecdh_auto(tls_ctx_out->get(), 1)) {

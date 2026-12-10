@@ -1,0 +1,212 @@
+src/mysql/sql/ssl_acceptor_context_data.cc:310:      &current_crlpath_, &current_tls_kex_, &current_tls_force_pqc_,
+src/mysql/sql/ssl_acceptor_context_data.cc:365:      current_tls_use_pqc_sign_, current_tls_kex_.c_str());
+src/mysql/sql/ssl_acceptor_context_data.cc:488:    case Ssl_acceptor_context_property_type::tls_kex: {
+src/mysql/sql/ssl_acceptor_context_data.cc:489:      const char *tls_kex = current_tls_kex();
+src/mysql/sql/ssl_acceptor_context_data.cc:490:      output.assign((tls_kex == nullptr) ? "" : tls_kex);
+src/mysql/sql/rpl_mi.h:290:  char tls_kex[FN_REFLEN];
+src/mysql/sql/sys_vars.h:103:std::string replication_channel_tls_kex(const Master_info *mi);
+src/mysql/sql/ssl_init_callback.h:78:                               OptionalString *tls_kex, bool *force_pqc,
+src/mysql/sql/ssl_init_callback.h:101:                       OptionalString *crl_path, OptionalString *tls_kex,
+src/mysql/sql/ssl_init_callback.h:128:                       OptionalString *crl_path, OptionalString *tls_kex,
+src/mysql/sql/rpl_channel_service_interface.h:117:  const char *tls_kex;  // TLS key exchange groups
+src/mysql/sql/ssl_acceptor_context_data.h:63:  tls_kex,
+src/mysql/sql/ssl_acceptor_context_data.h:192:  const char *current_tls_kex() const { return current_tls_kex_.c_str(); }
+src/mysql/sql/ssl_acceptor_context_data.h:214:      current_crlpath_, current_tls_kex_;
+src/mysql/sql/sys_vars.cc:7491:static char *opt_replication_tls_kex = nullptr;
+src/mysql/sql/sys_vars.cc:7572:static bool validate_replication_force_pqc_tls_kex(sys_var *self,
+src/mysql/sql/sys_vars.cc:7573:                                                   const char *tls_kex) {
+src/mysql/sql/sys_vars.cc:7574:  std::string filtered_tls_kex;
+src/mysql/sql/sys_vars.cc:7575:  if (!sanitize_tls_kex_list(tls_kex, true, &filtered_tls_kex)) return false;
+src/mysql/sql/sys_vars.cc:7594:         validate_replication_force_pqc_tls_kex(self, opt_replication_tls_kex);
+src/mysql/sql/sys_vars.cc:7602:static bool check_replication_tls_kex(sys_var *var, THD *, set_var *value) {
+src/mysql/sql/sys_vars.cc:7603:  std::string filtered_tls_kex;
+src/mysql/sql/sys_vars.cc:7604:  const char *tls_kex = value->save_result.string_value.str;
+src/mysql/sql/sys_vars.cc:7605:  if (!sanitize_tls_kex_list(tls_kex, opt_replication_force_pqc,
+src/mysql/sql/sys_vars.cc:7606:                             &filtered_tls_kex))
+src/mysql/sql/sys_vars.cc:7610:           tls_kex ? tls_kex : "");
+src/mysql/sql/sys_vars.cc:7630:static Sys_var_charptr Sys_replication_tls_kex(
+src/mysql/sql/sys_vars.cc:7631:    "replication_tls_kex",
+src/mysql/sql/sys_vars.cc:7634:    GLOBAL_VAR(opt_replication_tls_kex), CMD_LINE(REQUIRED_ARG),
+src/mysql/sql/sys_vars.cc:7636:    ON_CHECK(check_replication_tls_kex), ON_UPDATE(nullptr));
+src/mysql/sql/sys_vars.cc:7652:std::string replication_channel_tls_kex(const Master_info *mi) {
+src/mysql/sql/sys_vars.cc:7654:    return mi->tls_kex;
+src/mysql/sql/sys_vars.cc:7656:  return opt_replication_tls_kex;
+src/mysql/sql/rpl_channel_service_interface.cc:113:  mi->tls_kex[0] = 0;
+src/mysql/sql/rpl_channel_service_interface.cc:114:  if (channel_info->tls_kex != nullptr)
+src/mysql/sql/rpl_channel_service_interface.cc:115:    strmake(mi->tls_kex, channel_info->tls_kex, sizeof(mi->tls_kex) - 1);
+src/mysql/sql/rpl_channel_service_interface.cc:208:  channel_info->tls_kex = nullptr;
+src/mysql/sql/rpl_mi.cc:220:  tls_kex[0] = 0;
+src/mysql/sql/rpl_replica.cc:8702:  const std::string tls_kex = replication_channel_tls_kex(mi);
+src/mysql/sql/rpl_replica.cc:8730:    mysql_options(mysql, MYSQL_OPT_TLS_KEX, tls_kex.c_str());
+src/mysql/sql/ssl_init_callback.cc:56:static char *opt_tls_kex = nullptr;
+src/mysql/sql/ssl_init_callback.cc:74:static char *opt_admin_tls_kex = nullptr;
+src/mysql/sql/ssl_init_callback.cc:145:static bool validate_force_pqc_tls_kex(sys_var *self, const char *tls_kex) {
+src/mysql/sql/ssl_init_callback.cc:146:  std::string filtered_tls_kex;
+src/mysql/sql/ssl_init_callback.cc:147:  if (!sanitize_tls_kex_list(tls_kex, true, &filtered_tls_kex)) return false;
+src/mysql/sql/ssl_init_callback.cc:165:         validate_force_pqc_tls_kex(self, opt_tls_kex);
+src/mysql/sql/ssl_init_callback.cc:174:         validate_force_pqc_tls_kex(self, opt_admin_tls_kex);
+src/mysql/sql/ssl_init_callback.cc:209:static bool tls_kex_in_context(Ssl_acceptor_context_container *container,
+src/mysql/sql/ssl_init_callback.cc:210:                               std::string *tls_kex) {
+src/mysql/sql/ssl_init_callback.cc:219:  tls_kex->assign(ssl_acceptor->tls_kex ? ssl_acceptor->tls_kex : "");
+src/mysql/sql/ssl_init_callback.cc:315:static bool update_tls_kex(sys_var *, THD *, enum_var_type) {
+src/mysql/sql/ssl_init_callback.cc:316:  return update_tls_acceptor_string_option(tls_kex_in_context, &opt_tls_kex,
+src/mysql/sql/ssl_init_callback.cc:321:static bool update_admin_tls_kex(sys_var *, THD *, enum_var_type) {
+src/mysql/sql/ssl_init_callback.cc:323:      tls_kex_in_context, &opt_admin_tls_kex, mysql_admin, mysql_admin_channel,
+src/mysql/sql/ssl_init_callback.cc:380:static bool validate_tls_kex_setting(sys_var *self, const char *tls_kex,
+src/mysql/sql/ssl_init_callback.cc:382:  std::string filtered_tls_kex;
+src/mysql/sql/ssl_init_callback.cc:383:  if (!sanitize_tls_kex_list(tls_kex, force_pqc, &filtered_tls_kex))
+src/mysql/sql/ssl_init_callback.cc:387:           tls_kex ? tls_kex : "");
+src/mysql/sql/ssl_init_callback.cc:391:static bool check_tls_kex(sys_var *var, THD *, set_var *value) {
+src/mysql/sql/ssl_init_callback.cc:393:  return validate_tls_kex_setting(var, value->save_result.string_value.str,
+src/mysql/sql/ssl_init_callback.cc:397:static bool check_admin_tls_kex(sys_var *var, THD *, set_var *value) {
+src/mysql/sql/ssl_init_callback.cc:399:  return validate_tls_kex_setting(var, value->save_result.string_value.str,
+src/mysql/sql/ssl_init_callback.cc:460:static Sys_var_charptr Sys_tls_kex("tls_kex", "TLS key exchange groups to use",
+src/mysql/sql/ssl_init_callback.cc:461:                                   GLOBAL_VAR(opt_tls_kex),
+src/mysql/sql/ssl_init_callback.cc:464:                                   ON_CHECK(check_tls_kex),
+src/mysql/sql/ssl_init_callback.cc:465:                                   ON_UPDATE(update_tls_kex));
+src/mysql/sql/ssl_init_callback.cc:483:static Sys_var_charptr Sys_admin_tls_kex(
+src/mysql/sql/ssl_init_callback.cc:484:    "admin_tls_kex", "TLS key exchange groups to use for --admin-port",
+src/mysql/sql/ssl_init_callback.cc:485:    GLOBAL_VAR(opt_admin_tls_kex), CMD_LINE(REQUIRED_ARG), IN_SYSTEM_CHARSET,
+src/mysql/sql/ssl_init_callback.cc:486:    DEFAULT(""), NO_MUTEX_GUARD, NOT_IN_BINLOG, ON_CHECK(check_admin_tls_kex),
+src/mysql/sql/ssl_init_callback.cc:487:    ON_UPDATE(update_admin_tls_kex));
+src/mysql/sql/ssl_init_callback.cc:687:    OptionalString *tls_kex, bool *force_pqc, bool *use_pqc_sign,
+src/mysql/sql/ssl_init_callback.cc:699:  if (tls_kex) tls_kex->assign(opt_tls_kex);
+src/mysql/sql/ssl_init_callback.cc:775:    OptionalString *tls_kex, bool *force_pqc, bool *use_pqc_sign,
+src/mysql/sql/ssl_init_callback.cc:788:  if (tls_kex) tls_kex->assign(opt_admin_tls_kex);
+src/mysql/unittest/gunit/xplugin/xpl/mock/ssl_context_options.h:62:  MOCK_METHOD(std::string, tls_kex, (), (override));
+src/mysql/unittest/gunit/xplugin/xcl/session_options_t.cc:119:TEST_F(Xcl_session_impl_tests, xsession_option_tls_kex) {
+src/mysql/unittest/gunit/xplugin/xcl/session_options_t.cc:124:  ASSERT_EQ(expected_str_value, m_out_ssl_config->m_tls_kex);
+src/mysql/unittest/gunit/dh_ecdh_config-t.cc:186:  if (SSL_CTX_set1_groups_list(client_ctx.get(),
+src/mysql/unittest/gunit/group_replication/group_replication_gcs_mysql_network_provider-t.cc:45:static const char *fake_group_replication_tls_kex = "";
+src/mysql/unittest/gunit/group_replication/group_replication_gcs_mysql_network_provider-t.cc:55:const char *get_group_replication_tls_kex_var() {
+src/mysql/unittest/gunit/group_replication/group_replication_gcs_mysql_network_provider-t.cc:56:  return fake_group_replication_tls_kex;
+src/mysql/unittest/gunit/group_replication/group_replication_gcs_mysql_network_provider-t.cc:140:    fake_group_replication_tls_kex = "";
+src/mysql/unittest/gunit/group_replication/group_replication_gcs_mysql_network_provider-t.cc:295:  fake_group_replication_tls_kex = "X25519MLKEM768";
+src/mysql/vio/viosslfactories.cc:258:    const char *tls_kex, const char *server_host [[maybe_unused]]) {
+src/mysql/vio/viosslfactories.cc:266:              "tls_force_pqc: '%d' tls_use_pqc_sign: '%d' tls_kex: '%s' ",
+src/mysql/vio/viosslfactories.cc:271:              tls_use_pqc_sign, tls_kex ? tls_kex : "NULL"));
+src/mysql/vio/viosslfactories.cc:291:  ssl_fd->tls_kex = nullptr;
+src/mysql/vio/viosslfactories.cc:312:  if (tls_kex != nullptr) {
+src/mysql/vio/viosslfactories.cc:313:    ssl_fd->tls_kex = my_strdup(key_memory_vio_ssl_fd, tls_kex, MYF(0));
+src/mysql/vio/viosslfactories.cc:314:    if (ssl_fd->tls_kex == nullptr) {
+src/mysql/vio/viosslfactories.cc:438:  if (set_ecdh(ssl_fd->ssl_context, tls_force_pqc, tls_kex)) {
+src/mysql/vio/viosslfactories.cc:439:    *error = (tls_kex != nullptr && tls_kex[0] != '\0')
+src/mysql/vio/viosslfactories.cc:476:  my_free(ssl_fd->tls_kex);
+src/mysql/vio/viosslfactories.cc:488:    const char *tls_kex, const char *server_host) {
+src/mysql/vio/viosslfactories.cc:501:                              tls_kex, server_host))) {
+src/mysql/vio/viosslfactories.cc:521:    const char *tls_kex) {
+src/mysql/vio/viosslfactories.cc:527:                              tls_kex, nullptr))) {
+src/mysql/vio/viosslfactories.cc:554:      my_free(ssl_fd->tls_kex);
+src/mysql/vio/viosslfactories.cc:565:  my_free(fd->tls_kex);
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.h:45:    std::string m_tls_kex;
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:70:  result.m_pqc.m_tls_kex =
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:71:      Plugin_system_variables::get_system_variable("tls_kex");
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:103:  if (Plugin_system_variables::is_system_variable_configured("mysqlx_tls_kex"))
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:104:    result.m_tls_kex = std::string(Plugin_system_variables::m_tls_kex
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:105:                                       ? Plugin_system_variables::m_tls_kex
+src/mysql/plugin/x/src/server/builder/ssl_context_builder.cc:147:      chosen_pqc_config.m_tls_kex.c_str(), chosen_pqc_config.m_tls_force_pqc,
+src/mysql/plugin/x/src/interface/ssl_context.h:43:                     const char *tls_kex, bool tls_force_pqc,
+src/mysql/plugin/x/src/interface/ssl_context.h:53:        tls_kex(tls_kex ? tls_kex : ""),
+src/mysql/plugin/x/src/interface/ssl_context.h:65:  std::string tls_kex;
+src/mysql/plugin/x/src/interface/ssl_context_options.h:57:  virtual std::string tls_kex() = 0;
+src/mysql/plugin/x/src/ssl_context.cc:89:  const char *tls_kex = null_when_empty(config.tls_kex);
+src/mysql/plugin/x/src/ssl_context.cc:101:      ssl_ctx_flags, tls_force_pqc, tls_use_pqc_sign, tls_kex);
+src/mysql/plugin/x/src/ssl_context.cc:109:      new_ssl_acceptor, config.tls_kex, tls_force_pqc, tls_use_pqc_sign);
+src/mysql/plugin/x/src/ssl_context_options.h:41:                               std::string tls_kex = "",
+src/mysql/plugin/x/src/ssl_context_options.h:45:        m_tls_kex(std::move(tls_kex)),
+src/mysql/plugin/x/src/ssl_context_options.h:68:  std::string tls_kex() override;
+src/mysql/plugin/x/src/ssl_context_options.h:74:  std::string m_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.h:62:  static char *m_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.cc:103:static constexpr const char *k_mysqlx_tls_kex_name = "mysqlx_tls_kex";
+src/mysql/plugin/x/src/variables/system_variables.cc:122:static bool validate_force_pqc_tls_kex(const char *name, const char *tls_kex) {
+src/mysql/plugin/x/src/variables/system_variables.cc:123:  std::string filtered_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.cc:124:  if (!sanitize_tls_kex_list(tls_kex, true, &filtered_tls_kex)) return false;
+src/mysql/plugin/x/src/variables/system_variables.cc:130:static bool validate_tls_kex_setting(const char *name, const char *tls_kex,
+src/mysql/plugin/x/src/variables/system_variables.cc:132:  std::string filtered_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.cc:133:  if (!sanitize_tls_kex_list(tls_kex, force_pqc, &filtered_tls_kex))
+src/mysql/plugin/x/src/variables/system_variables.cc:136:  my_error(ER_WRONG_VALUE_FOR_VAR, MYF(0), name, tls_kex ? tls_kex : "");
+src/mysql/plugin/x/src/variables/system_variables.cc:176:  const char *tls_kex = Plugin_system_variables::m_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.cc:181:       validate_force_pqc_tls_kex(k_mysqlx_force_pqc_name, tls_kex)))
+src/mysql/plugin/x/src/variables/system_variables.cc:197:static int check_tls_kex(MYSQL_THD thd, SYS_VAR *, void *save,
+src/mysql/plugin/x/src/variables/system_variables.cc:201:  const char *tls_kex = *static_cast<const char **>(save);
+src/mysql/plugin/x/src/variables/system_variables.cc:202:  if (validate_tls_kex_setting(k_mysqlx_tls_kex_name, tls_kex,
+src/mysql/plugin/x/src/variables/system_variables.cc:444:static MYSQL_SYSVAR_STR(tls_kex, xpl_sys_var::m_tls_kex,
+src/mysql/plugin/x/src/variables/system_variables.cc:449:                        &details::check_tls_kex,
+src/mysql/plugin/x/src/variables/system_variables.cc:550:char *Plugin_system_variables::m_tls_kex;
+src/mysql/plugin/x/src/variables/system_variables.cc:602:    MYSQL_SYSVAR(tls_kex),
+src/mysql/plugin/x/src/variables/status_variables.cc:451:    GLOBAL_SSL_STATUS_VARIABLE_ENTRY("tls_kex", std::string,
+src/mysql/plugin/x/src/variables/status_variables.cc:452:                                     iface::Ssl_context_options::tls_kex),
+src/mysql/plugin/x/src/ssl_context_options.cc:91:std::string Ssl_context_options::tls_kex() { return m_tls_kex; }
+src/mysql/plugin/x/client/xconnection_impl.cc:610:      details::null_when_empty(m_context->m_ssl_config.m_tls_kex),
+src/mysql/plugin/x/client/xsession_impl.cc:256:      return Option_descriptor{new Ssl_str_store<&Ssl_config::m_tls_kex>()};
+src/mysql/plugin/x/client/context/xssl_config.h:62:             const std::string &ssl_tls_kex = "",
+src/mysql/plugin/x/client/context/xssl_config.h:73:        m_tls_kex(ssl_tls_kex),
+src/mysql/plugin/x/client/context/xssl_config.h:111:  std::string m_tls_kex;
+src/mysql/plugin/group_replication/src/plugin.cc:397:const char *get_group_replication_tls_kex_var() { return ov.tls_kex_var; }
+src/mysql/plugin/group_replication/src/plugin.cc:4029:static int validate_group_replication_force_pqc_tls_kex(const char *tls_kex) {
+src/mysql/plugin/group_replication/src/plugin.cc:4030:  std::string filtered_tls_kex;
+src/mysql/plugin/group_replication/src/plugin.cc:4031:  if (!sanitize_tls_kex_list(tls_kex, true, &filtered_tls_kex)) return 0;
+src/mysql/plugin/group_replication/src/plugin.cc:4045:static int validate_group_replication_tls_kex(const char *tls_kex,
+src/mysql/plugin/group_replication/src/plugin.cc:4047:  std::string filtered_tls_kex;
+src/mysql/plugin/group_replication/src/plugin.cc:4048:  if (!sanitize_tls_kex_list(tls_kex, force_pqc, &filtered_tls_kex)) return 0;
+src/mysql/plugin/group_replication/src/plugin.cc:4050:  my_error(ER_WRONG_VALUE_FOR_VAR, MYF(0), "group_replication_tls_kex",
+src/mysql/plugin/group_replication/src/plugin.cc:4051:           tls_kex ? tls_kex : "");
+src/mysql/plugin/group_replication/src/plugin.cc:4064:         validate_group_replication_force_pqc_tls_kex(ov.tls_kex_var);
+src/mysql/plugin/group_replication/src/plugin.cc:4075:static int check_group_replication_tls_kex(MYSQL_THD thd, SYS_VAR *, void *save,
+src/mysql/plugin/group_replication/src/plugin.cc:4087:  const char *tls_kex = value->val_str(value, buffer, &length);
+src/mysql/plugin/group_replication/src/plugin.cc:4088:  if (tls_kex == nullptr) {
+src/mysql/plugin/group_replication/src/plugin.cc:4089:    tls_kex = "";
+src/mysql/plugin/group_replication/src/plugin.cc:4093:  tls_kex = thd->strmake(tls_kex, length);
+src/mysql/plugin/group_replication/src/plugin.cc:4094:  if (tls_kex == nullptr) return 1;
+src/mysql/plugin/group_replication/src/plugin.cc:4096:  if (validate_group_replication_tls_kex(tls_kex, ov.force_pqc_var)) return 1;
+src/mysql/plugin/group_replication/src/plugin.cc:4098:  *static_cast<const char **>(save) = tls_kex;
+src/mysql/plugin/group_replication/src/plugin.cc:4879:    tls_kex,        /* name */
+src/mysql/plugin/group_replication/src/plugin.cc:4880:    ov.tls_kex_var, /* var */
+src/mysql/plugin/group_replication/src/plugin.cc:4884:    check_group_replication_tls_kex, /* check func */
+src/mysql/plugin/group_replication/src/plugin.cc:5647:    MYSQL_SYSVAR(tls_kex),
+src/mysql/plugin/group_replication/src/gcs_mysql_network_provider.cc:266:    const char *tls_kex = get_group_replication_tls_kex_var();
+src/mysql/plugin/group_replication/src/gcs_mysql_network_provider.cc:273:        tls_kex && tls_kex[0] ? tls_kex : nullptr);
+src/mysql/plugin/group_replication/src/replication_threads_api.cc:89:  info.tls_kex = get_group_replication_tls_kex_var();
+src/mysql/plugin/group_replication/include/plugin.h:223:const char *get_group_replication_tls_kex_var();
+src/mysql/plugin/group_replication/include/plugin_variables.h:179:  char *tls_kex_var;
+src/mysql/router/src/harness/src/tls_context.cc:119:  if (1 != SSL_CTX_set1_curves_list(ssl_ctx_.get(),
+src/mysql/testclients/mysql_client_test.cc:22686:  rc = mysql_query(mysql, "SET @mct_tls_kex_saved=@@GLOBAL.tls_kex");
+src/mysql/testclients/mysql_client_test.cc:22688:  rc = mysql_query(mysql, "SET GLOBAL tls_kex='X25519'");
+src/mysql/testclients/mysql_client_test.cc:22777:  rc = mysql_query(mysql, "SET GLOBAL tls_kex=@mct_tls_kex_saved");
+src/mysql/client/include/sslopt-longopts.h:187:     &opt_tls_kex,
+src/mysql/client/include/sslopt-longopts.h:188:     &opt_tls_kex,
+src/mysql/client/include/sslopt-vars.h:62:static char *opt_tls_kex = nullptr;
+src/mysql/client/include/sslopt-vars.h:103:  mysql_options(mysql, MYSQL_OPT_TLS_KEX, opt_tls_kex);
+src/mysql/sql-common/client.cc:2156:  OPT_tls_kex,
+src/mysql/sql-common/client.cc:2328:          case OPT_tls_kex:
+src/mysql/sql-common/client.cc:2329:            EXTENSION_SET_STRING(options, tls_kex, opt_arg);
+src/mysql/sql-common/client.cc:3695:    my_free(mysql->options.extension->tls_kex);
+src/mysql/sql-common/client.cc:3722:    mysql->options.extension->tls_kex = nullptr;
+src/mysql/sql-common/client.cc:4685:              options->extension ? options->extension->tls_kex : nullptr,
+src/mysql/sql-common/client.cc:4869:                options->extension ? options->extension->tls_kex : nullptr,
+src/mysql/sql-common/client.cc:8931:      EXTENSION_SET_STRING(&mysql->options, tls_kex,
+src/mysql/sql-common/client.cc:9281:          mysql->options.extension ? mysql->options.extension->tls_kex
+src/mysql/include/violite.h:250:  char *tls_kex{nullptr};
+src/mysql/include/violite.h:264:    const char *tls_kex, const char *server_host);
+src/mysql/include/violite.h:273:    const char *tls_kex);
+src/mysql/include/sql_common.h:201:  char *tls_kex;
+src/mysql/include/dh_ecdh_config.h:111:  @param [in] tls_kex   Colon-delimited TLS key exchange group list
+src/mysql/include/dh_ecdh_config.h:119:bool sanitize_tls_kex_list(const char *tls_kex, bool force_pqc,
+src/mysql/include/dh_ecdh_config.h:122:  if (tls_kex == nullptr || tls_kex[0] == '\0') return false;
+src/mysql/include/dh_ecdh_config.h:151:  std::string groups(tls_kex);
+src/mysql/include/dh_ecdh_config.h:184:  @param tls_kex   Explicit TLS key exchange group list
+src/mysql/include/dh_ecdh_config.h:191:                               const char *tls_kex = nullptr) {
+src/mysql/include/dh_ecdh_config.h:192:  std::string filtered_tls_kex;
+src/mysql/include/dh_ecdh_config.h:193:  if (sanitize_tls_kex_list(tls_kex, force_pqc, &filtered_tls_kex)) return true;
+src/mysql/include/dh_ecdh_config.h:195:  if (!filtered_tls_kex.empty()) {
+src/mysql/include/dh_ecdh_config.h:197:    if (SSL_CTX_set1_groups_list(
+src/mysql/include/dh_ecdh_config.h:198:            ctx, const_cast<char *>(filtered_tls_kex.c_str())) == 0)
+src/mysql/include/dh_ecdh_config.h:214:    while (begin <= filtered_tls_kex.length()) {
+src/mysql/include/dh_ecdh_config.h:215:      const size_t end = filtered_tls_kex.find(':', begin);
+src/mysql/include/dh_ecdh_config.h:218:              ? filtered_tls_kex.substr(begin)
+src/mysql/include/dh_ecdh_config.h:219:              : filtered_tls_kex.substr(begin, end - begin);
+src/mysql/include/dh_ecdh_config.h:228:    if (SSL_CTX_set1_groups(ctx, groups.data(),
+src/mysql/include/dh_ecdh_config.h:284:  if (SSL_CTX_set1_groups_list(ctx, const_cast<char *>(selected_groups)) == 0) {
+src/mysql/include/dh_ecdh_config.h:287:      if (SSL_CTX_set1_groups_list(
+src/mysql/include/dh_ecdh_config.h:297:    SSL_CTX_set1_groups() configures all supported TLS groups, not only EC
+src/mysql/include/dh_ecdh_config.h:307:  if (SSL_CTX_set1_groups(ctx, groups, group_size) == 0) return true;

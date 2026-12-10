@@ -1,0 +1,68 @@
+src/traefik/pkg/server/service/transport.go:86:		} else if !traefiktls.IsPostQuantumOnly(cfg.MinVersion, cfg.CurvePreferences) {
+src/traefik/pkg/server/service/transport.go:90:				"and only use X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 in curvePreferences.", name)
+src/traefik/pkg/server/service/transport.go:156:	hasProtocolOptions := len(cfg.CipherSuites) > 0 || cfg.MinVersion != "" || cfg.MaxVersion != "" || len(cfg.CurvePreferences) > 0
+src/traefik/pkg/server/service/transport.go:205:	var curvePreferences []tls.CurveID
+src/traefik/pkg/server/service/transport.go:206:	for _, curve := range cfg.CurvePreferences {
+src/traefik/pkg/server/service/transport.go:209:			return nil, fmt.Errorf("invalid CurveID in curvePreferences: %s", curve)
+src/traefik/pkg/server/service/transport.go:211:		curvePreferences = append(curvePreferences, curveID)
+src/traefik/pkg/server/service/transport.go:218:		CurvePreferences: curvePreferences,
+src/traefik/pkg/tcp/dialer.go:136:		if !traefiktls.IsPostQuantumOnly(config.TLS.MinVersion, config.TLS.CurvePreferences) {
+src/traefik/pkg/tcp/dialer.go:140:				"and only use X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 in curvePreferences.", name)
+src/traefik/pkg/tcp/dialer.go:206:	hasProtocolOptions := len(cfg.CipherSuites) > 0 || cfg.MinVersion != "" || cfg.MaxVersion != "" || len(cfg.CurvePreferences) > 0
+src/traefik/pkg/tcp/dialer.go:251:	var curvePreferences []tls.CurveID
+src/traefik/pkg/tcp/dialer.go:252:	for _, curve := range cfg.CurvePreferences {
+src/traefik/pkg/tcp/dialer.go:255:			return nil, fmt.Errorf("invalid CurveID in curvePreferences: %s", curve)
+src/traefik/pkg/tcp/dialer.go:257:		curvePreferences = append(curvePreferences, curveID)
+src/traefik/pkg/tcp/dialer.go:264:		CurvePreferences: curvePreferences,
+src/traefik/pkg/provider/traefik/internal.go:412:		CurvePreferences:    i.staticCfg.ServersTransport.CurvePreferences,
+src/traefik/pkg/provider/traefik/internal.go:452:			CurvePreferences:   i.staticCfg.TCPServersTransport.TLS.CurvePreferences,
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:57:	// CurvePreferences defines the key exchanges to offer when contacting backend servers.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:58:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:156:// WithCurvePreferences adds the given value to the CurvePreferences field in the declarative configuration
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:158:// If called multiple times, values provided by each call will be appended to the CurvePreferences field.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:159:func (b *ServersTransportSpecApplyConfiguration) WithCurvePreferences(values ...string) *ServersTransportSpecApplyConfiguration {
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/serverstransportspec.go:161:		b.CurvePreferences = append(b.CurvePreferences, values[i])
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:65:	// CurvePreferences defines the key exchanges to offer when contacting backend servers.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:66:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:176:// WithCurvePreferences adds the given value to the CurvePreferences field in the declarative configuration
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:178:// If called multiple times, values provided by each call will be appended to the CurvePreferences field.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:179:func (b *TLSClientConfigApplyConfiguration) WithCurvePreferences(values ...string) *TLSClientConfigApplyConfiguration {
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsclientconfig.go:181:		b.CurvePreferences = append(b.CurvePreferences, values[i])
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:45:	// CurvePreferences defines the preferred elliptic curves.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:47:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:96:// WithCurvePreferences adds the given value to the CurvePreferences field in the declarative configuration
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:98:// If called multiple times, values provided by each call will be appended to the CurvePreferences field.
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:99:func (b *TLSOptionSpecApplyConfiguration) WithCurvePreferences(values ...string) *TLSOptionSpecApplyConfiguration {
+src/traefik/pkg/provider/kubernetes/crd/generated/applyconfiguration/traefikio/v1alpha1/tlsoptionspec.go:101:		b.CurvePreferences = append(b.CurvePreferences, values[i])
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/tlsoption.go:37:	// CurvePreferences defines the preferred elliptic curves.
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/tlsoption.go:39:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/serverstransport.go:49:	// CurvePreferences defines the key exchanges to offer when contacting backend servers.
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/serverstransport.go:50:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/serverstransporttcp.go:77:	// CurvePreferences defines the key exchanges to offer when contacting backend servers.
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/serverstransporttcp.go:78:	CurvePreferences []string `json:"curvePreferences,omitempty"`
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:1667:	if in.CurvePreferences != nil {
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:1668:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:1950:	if in.CurvePreferences != nil {
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:1951:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:2052:	if in.CurvePreferences != nil {
+src/traefik/pkg/provider/kubernetes/crd/traefikio/v1alpha1/zz_generated.deepcopy.go:2053:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/config/static/static_config.go:159:	CurvePreferences    []string              `description:"Defines the key exchanges to offer when contacting backend servers." json:"curvePreferences,omitempty" toml:"curvePreferences,omitempty" yaml:"curvePreferences,omitempty" export:"true"`
+src/traefik/pkg/config/static/static_config.go:189:	CurvePreferences   []string              `description:"Defines the key exchanges to offer when contacting backend servers." json:"curvePreferences,omitempty" toml:"curvePreferences,omitempty" yaml:"curvePreferences,omitempty" export:"true"`
+src/traefik/pkg/config/dynamic/http_config.go:541:	CurvePreferences    []string                `description:"Defines the key exchanges to offer when contacting backend servers." json:"curvePreferences,omitempty" toml:"curvePreferences,omitempty" yaml:"curvePreferences,omitempty" export:"true"`
+src/traefik/pkg/config/dynamic/zz_generated.deepcopy.go:1991:	if in.CurvePreferences != nil {
+src/traefik/pkg/config/dynamic/zz_generated.deepcopy.go:1992:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/config/dynamic/zz_generated.deepcopy.go:2739:	if in.CurvePreferences != nil {
+src/traefik/pkg/config/dynamic/zz_generated.deepcopy.go:2740:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/config/dynamic/tcp_config.go:223:	CurvePreferences []string         `description:"Defines the key exchanges to offer when contacting backend servers." json:"curvePreferences,omitempty" toml:"curvePreferences,omitempty" yaml:"curvePreferences,omitempty" export:"true"`
+src/traefik/pkg/tls/zz_generated.deepcopy.go:108:	if in.CurvePreferences != nil {
+src/traefik/pkg/tls/zz_generated.deepcopy.go:109:		in, out := &in.CurvePreferences, &out.CurvePreferences
+src/traefik/pkg/tls/tlsmanager.go:109:		if !IsPostQuantumOnly(config.MinVersion, config.CurvePreferences) {
+src/traefik/pkg/tls/tlsmanager.go:113:				"and only use X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 in curvePreferences.", name)
+src/traefik/pkg/tls/tlsmanager.go:540:	// Set the list of CurvePreferences/CurveIDs if set in the config
+src/traefik/pkg/tls/tlsmanager.go:541:	if tlsOption.CurvePreferences != nil {
+src/traefik/pkg/tls/tlsmanager.go:542:		conf.CurvePreferences = make([]tls.CurveID, 0)
+src/traefik/pkg/tls/tlsmanager.go:543:		// if our list of CurvePreferences/CurveIDs is defined in the config, we can re-initialize the list as empty
+src/traefik/pkg/tls/tlsmanager.go:544:		for _, curve := range tlsOption.CurvePreferences {
+src/traefik/pkg/tls/tlsmanager.go:546:				conf.CurvePreferences = append(conf.CurvePreferences, curveID)
+src/traefik/pkg/tls/tlsmanager.go:549:				return nil, fmt.Errorf("invalid CurveID in curvePreferences: %s", curve)
+src/traefik/pkg/tls/tls.go:46:	CurvePreferences      []string   `json:"curvePreferences,omitempty" toml:"curvePreferences,omitempty" yaml:"curvePreferences,omitempty" export:"true"`

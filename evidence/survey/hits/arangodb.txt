@@ -1,0 +1,7 @@
+src/arangodb/arangod/GeneralServer/SslServerOptions.h:41:  std::string ecdhCurve = "prime256v1";
+src/arangodb/arangod/GeneralServer/SslServerOptionsProvider.cpp:178:      new StringParameter(&opts.ecdhCurve));
+src/arangodb/arangod/GeneralServer/SslServerFeature.cpp:229:    if (!_options.ecdhCurve.empty()) {
+src/arangodb/arangod/GeneralServer/SslServerFeature.cpp:230:      int sslEcdhNid = OBJ_sn2nid(_options.ecdhCurve.c_str());
+src/arangodb/arangod/GeneralServer/SslServerFeature.cpp:235:            << " Unknown curve name: " << _options.ecdhCurve;
+src/arangodb/arangod/GeneralServer/SslServerFeature.cpp:244:            << ". unable to create curve by name: " << _options.ecdhCurve;
+src/arangodb/arangod/GeneralServer/SslServerFeature.cpp:248:      if (SSL_CTX_set_tmp_ecdh(nativeContext, ecdhKey) != 1) {

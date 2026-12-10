@@ -1,0 +1,18 @@
+src/kibana/oas_docs/output/kibana.yaml:189379:            curve_preferences:
+src/kibana/oas_docs/output/kibana.yaml:189653:            curve_preferences:
+src/kibana/oas_docs/output/kibana.yaml:189966:            curve_preferences:
+src/kibana/oas_docs/output/kibana.yaml:190240:            curve_preferences:
+src/kibana/oas_docs/output/kibana.serverless.yaml:182965:            curve_preferences:
+src/kibana/oas_docs/output/kibana.serverless.yaml:183239:            curve_preferences:
+src/kibana/oas_docs/output/kibana.serverless.yaml:183552:            curve_preferences:
+src/kibana/oas_docs/output/kibana.serverless.yaml:183826:            curve_preferences:
+src/kibana/x-pack/platform/plugins/shared/fleet/server/types/models/output.ts:592:  curve_preferences: schema.maybe(
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:128:  const otlpTlsCurvePreferencesInput = useComboInput(
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:129:    'otlpTlsCurvePreferencesInput',
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:130:    tls?.curve_preferences ?? [],
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:163:    otlpTlsCurvePreferencesInput,
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:239:  inputs.otlpTlsCurvePreferencesInput.value.length > 0 ||
+src/kibana/x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/settings/components/edit_output_flyout/use_otlp_tls_inputs.ts:373:    curve_preferences: list<OtlpTlsCurvePreference>(inputs.otlpTlsCurvePreferencesInput),
+src/kibana/x-pack/platform/plugins/shared/fleet/common/types/models/output.ts:117:  curve_preferences?: OtlpTlsCurvePreference[] | null;
+src/kibana/x-pack/solutions/security/test_suites/test-suites-security-solution-apis/es_archive/serverless/packetbeat/default/mappings.json:2529:                    "supported_groups": {
+src/kibana/x-pack/solutions/security/test_suites/test-suites-security-solution-apis/es_archive/serverless/packetbeat/default/mappings.json:3228:            "tls.client_hello.extensions.supported_groups",

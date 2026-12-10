@@ -1,0 +1,16 @@
+src/tomcat/java/org/apache/tomcat/util/net/AbstractEndpoint.java:771:            sslParameters.setNamedGroups(supportedGroups.toArray(new String[0]));
+src/tomcat/java/org/apache/tomcat/util/net/AbstractEndpoint.java:776:            sslParameters.setNamedGroups(supportedGroups.toArray(new String[0]));
+src/tomcat/java/org/apache/tomcat/util/net/openssl/panama/OpenSSLContext.java:294:                    if (SSL_CTX_set1_groups_list(sslCtx, localArena.allocateFrom(sb.toString())) <= 0) {
+src/tomcat/java/org/apache/tomcat/util/net/openssl/panama/OpenSSLContext.java:1172:                                SSL_CTX_set_tmp_ecdh(state.sslCtx, eckey);
+src/tomcat/java/org/apache/tomcat/util/net/openssl/panama/OpenSSLContext.java:1185:                                if (SSL_CTX_set1_groups(state.sslCtx, curveNidAddress, 1) <= 0) {
+src/tomcat/java/org/apache/tomcat/util/net/SSLHostConfig.java:275:    private String groups = System.getProperty("jdk.tls.namedGroups");
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:341:     * {@snippet lang = c : # define SSL_CTX_set_tmp_ecdh(sslCtx,ecdh) \
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:350:    public static long SSL_CTX_set_tmp_ecdh(MemorySegment sslCtx, MemorySegment ecdh) {
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:353:                static final String NAME = "SSL_CTX_set_tmp_ecdh";
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:419:     * {@snippet lang = c : # define SSL_CTX_set1_curves SSL_CTX_set1_groups
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:420:     *    # define SSL_CTX_set1_groups(ctx, glist, glistlen) \
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:430:    public static long SSL_CTX_set1_groups(MemorySegment sslCtx, MemorySegment groupsList, int listLength) {
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:433:                static final String NAME = "SSL_CTX_set1_groups";
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:456:     * # define SSL_CTX_set1_groups_list(s, str) \
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:465:    public static long SSL_CTX_set1_groups_list(MemorySegment sslCtx, MemorySegment groupsList) {
+src/tomcat/java/org/apache/tomcat/util/openssl/openssl_h_Macros.java:468:                static final String NAME = "SSL_CTX_set1_groups_list";

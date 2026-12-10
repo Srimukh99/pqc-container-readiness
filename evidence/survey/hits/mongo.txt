@@ -1,0 +1,5 @@
+src/mongo/bazel/config/config_header/mongo_config_header.py:229:            SSL_CTX_set_ecdh_auto(0, 0);
+src/mongo/bazel/config/config_header/mongo_config_header.py:249:            SSL_CTX_set_tmp_ecdh(0, 0);
+src/mongo/src/mongo/util/net/ssl_manager_openssl.cpp:177:        return SSL_CTX_set_tmp_ecdh(ctx, key.get()) == 1;
+src/mongo/src/mongo/util/net/ssl_manager_openssl.cpp:188:    SSL_CTX_set_ecdh_auto(ctx, true);
+src/mongo/src/mongo/util/net/ssl_manager_openssl.cpp:194:    // old to protect against future versions where SSL_CTX_set_ecdh_auto could be removed and 94

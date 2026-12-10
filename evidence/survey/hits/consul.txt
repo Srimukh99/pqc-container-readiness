@@ -1,0 +1,17 @@
+src/consul/types/tls.go:338:		return fmt.Errorf("ecdh_curves can only be configured when tls_min_version is 'TLSv1_2' or higher, TLSMinVersion is set to %s", tlsMinVersion)
+src/consul/agent/config/builder.go:2918:	defaultECDHCurves := b.tlsECDHCurves("tls.defaults.tls_ecdh_curves", t.Defaults.TLSECDHCurves, defaultTLSMinVersion)
+src/consul/agent/config/builder.go:2970:				fmt.Sprintf("tls.%s.tls_ecdh_curves", name),
+src/consul/agent/config/config.go:1016:	TLSECDHCurves        *string `mapstructure:"tls_ecdh_curves" json:"tls_ecdh_curves,omitempty"`
+src/consul/agent/xds/listeners.go:3372:	ecdhCurves []string,
+src/consul/agent/xds/listeners.go:3390:	if len(ecdhCurves) > 0 {
+src/consul/agent/xds/listeners.go:3391:		tlsParams.EcdhCurves = append([]string(nil), ecdhCurves...)
+src/consul/agent/structs/config_entry_mesh.go:75:	// handshake. Values must match Envoy TlsParameters.ecdh_curves identifiers.
+src/consul/agent/structs/config_entry_mesh.go:76:	ECDHCurves []string `json:",omitempty" alias:"ecdh_curves"`
+src/consul/agent/structs/config_entry_mesh.go:418:// ecdhCurvesLackP256ForTLS12 reports whether cfg configures curves that cannot
+src/consul/agent/structs/config_entry_mesh.go:423:func ecdhCurvesLackP256ForTLS12(cfg *MeshDirectionalTLSConfig) bool {
+src/consul/agent/structs/config_entry_mesh.go:440:		if !ecdhCurvesLackP256ForTLS12(d.cfg) {
+src/consul/agent/structs/config_entry_mesh.go:458:	if updated == nil || updated.TLS == nil || !ecdhCurvesLackP256ForTLS12(updated.TLS.Outgoing) {
+src/consul/agent/structs/config_entry_mesh.go:464:		ecdhCurvesLackP256ForTLS12(stored.TLS.Outgoing) &&
+src/consul/agent/structs/config_entry_mesh.go:468:	return fmt.Errorf("error in outgoing TLS configuration: ecdh_curves must include %q when TLS 1.2 can be negotiated (TLSMinVersion is %s): "+
+src/consul/api/config_entry_mesh.go:68:	ECDHCurves    []string `json:",omitempty" alias:"ecdh_curves"`
+src/consul/tlsutil/config.go:609:		tlsConfig.CurvePreferences = curves

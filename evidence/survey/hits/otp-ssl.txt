@@ -1,0 +1,58 @@
+src/otp-ssl/lib/ssl/src/ssl_gen_statem.erl:1974:                        %% negotiated via the supported_groups and key_share
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:697:                         supported_groups := ClientGroups0,
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:707:            Maybe(tls_handshake_1_3:get_supported_groups(ClientGroups0)),
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:715:        %% which was provided in the "supported_groups" extension in the
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:840:        %% of the supported_groups superset. Validate against the groups
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:1099:%% for (distinct from the supported_groups superset).
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:1145:    %% (1) selected_group MUST be in supported_groups
+src/otp-ssl/lib/ssl/src/tls_client_connection_1_3.erl:1160:                               " which was provided in the supported_groups extension")}
+src/otp-ssl/lib/ssl/src/ssl_handshake.hrl:366:-record(supported_groups, {
+src/otp-ssl/lib/ssl/src/ssl_handshake.hrl:367:	  supported_groups
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:436:                               supported_groups := ServerGroups0,
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:443:        ClientGroups0 = Maybe(tls_handshake_1_3:supported_groups_from_extensions(Extensions)),
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:444:        ClientGroups = Maybe(tls_handshake_1_3:get_supported_groups(ClientGroups0)),
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:445:        ServerGroups = Maybe(tls_handshake_1_3:get_supported_groups(ServerGroups0)),
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:487:        %% selected group in supported_groups but sent no usable
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:1019:%% group offered in the "supported_groups" extension and MUST appear in
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:1021:%% of the "supported_groups" extension and MAY omit the most preferred
+src/otp-ssl/lib/ssl/src/tls_server_connection_1_3.erl:1030:%% for groups not listed in the client's "supported_groups" extension.
+src/otp-ssl/lib/ssl/src/tls_v1.erl:1213:    CryptoGroups = crypto_supported_groups(),
+src/otp-ssl/lib/ssl/src/tls_v1.erl:1265:crypto_supported_groups() ->
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:49:         supported_groups_from_extensions/1,
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:84:         get_supported_groups/1,
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1208:get_supported_groups(undefined = Groups) ->
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1209:    {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, {supported_groups, Groups})};
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1210:get_supported_groups(#supported_groups{supported_groups = Groups}) ->
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1249:    %% The brainpool*tls13 groups are advertised in supported_groups but are
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1632:%% "supported_groups" and the groups supported by the server, then the
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1946:supported_groups_from_extensions(Extensions) ->
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.erl:1948:        #supported_groups{} = Groups->
+src/otp-ssl/lib/ssl/src/ssl_internal.hrl:125:                                 supported_groups,
+src/otp-ssl/lib/ssl/src/ssl_config.erl:551:     supported_groups,
+src/otp-ssl/lib/ssl/src/ssl_config.erl:612:    SslOpts15 = opt_supported_groups(UserSslOptsMap, SslOpts14, Env),
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1465:opt_supported_groups(UserOpts, #{versions := TlsVsns} = Opts, Env) ->
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1466:    SG = case get_opt_list(supported_groups,  undefined, UserOpts, Opts) of
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1468:                 try assert_version_dep(supported_groups, TlsVsns, ['tlsv1.3']) of
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1470:                         handle_supported_groups_option(ssl:groups(default))
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1476:                 assert_version_dep(supported_groups, TlsVsns, ['tlsv1.3']),
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1477:                 handle_supported_groups_option(SG0);
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1500:            Opts#{ciphers => CPHS, eccs => ECCS, supported_groups => SG};
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1502:            Opts#{ciphers => CPHS, eccs => ECCS, supported_groups => SG, psk_groups => PSKGroups}
+src/otp-ssl/lib/ssl/src/ssl_config.erl:1507:opt_psk_groups(#supported_groups{supported_groups = [First| _] = SupportedGroups},
+src/otp-ssl/lib/ssl/src/ssl_config.erl:2038:handle_supported_groups_option(Value) when is_list(Value) ->
+src/otp-ssl/lib/ssl/src/ssl_config.erl:2041:            option_error(Groups =:= [], supported_groups, none_valid),
+src/otp-ssl/lib/ssl/src/ssl_config.erl:2042:            #supported_groups{supported_groups = Groups}
+src/otp-ssl/lib/ssl/src/ssl_config.erl:2044:        exit:_ -> option_error(supported_groups, Value);
+src/otp-ssl/lib/ssl/src/ssl_config.erl:2045:        error:_ -> option_error(supported_groups, Value)
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.hrl:60:          group,  %NamedGroup
+src/otp-ssl/lib/ssl/src/tls_handshake_1_3.hrl:67:          selected_group  %%  NamedGroup
+src/otp-ssl/lib/ssl/src/ssl_handshake.erl:751:encode_extensions([#supported_groups{supported_groups = SupportedGroups} | Rest], Acc) ->
+src/otp-ssl/lib/ssl/src/ssl_handshake.erl:1394:                        supported_groups := Groups,
+src/otp-ssl/lib/ssl/src/ssl_handshake.erl:1735:select_curve({supported_groups, Groups}, Server, HonorServerOrder) ->
+src/otp-ssl/lib/ssl/src/ssl_handshake.erl:2112:extension_value(#supported_groups{supported_groups = SupportedGroups}) ->
+src/otp-ssl/lib/ssl/src/ssl_handshake.erl:3224:                               #supported_groups{supported_groups =
+src/otp-ssl/lib/ssl/src/ssl.erl:1014:- **`{supported_groups, Groups}`** - Key exchange option
+src/otp-ssl/lib/ssl/src/ssl.erl:1016:  TLS 1.3 introduces the "supported_groups" extension, which is used for negotiating
+src/otp-ssl/lib/ssl/src/ssl.erl:1035:-type common_option_tls13() :: {supported_groups, [group()]} |
+src/otp-ssl/lib/ssl/src/ssl.erl:1421:supported_groups. Must be a subset of supported_groups and will
+src/otp-ssl/lib/ssl/src/ssl.erl:1422:be sent in the same order as they appear in supported_groups.

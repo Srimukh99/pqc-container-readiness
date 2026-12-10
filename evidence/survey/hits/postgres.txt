@@ -1,0 +1,5 @@
+src/postgres/src/backend/libpq/be-secure-openssl.c:2163:	if (SSL_CTX_set1_groups_list(context, SSLNamedGroups) != 1)
+src/postgres/src/backend/libpq/be-secure-openssl.c:2174:				errmsg("could not set group names specified in ssl_groups: %s",
+src/postgres/src/backend/libpq/be-secure.c:56:char	   *SSLNamedGroups;
+src/postgres/src/backend/utils/misc/guc.c:196:	"ssl_ecdh_curve", "ssl_groups",
+src/postgres/src/include/libpq/libpq.h:119:extern PGDLLIMPORT char *SSLNamedGroups;

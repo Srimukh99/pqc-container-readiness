@@ -1,0 +1,7 @@
+src/percona/vio/viosslfactories.cc:569:    if (SSL_CTX_set_tmp_ecdh(ssl_fd->ssl_context, ecdh) != 1) {
+src/percona/vio/viosslfactories.cc:579:    if (SSL_CTX_set_ecdh_auto(ssl_fd->ssl_context, 1) != 1) {
+src/percona/router/src/harness/src/tls_context.cc:257:  if (1 != SSL_CTX_set1_curves_list(ssl_ctx_.get(),
+src/percona/include/dh_ecdh_config.h:336:  if (SSL_CTX_set_tmp_ecdh(ctx, eckey) != 1) {
+src/percona/include/dh_ecdh_config.h:346:  if (SSL_CTX_set1_groups(ctx, groups, group_size) == 0) return true;
+src/percona/include/dh_ecdh_config.h:348:  if (SSL_CTX_set1_curves(ctx, groups, group_size) == 0) return true;
+src/percona/include/dh_ecdh_config.h:349:  if (SSL_CTX_set_ecdh_auto(ctx, 1) == 0) return true;

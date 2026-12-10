@@ -1,0 +1,42 @@
+src/haproxy/src/payload.c:567:smp_fetch_ssl_supported_groups(const struct arg *args, struct sample *smp, const char *kw, void *private)
+src/haproxy/src/payload.c:1526:	{ "req.ssl_supported_groups",  smp_fetch_ssl_supported_groups, 0,          NULL,           SMP_T_BIN,  SMP_USE_L6REQ|SMP_USE_L4CLI|SMP_USE_L5CLI|SMP_USE_FTEND },
+src/haproxy/src/server.c:2848:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/cfgparse-ssl.c:328:#ifndef SSL_CTX_set1_curves_list
+src/haproxy/src/cfgparse-ssl.c:1036:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/cfgparse-ssl.c:1128:#if !defined(SSL_CTX_set_tmp_ecdh)
+src/haproxy/src/cfgparse-ssl.c:1496:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/cfgparse-ssl.c:1927:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/cfgparse-ssl.c:2059:#ifndef SSL_CTX_set1_curves_list
+src/haproxy/src/ssl_clienthello.c:368:			if (SSL_early_callback_ctx_extension_get(ctx, TLSEXT_TYPE_supported_groups,
+src/haproxy/src/ssl_clienthello.c:460:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_clienthello.c:485:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_clienthello.c:496:			if (curves && !SSL_set1_curves_list(ssl, curves)) {
+src/haproxy/src/ssl_sock.c:2259:			/* supported_groups(10)
+src/haproxy/src/ssl_sock.c:4455:		if (SSL_CTX_set1_curves_list(ctx, curves) != 1) {
+src/haproxy/src/ssl_sock.c:5296:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_sock.c:5299:		if (!SSL_CTX_set1_curves_list(ctx, conf_curves)) {
+src/haproxy/src/ssl_sock.c:5304:		(void)SSL_CTX_set_ecdh_auto(ctx, 1);
+src/haproxy/src/ssl_sock.c:5310:#endif /* defined(SSL_CTX_set1_curves_list) */
+src/haproxy/src/ssl_sock.c:5314:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_sock.c:5319:		if (ecdhe && SSL_CTX_set1_curves_list(ctx, ecdhe) == 0) {
+src/haproxy/src/ssl_sock.c:5324:#endif /* defined(SSL_CTX_set1_curves_list) */
+src/haproxy/src/ssl_sock.c:5326:#if defined(SSL_CTX_set_tmp_ecdh) && !defined(OPENSSL_NO_ECDH)
+src/haproxy/src/ssl_sock.c:5341:			SSL_CTX_set_tmp_ecdh(ctx, ecdh);
+src/haproxy/src/ssl_sock.c:5344:#endif /* defined(SSL_CTX_set_tmp_ecdh) && !defined(OPENSSL_NO_ECDH) */
+src/haproxy/src/ssl_sock.c:5666:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_sock.c:5895:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_sock.c:5898:		if (!SSL_CTX_set1_curves_list(ctx, conf_curves)) {
+src/haproxy/src/ssl_sock.c:5911:#endif /* defined(SSL_CTX_set1_curves_list) */
+src/haproxy/src/ssl_sock.c:6146:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_sock.c:9106:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_gencert.c:289:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/src/ssl_gencert.c:292:		if (!SSL_CTX_set1_curves_list(ssl_ctx, ecdhe))
+src/haproxy/src/ssl_gencert.c:297:#if defined(SSL_CTX_set_tmp_ecdh) && !defined(OPENSSL_NO_ECDH)
+src/haproxy/src/ssl_gencert.c:307:		SSL_CTX_set_tmp_ecdh(ssl_ctx, ecc);
+src/haproxy/src/ssl_gencert.c:310:#endif /* defined(SSL_CTX_set_tmp_ecdh) && !defined(OPENSSL_NO_ECDH) */
+src/haproxy/include/haproxy/ssl_sock-t.h:306:#if defined(SSL_CTX_set1_curves_list)
+src/haproxy/include/haproxy/openssl-compat.h:569:#ifndef SSL_CTX_set_ecdh_auto
+src/haproxy/include/haproxy/openssl-compat.h:570:#define SSL_CTX_set_ecdh_auto(dummy, onoff)      ((onoff) != 0)
+src/haproxy/include/haproxy/openssl-compat.h:581:/* OpenSSL 1.0.2 and onwards define SSL_CTX_set1_curves_list which is both a
+src/haproxy/include/haproxy/openssl-compat.h:587:#if !defined(SSL_CTX_set1_curves_list) && defined(SSL_CTRL_SET_CURVES_LIST)
+src/haproxy/include/haproxy/openssl-compat.h:588:#define SSL_CTX_set1_curves_list SSL_CTX_set1_curves_list
