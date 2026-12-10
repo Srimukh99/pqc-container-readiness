@@ -17,7 +17,7 @@ from analysis.analyze import pct
 from cbom.parse_cbom import parse_cbom, score, score_loose
 
 TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci"]
-EXTRA_TOOLS = ["theia-fix", "cdxgen139-docker"]
+EXTRA_TOOLS = ["theia-fix", "cdxgen139-docker", "cdxgen139-cbom"]
 
 
 def observed_by_image(corpus: Path) -> dict[str, dict]:

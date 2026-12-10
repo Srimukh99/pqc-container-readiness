@@ -26,7 +26,7 @@ THEIA_FIX = ("pqcr-theia-fix", "https://github.com/Srimukh99/cbomkit-theia.git#f
 CDXGEN_TAGS = ["ghcr.io/cyclonedx/cdxgen:v13.8.0", "ghcr.io/cyclonedx/cdxgen:latest"]
 # cdxgen moved to the @cdxgen/cdxgen npm package for v13; build it from npm at a pinned version.
 CDXGEN_NPM = ("pqcr-cdxgen:13.9.0", "13.9.0")
-ALL_TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci", "theia-fix", "cdxgen139-docker"]
+ALL_TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci", "theia-fix", "cdxgen139-docker", "cdxgen139-cbom"]
 DEFAULT_TOOLS = ALL_TOOLS[:4]
 SOCK = ["-v", "/var/run/docker.sock:/var/run/docker.sock"]
 
@@ -107,7 +107,7 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"unknown tools: {sorted(unknown)}")
     cdx = ensure_tools(meta, tools)
-    cdx139 = ensure_cdxgen_npm(meta) if "cdxgen139-docker" in tools else ""
+    cdx139 = ensure_cdxgen_npm(meta) if any(t.startswith("cdxgen139") for t in tools) else ""
     old = json.loads((out / "tools.json").read_text()) if (out / "tools.json").exists() else {}
     (out / "tools.json").write_text(json.dumps({**old, **meta}, indent=1))
     for image, want_id in measured_images(Path(a.corpus)).items():
@@ -131,7 +131,7 @@ def main() -> None:
         (out / f"{safe}.meta.json").write_text(json.dumps({"image": image, "image_id": got_id,
                                                            "scan_image_id": want_id, "platform": platform}))
         tar_path = out / f"{safe}.image.tar"
-        if any(t.startswith("cdxgen") for t in tools):
+        if any(t.startswith("cdxgen") and not t.endswith("-cbom") for t in tools):
             sh(["docker", "save", "-o", str(tar_path), image], 600)
         jobs = {
             "theia-stock": ["docker", "run", "--rm", *SOCK, THEIA_STOCK[0], "image", image],
@@ -146,6 +146,17 @@ def main() -> None:
         jobs["cdxgen139-docker"] = ["docker", "run", "--rm", "-v", f"{out.resolve()}:/work", cdx139, "-t", "docker",
                                     "--include-crypto", "--spec-version", "1.7", "-o",
                                     f"/work/{safe}.cdxgen139-docker.out", f"/work/{tar_path.name}"]
+        # cdxgen's `cbom` command is where its config readers (tlsGroupConfig: nginx, Apache, openssl.cnf,
+        # java.security) run; it scans a directory, so give it the image's flattened filesystem.
+        fs_tar = out / f"{safe}.rootfs.tar"
+        if "cdxgen139-cbom" in tools:
+            cid = sh(["docker", "create", "--platform", platform, image], 120)[1].strip()
+            if cid:
+                sh(["sh", "-c", f"docker export {cid} > '{fs_tar}'"], 900)
+                subprocess.run(["docker", "rm", "-f", cid], capture_output=True)
+        jobs["cdxgen139-cbom"] = ["docker", "run", "--rm", "-v", f"{out.resolve()}:/work", "--entrypoint", "sh", cdx139,
+                                  "-c", f"mkdir -p /tmp/fs && tar -xf /work/{fs_tar.name} -C /tmp/fs 2>/dev/null; "
+                                        f"cbom -o /work/{safe}.cdxgen139-cbom.out /tmp/fs"]
         jobs = {k: v for k, v in jobs.items() if k in tools}
         for tool, cmd in jobs.items():
             dest = out / f"{safe}.{tool}.json"
@@ -164,6 +175,7 @@ def main() -> None:
             (out / f"{safe}.{tool}.log").write_text(f"rc={rc} seconds={time.time() - t0:.0f}\n{se[-2000:]}")
             print(f"[{tool}] {image} rc={rc} bytes={len(so)} {time.time() - t0:.0f}s", flush=True)
         tar_path.unlink(missing_ok=True)
+        fs_tar.unlink(missing_ok=True)
         if not image.startswith("pqcr-syn/"):
             subprocess.run(["docker", "image", "rm", image], capture_output=True)
     print("cbom run complete", flush=True)
