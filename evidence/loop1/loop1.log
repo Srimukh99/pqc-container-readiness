@@ -1,0 +1,295 @@
+=== loop1 start 2026-12-10T15:34:49Z code=bad79f6
+--- step 1: post-hoc v2 predictions (static only)
+[v2] nginx:latest
+[v2] nginx:alpine
+[v2] public.ecr.aws/nginx/nginx:latest
+[v2] cgr.dev/chainguard/nginx:latest
+[v2] httpd:latest
+[v2] httpd:alpine
+[v2] wordpress:latest
+[v2] caddy:latest
+[v2] caddy:alpine
+[v2] postgres:latest
+[v2] postgres:alpine
+[v2] redis:latest
+[v2] redis:alpine
+[v2] cgr.dev/chainguard/redis:latest
+[v2] memcached:latest
+[v2] rabbitmq:latest
+[v2] rabbitmq:alpine
+[v2] couchdb:latest
+[v2] mongo:latest
+[v2] nats:latest
+[v2] registry:latest
+[v2] tomcat:latest
+[v2] jetty:latest
+[v2] hashicorp/vault:latest
+[v2] envoyproxy/envoy:distroless-v1.36-latest
+[v2] grafana/grafana:latest
+[v2] prom/prometheus:latest
+[v2] traefik/whoami:latest
+[v2] keycloak/keycloak:latest
+[v2] jenkins/jenkins:lts
+[v2] eclipse-mosquitto:latest
+[v2] influxdb:latest
+[v2] openresty/openresty:latest
+restatic complete
+--- step 2: CBOMs (inventory for the defaults table, patched theia, cbom-generator)
+07dbc15042b5ebe31619d5cdc373e7642e359d0d
+CBOM Generator 1.9.3
+Build: Release 2026-12-10T14:55:10Z
+Compiler: /usr/bin/cc 13.3.0
+OpenSSL: 3.0.13
+libcurl: 8.5.0
+Usage: cbom-generator [OPTIONS]
+
+Cryptographic Bill of Materials (CBOM) Generator
+Inventories cryptographic assets on Linux systems
+
+Options:
+  -o, --output FILE          Output file path (default: stdout)
+  -f, --format FORMAT        Output format: json, cyclonedx (always outputs CycloneDX)
+      --cyclonedx-spec VER   CycloneDX spec version: 1.6, 1.7 (default: 1.6)
+  -t, --threads N            Worker threads for parallel scanning (default: CPU count)
+                             Use --threads 1 for sequential execution
+  -d, --deterministic        Enable deterministic output (default: on)
+      --no-deterministic     Disable deterministic output
+
+Privacy Options:
+      --no-personal-data     Redact personal data (default: on)
+      --include-personal-data Include personal data (disables redaction,
+                             enables ~/.ssh/config scanning)
+      --no-network           Disable network operations (no-op in v1.0)
+
+Attestation Options:
+      --enable-attestation   Enable CBOM attestation with digital signature
+      --signature-method M   Signature method: dsse, pgp (default: dsse)
+      --signing-key PATH     Path to signing key file
+
+Deduplication Options:
+      --dedup-mode MODE      Deduplication mode: off, safe, strict (default: safe)
+      --emit-bundles         Emit bundle components in strict mode
+
+Service Discovery Options (v1.3):
+      --discover-services    Enable YAML plugin-driven service discovery
+      --plugin-dir DIR       Custom plugin directory (default: plugins/)
+      --list-plugins         List all loaded plugins and exit
+      --include-fixtures     Include test fixtures in service detection (testing only)
+      --crypto-registry FILE External crypto registry YAML (extends built-in)
+      --use-ldd              Use ldd for library detection (default: readelf for cross-arch)
+
+Cross-Architecture Scanning Options (v1.7+):
+      --cross-arch           Cross-architecture mode (skip host package manager)
+      --yocto-manifest FILE  Load Yocto manifest for exact version lookup
+      --rootfs-prefix PATH   Strip this prefix from paths in output (e.g., /mnt/rootfs)
+      --no-package-resolution DEPRECATED: Use --cross-arch instead
+
+Display Options:
+      --tui                  Enable terminal user interface with progress display
+      --error-log FILE       Write errors to log file (useful with --tui)
+      --pqc-report FILE      Generate PQC migration report (text format)
+
+  -h, --help                 Show this help message
+  -v, --version              Show version information
+
+Examples:
+  cbom-generator                                      # Scan system, CycloneDX to stdout
+  cbom-generator -o cbom.json                         # Save CycloneDX to file
+  cbom-generator --cyclonedx-spec=1.7 -o cbom.json    # CycloneDX 1.7 format
+  cbom-generator --tui -o cbom.j
+[theia-rebased] nginx:latest rc=0 bytes=8442637 36s
+[cdxgen139-docker] nginx:latest rc=0 bytes=2889774 6s
+[cbomgen] nginx:latest rc=0 bytes=1278501 2s
+[theia-rebased] nginx:alpine rc=0 bytes=5117259 58s
+[cdxgen139-docker] nginx:alpine rc=0 bytes=1230844 3s
+[cbomgen] nginx:alpine rc=0 bytes=960140 2s
+[theia-rebased] public.ecr.aws/nginx/nginx:latest rc=0 bytes=8442637 41s
+[cdxgen139-docker] public.ecr.aws/nginx/nginx:latest rc=0 bytes=4361 1s
+[cbomgen] public.ecr.aws/nginx/nginx:latest rc=0 bytes=1278468 2s
+[theia-rebased] cgr.dev/chainguard/nginx:latest rc=0 bytes=2112826 6s
+[cdxgen139-docker] cgr.dev/chainguard/nginx:latest rc=0 bytes=618060 2s
+[cbomgen] cgr.dev/chainguard/nginx:latest rc=0 bytes=886881 1s
+[theia-rebased] httpd:latest rc=0 bytes=8442637 32s
+[cdxgen139-docker] httpd:latest rc=0 bytes=2492764 5s
+[cbomgen] httpd:latest rc=0 bytes=1274698 2s
+[theia-rebased] httpd:alpine rc=0 bytes=5116217 65s
+[cdxgen139-docker] httpd:alpine rc=0 bytes=2171600 4s
+[cbomgen] httpd:alpine rc=0 bytes=957847 2s
+[theia-rebased] wordpress:latest rc=124 bytes=0 300s
+[cdxgen139-docker] wordpress:latest rc=0 bytes=8682713 31s
+[cbomgen] wordpress:latest rc=0 bytes=1351205 6s
+[theia-rebased] caddy:latest rc=0 bytes=5116217 58s
+[cdxgen139-docker] caddy:latest rc=0 bytes=882864 2s
+[cbomgen] caddy:latest rc=0 bytes=957739 2s
+[theia-rebased] caddy:alpine rc=0 bytes=5116217 54s
+[cdxgen139-docker] caddy:alpine rc=0 bytes=882864 2s
+[cbomgen] caddy:alpine rc=0 bytes=957739 1s
+[theia-rebased] postgres:latest rc=0 bytes=34418 72s
+[cdxgen139-docker] postgres:latest rc=0 bytes=5603890 12s
+[cbomgen] postgres:latest rc=0 bytes=959888 3s
+[theia-rebased] postgres:alpine rc=0 bytes=2273029 77s
+[cdxgen139-docker] postgres:alpine rc=0 bytes=869338 6s
+[cbomgen] postgres:alpine rc=0 bytes=951103 2s
+[theia-rebased] redis:latest rc=0 bytes=745 23s
+[cdxgen139-docker] redis:latest rc=0 bytes=1600043 5s
+[cbomgen] redis:latest rc=0 bytes=84735 2s
+[theia-rebased] redis:alpine rc=0 bytes=2273029 53s
+[cdxgen139-docker] redis:alpine rc=0 bytes=642724 3s
+[cbomgen] redis:alpine rc=0 bytes=951117 2s
+[theia-rebased] cgr.dev/chainguard/redis:latest rc=0 bytes=2115722 136s
+[cdxgen139-docker] cgr.dev/chainguard/redis:latest rc=0 bytes=629763 2s
+[cbomgen] cgr.dev/chainguard/redis:latest rc=0 bytes=908657 1s
+[theia-rebased] memcached:latest rc=0 bytes=3175 23s
+[cdxgen139-docker] memcached:latest rc=0 bytes=1615372 4s
+[cbomgen] memcached:latest rc=0 bytes=84728 2s
+[theia-rebased] rabbitmq:latest rc=0 bytes=8024651 41s
+[cdxgen139-docker] rabbitmq:latest rc=0 bytes=4715684 11s
+[cbomgen] rabbitmq:latest rc=0 bytes=1115901 18s
+[theia-rebased] rabbitmq:alpine rc=0 bytes=2859818 74s
+[cdxgen139-docker] rabbitmq:alpine rc=0 bytes=779647 6s
+[cbomgen] rabbitmq:alpine rc=0 bytes=953474 2s
+[theia-rebased] couchdb:latest rc=0 bytes=8465447 56s
+[cdxgen139-docker] couchdb:latest rc=0 bytes=4285774 21s
+[cbomgen] couchdb:latest rc=0 bytes=1293526 2s
+[theia-rebased] mongo:latest rc=0 bytes=6395037 36s
+[cdxgen139-docker] mongo:latest rc=0 bytes=4821204 17s
+[cbomgen] mongo:latest rc=0 bytes=1142293 19s
+[theia-rebased] nats:latest rc=0 bytes=745 1s
+[cdxgen139-docker] nats:latest rc=0 bytes=9451 1s
+[cbomgen] nats:latest rc=0 bytes=8530 1s
+[theia-rebased] registry:latest rc=1 bytes=0 1s
+[cdxgen139-docker] registry:latest rc=0 bytes=813315 2s
+[cbomgen] registry:latest rc=0 bytes=957867 1s
+[theia-rebased] tomcat:latest rc=0 bytes=6388575 38s
+[cdxgen139-docker] tomcat:latest rc=0 bytes=5602382 31s
+[cbomgen] tomcat:latest rc=0 bytes=1115159 18s
+[theia-rebased] jetty:latest rc=0 bytes=6389178 38s
+[cdxgen139-docker] jetty:latest rc=0 bytes=5278709 11s
+[cbomgen] jetty:latest rc=0 bytes=1115305 19s
+[theia-rebased] hashicorp/vault:latest rc=0 bytes=2273029 71s
+[cdxgen139-docker] hashicorp/vault:latest rc=0 bytes=4361 1s
+[cbomgen] hashicorp/vault:latest rc=0 bytes=949722 2s
+[theia-rebased] envoyproxy/envoy:distroless-v1.36-latest rc=0 bytes=711300 2s
+[cdxgen139-docker] envoyproxy/envoy:distroless-v1.36-latest rc=0 bytes=885477 3s
+[cbomgen] envoyproxy/envoy:distroless-v1.36-latest rc=0 bytes=1134556 1s
+[theia-rebased] grafana/grafana:latest rc=0 bytes=5132586 157s
+[cdxgen139-docker] grafana/grafana:latest rc=0 bytes=1185846 47s
+[cbomgen] grafana/grafana:latest rc=0 bytes=952815 4s
+[theia-rebased] prom/prometheus:latest rc=0 bytes=702237 2s
+[cdxgen139-docker] prom/prometheus:latest rc=0 bytes=747778 4s
+[cbomgen] prom/prometheus:latest rc=0 bytes=1126450 1s
+[theia-rebased] traefik/whoami:latest rc=0 bytes=565548 1s
+[cdxgen139-docker] traefik/whoami:latest rc=0 bytes=505478 1s
+[cbomgen] traefik/whoami:latest rc=0 bytes=903117 1s
+[theia-rebased] keycloak/keycloak:latest rc=0 bytes=7608591 64s
+[cdxgen139-docker] keycloak/keycloak:latest rc=0 bytes=9045080 101s
+[cbomgen] keycloak/keycloak:latest rc=0 bytes=924413 2s
+[theia-rebased] jenkins/jenkins:lts rc=0 bytes=8452654 86s
+[cdxgen139-docker] jenkins/jenkins:lts rc=0 bytes=6979817 28s
+[cbomgen] jenkins/jenkins:lts rc=0 bytes=1303759 3s
+[theia-rebased] eclipse-mosquitto:latest rc=0 bytes=5116217 55s
+[cdxgen139-docker] eclipse-mosquitto:latest rc=0 bytes=853687 3s
+[cbomgen] eclipse-mosquitto:latest rc=0 bytes=956650 1s
+[theia-rebased] influxdb:latest rc=0 bytes=8447686 41s
+[cdxgen139-docker] influxdb:latest rc=0 bytes=2609360 6s
+[cbomgen] influxdb:latest rc=0 bytes=1297740 2s
+[theia-rebased] openresty/openresty:latest rc=0 bytes=8440481 30s
+[cdxgen139-docker] openresty/openresty:latest rc=0 bytes=2523151 5s
+[cbomgen] openresty/openresty:latest rc=0 bytes=1269135 2s
+cbom run complete
+--- step 3: defaults-table predictions, written before any C2 handshake
+wrote 99 predictions to results/predictions-defaults-c2.json
+=== predictions complete 2026-12-10T16:22:09Z
+--- step 4: measure (locked v1 prediction recorded per endpoint by the harness)
+[1/33] nginx:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[2/33] nginx:alpine (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[3/33] public.ecr.aws/nginx/nginx:latest (S4-ecr, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[4/33] cgr.dev/chainguard/nginx:latest (S3-hardened, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[5/33] httpd:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[6/33] httpd:alpine (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[7/33] wordpress:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[8/33] caddy:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/bin/caddy)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[9/33] caddy:alpine (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/bin/caddy)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[10/33] postgres:latest (S1-official, C2-minimal-config)
+    port=5432 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[11/33] postgres:alpine (S1-official, C2-minimal-config)
+    port=5432 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[12/33] redis:latest (S1-official, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[13/33] redis:alpine (S1-official, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[14/33] cgr.dev/chainguard/redis:latest (S3-hardened, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[15/33] memcached:latest (S1-official, C2-minimal-config)
+    port=11211 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[16/33] rabbitmq:latest (S1-official, C2-minimal-config)
+    port=4369 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=5671 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=5672 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=15692 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=25672 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[17/33] rabbitmq:alpine (S1-official, C2-minimal-config)
+    port=4369 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=5671 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=5672 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=15692 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=25672 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[18/33] couchdb:latest (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[19/33] mongo:latest (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[20/33] nats:latest (S1-official, C2-minimal-config)
+    port=4222 tls ok pq=True predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[21/33] registry:latest (S1-official, C2-minimal-config)
+    port=5000 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[22/33] tomcat:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'Java JSSE 25.0.5.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[23/33] jetty:latest (S1-official, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[24/33] hashicorp/vault:latest (S2-community, C2-minimal-config)
+    port=8200 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[25/33] envoyproxy/envoy:distroless-v1.36-latest (S2-community, C2-minimal-config)
+    port=8443 tls ok pq=False predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[26/33] grafana/grafana:latest (S2-community, C2-minimal-config)
+    port=3000 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[27/33] prom/prometheus:latest (S2-community, C2-minimal-config)
+    port=9090 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (bin/prometheus)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[28/33] traefik/whoami:latest (S2-community, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[29/33] keycloak/keycloak:latest (S2-community, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'Java JSSE 21.0.13.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'Java JSSE 21.0.13.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[30/33] jenkins/jenkins:lts (S2-community, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=50000 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[31/33] eclipse-mosquitto:latest (S5-expansion, C2-minimal-config)
+    port=8883 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[32/33] influxdb:latest (S5-expansion, C2-minimal-config)
+    port=8086 tls ok pq=None predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/local/bin/influx)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[33/33] openresty/openresty:latest (S5-expansion, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+corpus run complete
+=== c2 measurement complete 2026-12-10T16:34:10Z
+--- step 5: amd64 replication
+[1/60] traefik:latest (S1-official, C0)
+    port=0 unknown no_listener pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[2/60] mysql:latest (S1-official, C0)
+    port=3306 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[3/60] mysql:lts (S1-official, C0)

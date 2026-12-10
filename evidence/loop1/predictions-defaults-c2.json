@@ -1,0 +1,695 @@
+[
+ {
+  "image": "nginx:latest",
+  "mode": "oracle",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nginx:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nginx:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nginx:alpine",
+  "mode": "oracle",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nginx:alpine",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nginx:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "public.ecr.aws/nginx/nginx:latest",
+  "mode": "oracle",
+  "service": "nginx",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "public.ecr.aws/nginx/nginx:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "public.ecr.aws/nginx/nginx:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "cgr.dev/chainguard/nginx:latest",
+  "mode": "oracle",
+  "service": "nginx",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "cgr.dev/chainguard/nginx:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "cgr.dev/chainguard/nginx:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "httpd:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "httpd:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "httpd:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "httpd:alpine",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "httpd:alpine",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "httpd:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "wordpress:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "wordpress:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "wordpress:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "caddy:latest",
+  "mode": "oracle",
+  "service": "caddy",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "caddy:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "caddy:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "caddy:alpine",
+  "mode": "oracle",
+  "service": "caddy",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "caddy:alpine",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "caddy:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "postgres:latest",
+  "mode": "oracle",
+  "service": "postgres",
+  "assumed": false,
+  "row": "postgres"
+ },
+ {
+  "image": "postgres:latest",
+  "mode": "inferred",
+  "service": "postgres",
+  "assumed": false,
+  "row": "postgres"
+ },
+ {
+  "image": "postgres:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "postgres:alpine",
+  "mode": "oracle",
+  "service": "postgres",
+  "assumed": false,
+  "row": "postgres"
+ },
+ {
+  "image": "postgres:alpine",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "postgres:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:latest",
+  "mode": "oracle",
+  "service": "redis",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:alpine",
+  "mode": "oracle",
+  "service": "redis",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:alpine",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "redis:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "cgr.dev/chainguard/redis:latest",
+  "mode": "oracle",
+  "service": "redis",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "cgr.dev/chainguard/redis:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "cgr.dev/chainguard/redis:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "memcached:latest",
+  "mode": "oracle",
+  "service": "memcached",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "memcached:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "memcached:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "rabbitmq:latest",
+  "mode": "oracle",
+  "service": "rabbitmq",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "rabbitmq:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "rabbitmq:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "rabbitmq:alpine",
+  "mode": "oracle",
+  "service": "rabbitmq",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "rabbitmq:alpine",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "rabbitmq:alpine",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "oracle",
+  "service": "couchdb",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "inferred",
+  "service": "rabbitmq",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "oracle",
+  "service": "mongo",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nats:latest",
+  "mode": "oracle",
+  "service": "nats",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "nats:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "nats:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "registry:latest",
+  "mode": "oracle",
+  "service": "registry",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "registry:latest",
+  "mode": "inferred",
+  "service": "envoy",
+  "assumed": null,
+  "row": "envoy>=1.37 (no documented default)"
+ },
+ {
+  "image": "registry:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "tomcat:latest",
+  "mode": "oracle",
+  "service": "tomcat",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "tomcat:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "tomcat:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "jetty:latest",
+  "mode": "oracle",
+  "service": "jetty",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "jetty:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "jetty:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "hashicorp/vault:latest",
+  "mode": "oracle",
+  "service": "vault",
+  "assumed": null,
+  "row": "no Go version in inventory"
+ },
+ {
+  "image": "hashicorp/vault:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "hashicorp/vault:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "envoyproxy/envoy:distroless-v1.36-latest",
+  "mode": "oracle",
+  "service": "envoy",
+  "assumed": false,
+  "row": "envoy<1.37"
+ },
+ {
+  "image": "envoyproxy/envoy:distroless-v1.36-latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "envoyproxy/envoy:distroless-v1.36-latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "grafana/grafana:latest",
+  "mode": "oracle",
+  "service": "grafana",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "grafana/grafana:latest",
+  "mode": "inferred",
+  "service": "envoy",
+  "assumed": null,
+  "row": "envoy>=1.37 (no documented default)"
+ },
+ {
+  "image": "grafana/grafana:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "prom/prometheus:latest",
+  "mode": "oracle",
+  "service": "prometheus",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "prom/prometheus:latest",
+  "mode": "inferred",
+  "service": "envoy",
+  "assumed": null,
+  "row": "envoy>=1.37 (no documented default)"
+ },
+ {
+  "image": "prom/prometheus:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "traefik/whoami:latest",
+  "mode": "oracle",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "traefik/whoami:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "traefik/whoami:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no OpenSSL version in inventory"
+ },
+ {
+  "image": "keycloak/keycloak:latest",
+  "mode": "oracle",
+  "service": "keycloak",
+  "assumed": null,
+  "row": "no java version in inventory"
+ },
+ {
+  "image": "keycloak/keycloak:latest",
+  "mode": "inferred",
+  "service": "postgres",
+  "assumed": false,
+  "row": "postgres"
+ },
+ {
+  "image": "keycloak/keycloak:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "el9-policy"
+ },
+ {
+  "image": "jenkins/jenkins:lts",
+  "mode": "oracle",
+  "service": "jenkins",
+  "assumed": false,
+  "row": "jdk<25.0.5"
+ },
+ {
+  "image": "jenkins/jenkins:lts",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": false,
+  "row": "jdk<25.0.5"
+ },
+ {
+  "image": "jenkins/jenkins:lts",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "eclipse-mosquitto:latest",
+  "mode": "oracle",
+  "service": "mosquitto",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "eclipse-mosquitto:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "eclipse-mosquitto:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "influxdb:latest",
+  "mode": "oracle",
+  "service": "influxdb",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "influxdb:latest",
+  "mode": "inferred",
+  "service": "envoy",
+  "assumed": null,
+  "row": "envoy>=1.37 (no documented default)"
+ },
+ {
+  "image": "influxdb:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "openresty/openresty:latest",
+  "mode": "oracle",
+  "service": "nginx",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "openresty/openresty:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "openresty/openresty:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ }
+]
