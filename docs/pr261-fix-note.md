@@ -22,5 +22,6 @@ Two control images built from `debian:trixie` + nginx, with the group list set o
 - `Test_UpdateBOM_tlsGroups_min12_max_unset`
 - `TestIsTLS13Suite`
 - `go test ./scanner/plugins/opensslconf/ ./scanner/tls/` and `go vet` on those packages pass. CI covers the rest of the module.
+- End to end: an image built from this branch, run on the two control images, gives the "After" column above. On four images with no Groups line (Debian and Ubuntu 22.04 nginx, UBI 9 nginx and httpd) the output has the same components as before, so nothing is added where nothing is configured.
 
 **Known limit, not in this PR:** on RHEL-family images (UBI 9/10, Amazon Linux 2023, Fedora, CentOS Stream 10), `/etc/pki/tls/openssl.cnf` pulls the crypto-policy back-end in through `.include`, and that file is a symlink into `/usr/share/crypto-policies/`. The plugin records the main file but not the included policy, so the policy's Groups never appear. Following `.include` would be a separate PR if that's welcome.
