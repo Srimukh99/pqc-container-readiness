@@ -67,3 +67,7 @@ Misses:
 - v1 on postgres:latest:5432: predicted True, observed classical
 - v2 on postgres:latest:5432: predicted True, observed classical
 - v1 on tomcat:latest:8443: predicted False, observed hybrid
+
+## amd64 replication
+
+Records: {'no_listener': 1, 'ok': 54, 'exited': 5, 'no_tls_handshake': 10}. Endpoints measured on both: 54; same label 54, different 0.

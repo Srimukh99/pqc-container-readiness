@@ -293,3 +293,130 @@ corpus run complete
 [2/60] mysql:latest (S1-official, C0)
     port=3306 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
 [3/60] mysql:lts (S1-official, C0)
+    port=3306 tls ok pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[4/60] mariadb:latest (S1-official, C0)
+    port=3306 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[5/60] elasticsearch:9.2.0 (S1-official, C0)
+    port=0 unknown exited pq=None predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.2.2 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[6/60] python:3.12 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[7/60] python:3.13 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[8/60] python:3.13-alpine (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[9/60] python:3.14 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[10/60] node:20 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'Node bundled OpenSSL 3.0.19'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[11/60] node:22 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Node bundled OpenSSL 3.5.10'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[12/60] node:24 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Node bundled OpenSSL 3.5.10'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[13/60] node:lts-alpine (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Node bundled OpenSSL 3.5.10'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[14/60] eclipse-temurin:21 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'Java JSSE 21.0.13.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[15/60] eclipse-temurin:25 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'Java JSSE 25.0.5.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[16/60] golang:1.23 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.17 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[17/60] golang:1.24 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.4 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[18/60] golang:1.25 (S1-runtime, C1-runtime)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.6 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[19/60] registry.access.redhat.com/ubi9/httpd-24:latest (S3-hardened, C0)
+    port=8443 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[20/60] registry.access.redhat.com/ubi10/httpd-24:latest (S3-hardened, C0)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[21/60] kong:latest (S2-community, C0)
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.13 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[22/60] gitea/gitea:latest (S2-community, C0)
+    port=22 ssh ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': True, 'reason': 'OpenSSH 10.3 defaults'}}
+[23/60] linuxserver/openssh-server:latest (S2-community, C0)
+    port=2222 ssh ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[24/60] portainer/portainer-ce:latest (S2-community, C0)
+    port=9443 tls ok pq=True predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[25/60] nginx:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[26/60] nginx:alpine (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[27/60] public.ecr.aws/nginx/nginx:latest (S4-ecr, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[28/60] cgr.dev/chainguard/nginx:latest (S3-hardened, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[29/60] httpd:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[30/60] httpd:alpine (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[31/60] wordpress:latest (S1-official, C2-minimal-config)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[32/60] caddy:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/bin/caddy)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[33/60] caddy:alpine (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/bin/caddy)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[34/60] postgres:latest (S1-official, C2-minimal-config)
+    port=5432 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[35/60] postgres:alpine (S1-official, C2-minimal-config)
+    port=5432 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[36/60] redis:latest (S1-official, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[37/60] redis:alpine (S1-official, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[38/60] cgr.dev/chainguard/redis:latest (S3-hardened, C2-minimal-config)
+    port=6379 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[39/60] memcached:latest (S1-official, C2-minimal-config)
+    port=11211 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[40/60] rabbitmq:latest (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[41/60] rabbitmq:alpine (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[42/60] couchdb:latest (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[43/60] mongo:latest (S1-official, C2-minimal-config)
+    port=0 unknown exited pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[44/60] nats:latest (S1-official, C2-minimal-config)
+    port=4222 tls ok pq=True predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[45/60] registry:latest (S1-official, C2-minimal-config)
+    port=5000 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[46/60] tomcat:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'Java JSSE 25.0.5.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[47/60] jetty:latest (S1-official, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.5 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[48/60] hashicorp/vault:latest (S2-community, C2-minimal-config)
+    port=8200 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[49/60] envoyproxy/envoy:distroless-v1.36-latest (S2-community, C2-minimal-config)
+    port=8443 tls ok pq=False predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[50/60] grafana/grafana:latest (S2-community, C2-minimal-config)
+    port=3000 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[51/60] prom/prometheus:latest (S2-community, C2-minimal-config)
+    port=9090 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (bin/prometheus)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[52/60] traefik/whoami:latest (S2-community, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': None, 'reason': 'no OpenSSL library found'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[53/60] keycloak/keycloak:latest (S2-community, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': False, 'reason': 'Java JSSE 21.0.13.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'Java JSSE 21.0.13.1 (hybrid from JDK 27; 25.0.5+ backport in v2)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[54/60] jenkins/jenkins:lts (S2-community, C2-minimal-config)
+    port=8080 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=8443 tls ok pq=False predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+    port=50000 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[55/60] eclipse-mosquitto:latest (S5-expansion, C2-minimal-config)
+    port=8883 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[56/60] influxdb:latest (S5-expansion, C2-minimal-config)
+    port=8086 tls ok pq=None predicted={'tls': {'label': True, 'reason': 'Go 1.27.3 crypto/tls default (usr/local/bin/influx)'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[57/60] openresty/openresty:latest (S5-expansion, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.0.22 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[58/60] haproxy:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[59/60] haproxy:alpine (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[60/60] cgr.dev/chainguard/haproxy:latest (S3-hardened, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+corpus run complete
+=== loop1 complete 2026-12-10T17:16:36Z
