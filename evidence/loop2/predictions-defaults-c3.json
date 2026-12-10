@@ -1,0 +1,485 @@
+[
+ {
+  "image": "consul:latest",
+  "mode": "oracle",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "consul:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "consul:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "zookeeper:latest",
+  "mode": "oracle",
+  "service": "zookeeper",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "zookeeper:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": false,
+  "row": "jdk<25.0.5"
+ },
+ {
+  "image": "zookeeper:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "solr:latest",
+  "mode": "oracle",
+  "service": "solr",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "solr:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "solr:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "neo4j:latest",
+  "mode": "oracle",
+  "service": "neo4j",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "neo4j:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "neo4j:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "cassandra:latest",
+  "mode": "oracle",
+  "service": "cassandra",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "cassandra:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": false,
+  "row": "jdk<25.0.5"
+ },
+ {
+  "image": "cassandra:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "oracle",
+  "service": "mongo",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mongo:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "oracle",
+  "service": "couchdb",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "inferred",
+  "service": "rabbitmq",
+  "assumed": null,
+  "row": "no row for Erlang/OTP"
+ },
+ {
+  "image": "couchdb:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "kibana:9.2.0",
+  "mode": "oracle",
+  "service": "kibana",
+  "assumed": false,
+  "row": "el9-policy"
+ },
+ {
+  "image": "kibana:9.2.0",
+  "mode": "inferred",
+  "service": "node",
+  "assumed": false,
+  "row": "node<22.20"
+ },
+ {
+  "image": "kibana:9.2.0",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "el9-policy"
+ },
+ {
+  "image": "nextcloud:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nextcloud:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "nextcloud:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "drupal:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "drupal:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "drupal:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "joomla:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "joomla:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "joomla:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "matomo:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "matomo:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "matomo:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mediawiki:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mediawiki:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "mediawiki:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "owncloud:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "owncloud:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "owncloud:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "phpmyadmin:latest",
+  "mode": "oracle",
+  "service": "httpd",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "phpmyadmin:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "phpmyadmin:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "chronograf:latest",
+  "mode": "oracle",
+  "service": "chronograf",
+  "assumed": null,
+  "row": "no Go version in inventory"
+ },
+ {
+  "image": "chronograf:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "chronograf:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "flink:latest",
+  "mode": "oracle",
+  "service": "flink",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "flink:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": false,
+  "row": "jdk<25.0.5"
+ },
+ {
+  "image": "flink:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "couchbase:latest",
+  "mode": "oracle",
+  "service": "couchbase",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "couchbase:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "couchbase:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "rethinkdb:latest",
+  "mode": "oracle",
+  "service": "rethinkdb",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "rethinkdb:latest",
+  "mode": "inferred",
+  "service": "nginx",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "rethinkdb:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "kapacitor:latest",
+  "mode": "oracle",
+  "service": "kapacitor",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "kapacitor:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "kapacitor:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ },
+ {
+  "image": "arangodb:latest",
+  "mode": "oracle",
+  "service": "arangodb",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "arangodb:latest",
+  "mode": "inferred",
+  "service": "go",
+  "assumed": true,
+  "row": "go>=1.24"
+ },
+ {
+  "image": "arangodb:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": true,
+  "row": "openssl>=3.5"
+ },
+ {
+  "image": "xwiki:latest",
+  "mode": "oracle",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "xwiki:latest",
+  "mode": "inferred",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "xwiki:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": null,
+  "row": "no cdxgen CBOM (tool failed)"
+ },
+ {
+  "image": "tomee:latest",
+  "mode": "oracle",
+  "service": "tomcat",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "tomee:latest",
+  "mode": "inferred",
+  "service": "java",
+  "assumed": true,
+  "row": "jdk>=25.0.5"
+ },
+ {
+  "image": "tomee:latest",
+  "mode": "none",
+  "service": "",
+  "assumed": false,
+  "row": "openssl<3.5"
+ }
+]
