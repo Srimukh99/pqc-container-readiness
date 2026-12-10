@@ -25,7 +25,9 @@ def create_network(name: str) -> None:
 
 
 def pull_if_missing(image: str, platform: str) -> None:
-    if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode != 0:
+    r = subprocess.run(["docker", "image", "inspect", "--format", "{{.Os}}/{{.Architecture}}", image],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or r.stdout.strip() != platform:  # missing, or present for another platform
         _docker("pull", "--platform", platform, image)
 
 

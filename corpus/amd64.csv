@@ -1,0 +1,61 @@
+image,stratum,software,condition,run_args,notes
+traefik:latest,S1-official,traefik,C0,,Go
+mysql:latest,S1-official,mysql,C0,-e MYSQL_ROOT_PASSWORD=pqcr,auto-generated TLS certs expected
+mysql:lts,S1-official,mysql,C0,-e MYSQL_ROOT_PASSWORD=pqcr,
+mariadb:latest,S1-official,mariadb,C0,-e MARIADB_ROOT_PASSWORD=pqcr,
+elasticsearch:9.2.0,S1-official,elasticsearch,C0,-e discovery.type=single-node -e ES_JAVA_OPTS=-Xmx256m,Java; TLS on by default in 8+
+python:3.12,S1-runtime,python,C1-runtime,-v {CERTS}:/certs:ro -- python3 -c {PY},
+python:3.13,S1-runtime,python,C1-runtime,-v {CERTS}:/certs:ro -- python3 -c {PY},
+python:3.13-alpine,S1-runtime,python,C1-runtime,-v {CERTS}:/certs:ro -- python3 -c {PY},
+python:3.14,S1-runtime,python,C1-runtime,-v {CERTS}:/certs:ro -- python3 -c {PY},
+node:20,S1-runtime,node,C1-runtime,-v {CERTS}:/certs:ro -- node -e {NODE},
+node:22,S1-runtime,node,C1-runtime,-v {CERTS}:/certs:ro -- node -e {NODE},
+node:24,S1-runtime,node,C1-runtime,-v {CERTS}:/certs:ro -- node -e {NODE},
+node:lts-alpine,S1-runtime,node,C1-runtime,-v {CERTS}:/certs:ro -- node -e {NODE},
+eclipse-temurin:21,S1-runtime,java,C1-runtime,-v {CERTS}:/certs:ro -- java /certs/Server.java,
+eclipse-temurin:25,S1-runtime,java,C1-runtime,-v {CERTS}:/certs:ro -- java /certs/Server.java,
+golang:1.23,S1-runtime,go,C1-runtime,-v {CERTS}:/certs:ro -w /tmp -e GOFLAGS=-mod=mod -e GOTOOLCHAIN=local -- go run /certs/server.go,
+golang:1.24,S1-runtime,go,C1-runtime,-v {CERTS}:/certs:ro -w /tmp -e GOTOOLCHAIN=local -- go run /certs/server.go,
+golang:1.25,S1-runtime,go,C1-runtime,-v {CERTS}:/certs:ro -w /tmp -e GOTOOLCHAIN=local -- go run /certs/server.go,
+registry.access.redhat.com/ubi9/httpd-24:latest,S3-hardened,httpd,C0,,UBI; mod_ssl on 8443
+registry.access.redhat.com/ubi10/httpd-24:latest,S3-hardened,httpd,C0,,UBI (tag to verify)
+kong:latest,S2-community,kong,C0,-e KONG_DATABASE=off,OpenResty; admin TLS 8444
+gitea/gitea:latest,S2-community,gitea,C0,,Go + built-in or OpenSSH sshd
+linuxserver/openssh-server:latest,S2-community,sshd,C0,-e PASSWORD_ACCESS=true -e USER_PASSWORD=pqcr,OpenSSH on 2222
+portainer/portainer-ce:latest,S2-community,portainer,C0,,Go; HTTPS 9443
+nginx:latest,S1-official,nginx,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro,"expansion: certificate only, no groups set"
+nginx:alpine,S1-official,nginx,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro,"expansion: certificate only, no groups set"
+public.ecr.aws/nginx/nginx:latest,S4-ecr,nginx,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro,"expansion: certificate only, no groups set"
+cgr.dev/chainguard/nginx:latest,S3-hardened,nginx,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro,"expansion: certificate only, no groups set"
+httpd:latest,S1-official,httpd,C2-minimal-config,"-v {CERTS}:/certs:ro --entrypoint sh -- -c ""echo Include /certs/httpd-tls.conf >> /usr/local/apache2/conf/httpd.conf && exec httpd-foreground""","expansion: certificate only, no groups set"
+httpd:alpine,S1-official,httpd,C2-minimal-config,"-v {CERTS}:/certs:ro --entrypoint sh -- -c ""echo Include /certs/httpd-tls.conf >> /usr/local/apache2/conf/httpd.conf && exec httpd-foreground""","expansion: certificate only, no groups set"
+wordpress:latest,S1-official,httpd,C2-minimal-config,"-v {CERTS}:/certs:ro --entrypoint sh -- -c ""a2enmod ssl >/dev/null && a2ensite default-ssl >/dev/null && sed -i 's#/etc/ssl/certs/ssl-cert-snakeoil.pem#/certs/s.crt#; s#/etc/ssl/private/ssl-cert-snakeoil.key#/certs/s.key#' /etc/apache2/sites-available/default-ssl.conf && exec docker-entrypoint.sh apache2-foreground""","expansion: certificate only, no groups set"
+caddy:latest,S1-official,caddy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/Caddyfile:/etc/caddy/Caddyfile:ro,"expansion: certificate only, no groups set"
+caddy:alpine,S1-official,caddy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/Caddyfile:/etc/caddy/Caddyfile:ro,"expansion: certificate only, no groups set"
+postgres:latest,S1-official,postgres,C2-minimal-config,"-v {CERTS}:/certs:ro --entrypoint sh -e POSTGRES_PASSWORD=pqcr -- -c ""cp /certs/s.key /tmp/s.key && chown postgres /tmp/s.key && chmod 600 /tmp/s.key && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/s.key""","expansion: certificate only, no groups set"
+postgres:alpine,S1-official,postgres,C2-minimal-config,"-v {CERTS}:/certs:ro --entrypoint sh -e POSTGRES_PASSWORD=pqcr -- -c ""cp /certs/s.key /tmp/s.key && chown postgres /tmp/s.key && chmod 600 /tmp/s.key && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/s.key""","expansion: certificate only, no groups set"
+redis:latest,S1-official,redis,C2-minimal-config,-v {CERTS}:/certs:ro -- redis-server --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt --tls-key-file /certs/s.key --tls-auth-clients no,"expansion: certificate only, no groups set"
+redis:alpine,S1-official,redis,C2-minimal-config,-v {CERTS}:/certs:ro -- redis-server --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt --tls-key-file /certs/s.key --tls-auth-clients no,"expansion: certificate only, no groups set"
+cgr.dev/chainguard/redis:latest,S3-hardened,redis,C2-minimal-config,-v {CERTS}:/certs:ro -- --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt --tls-key-file /certs/s.key --tls-auth-clients no,"expansion: certificate only, no groups set"
+memcached:latest,S1-official,memcached,C2-minimal-config,"-v {CERTS}:/certs:ro -- memcached -Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key","expansion: certificate only, no groups set"
+rabbitmq:latest,S1-official,rabbitmq,C2-minimal-config,-v {CERTS}:/certs:ro --memory 1g -v {CERTS}/rabbitmq-tls.conf:/etc/rabbitmq/conf.d/90-tls.conf:ro,"expansion: certificate only, no groups set"
+rabbitmq:alpine,S1-official,rabbitmq,C2-minimal-config,-v {CERTS}:/certs:ro --memory 1g -v {CERTS}/rabbitmq-tls.conf:/etc/rabbitmq/conf.d/90-tls.conf:ro,"expansion: certificate only, no groups set"
+couchdb:latest,S1-official,couchdb,C2-minimal-config,-v {CERTS}:/certs:ro -e COUCHDB_USER=admin -e COUCHDB_PASSWORD=pqcr -v {CERTS}/couchdb-tls.ini:/opt/couchdb/etc/local.d/90-tls.ini:ro,"expansion: certificate only, no groups set"
+mongo:latest,S1-official,mongo,C2-minimal-config,-v {CERTS}:/certs:ro --memory 1g -- mongod --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem,"expansion: certificate only, no groups set"
+nats:latest,S1-official,nats,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nats-tls.conf:/tls.conf:ro -- -c /tls.conf,"expansion: certificate only, no groups set"
+registry:latest,S1-official,registry,C2-minimal-config,-v {CERTS}:/certs:ro -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/s.crt -e REGISTRY_HTTP_TLS_KEY=/certs/s.key,"expansion: certificate only, no groups set"
+tomcat:latest,S1-official,tomcat,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/tomcat-server.xml:/usr/local/tomcat/conf/server.xml:ro,"expansion: certificate only, no groups set"
+jetty:latest,S1-official,jetty,C2-minimal-config,"-v {CERTS}:/certs:ro -- --module=ssl,https jetty.sslContext.keyStorePath=/certs/s.p12 jetty.sslContext.keyStorePassword=changeit jetty.sslContext.keyStoreType=PKCS12 jetty.ssl.port=8443","expansion: certificate only, no groups set"
+hashicorp/vault:latest,S2-community,vault,C2-minimal-config,-v {CERTS}:/certs:ro -e SKIP_SETCAP=1 -v {CERTS}/vault-tls.json:/vault/config/tls.json:ro -- server,"expansion: certificate only, no groups set"
+envoyproxy/envoy:distroless-v1.36-latest,S2-community,envoy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/envoy-tls.yaml:/etc/envoy/envoy.yaml:ro,"expansion: certificate only, no groups set"
+grafana/grafana:latest,S2-community,grafana,C2-minimal-config,-v {CERTS}:/certs:ro -e GF_SERVER_PROTOCOL=https -e GF_SERVER_CERT_FILE=/certs/s.crt -e GF_SERVER_CERT_KEY=/certs/s.key,"expansion: certificate only, no groups set"
+prom/prometheus:latest,S2-community,prometheus,C2-minimal-config,-v {CERTS}:/certs:ro -- --config.file=/etc/prometheus/prometheus.yml --web.config.file=/certs/prom-web.yml,"expansion: certificate only, no groups set"
+traefik/whoami:latest,S2-community,go,C2-minimal-config,-v {CERTS}:/certs:ro -- --cert /certs/s.crt --key /certs/s.key --port 8443,"expansion: certificate only, no groups set"
+keycloak/keycloak:latest,S2-community,keycloak,C2-minimal-config,-v {CERTS}:/certs:ro --memory 1g -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=pqcr -- start-dev --https-certificate-file=/certs/s.crt --https-certificate-key-file=/certs/s.key,"expansion: certificate only, no groups set"
+jenkins/jenkins:lts,S2-community,jenkins,C2-minimal-config,-v {CERTS}:/certs:ro --memory 1g -- --httpsPort=8443 --httpsKeyStore=/certs/s.p12 --httpsKeyStorePassword=changeit,"expansion: certificate only, no groups set"
+eclipse-mosquitto:latest,S5-expansion,mosquitto,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/mosquitto-tls.conf:/mosquitto/config/mosquitto.conf:ro,"expansion (new image): certificate only, no groups set"
+influxdb:latest,S5-expansion,influxdb,C2-minimal-config,-v {CERTS}:/certs:ro -e INFLUXD_TLS_CERT=/certs/s.crt -e INFLUXD_TLS_KEY=/certs/s.key,"expansion (new image): certificate only, no groups set"
+openresty/openresty:latest,S5-expansion,nginx,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro,"expansion (new image): certificate only, no groups set"
+haproxy:latest,S1-official,haproxy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,recovery: minimal TLS config (no groups set)
+haproxy:alpine,S1-official,haproxy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,recovery: minimal TLS config (no groups set)
+cgr.dev/chainguard/haproxy:latest,S3-hardened,haproxy,C2-minimal-config,-v {CERTS}:/certs:ro -v {CERTS}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,recovery: minimal TLS config (no groups set)

@@ -108,6 +108,9 @@ def ensure_tools(meta: dict, tools: list[str]) -> str:
 
 def measured_images(corpus: Path) -> dict[str, str]:
     seen: dict[str, str] = {}
+    if corpus.suffix == ".csv":  # an image list: scan every image (used to predict before measuring)
+        import csv
+        return {row["image"]: "" for row in csv.DictReader(corpus.open())}
     for line in corpus.read_text().splitlines():
         r = json.loads(line)
         if r.get("status") == "ok":
@@ -122,6 +125,7 @@ def main() -> None:
     ap.add_argument("--only", default="")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--platform", default="linux/arm64")
+    ap.add_argument("--keep", action="store_true", help="keep pulled images (predict-then-measure on the same image)")
     ap.add_argument("--tools", default=",".join(DEFAULT_TOOLS), help="comma list of " + ",".join(ALL_TOOLS))
     a = ap.parse_args()
     out = Path(a.out)
@@ -226,7 +230,7 @@ def main() -> None:
             print(f"[{tool}] {image} rc={rc} bytes={len(so)} {time.time() - t0:.0f}s", flush=True)
         tar_path.unlink(missing_ok=True)
         fs_tar.unlink(missing_ok=True)
-        if not image.startswith("pqcr-syn/"):
+        if not image.startswith("pqcr-syn/") and not a.keep:
             subprocess.run(["docker", "image", "rm", image], capture_output=True)
     print("cbom run complete", flush=True)
 

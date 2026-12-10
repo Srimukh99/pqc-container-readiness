@@ -1,0 +1,8 @@
+{
+    auto_https off
+    admin off
+}
+:8443 {
+    tls /certs/s.crt /certs/s.key
+    respond "ok"
+}

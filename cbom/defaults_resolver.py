@@ -47,7 +47,18 @@ ROWS = {
                      "OpenSSH 8.5 and 10.0 release notes"),
     "el9-ssh-policy": ("RHEL 9 / AL2023 DEFAULT sshd policy lists no PQ KEX", "crypto-policies opensshserver back-end"),
     "stated": ("Groups stated in a configuration file (fixed cbomkit-theia tlsGroups)", "the image's own file"),
+    "postgres": ("PostgreSQL sets its own group list: ssl_groups default X25519:prime256v1 (18), "
+                 "ssl_ecdh_curve prime256v1 before 18", "PostgreSQL 18 documentation, ssl_groups"),
+    "envoy<1.37": ("Envoy sets its own ECDH curves (default X25519, P-256); hybrid groups recognised only from "
+                   "1.37.6 builds", "Envoy TlsParameters.ecdh_curves; HashiCorp Consul PQ TLS compatibility table"),
 }
+# Service names that mean "an OpenSSL-linked server with no group list of its own" (layers 1-3 decide).
+OPENSSL_SERVERS = {"nginx", "httpd", "haproxy", "redis", "mongo", "memcached", "mosquitto", "mariadb", "python",
+                   "kong", "sshd", "wordpress"}
+JAVA_SERVERS = {"java", "elasticsearch", "tomcat", "jetty", "keycloak", "jenkins"}
+GO_SERVERS = {"go", "traefik", "portainer", "caddy", "vault", "registry", "grafana", "prometheus", "influxdb",
+              "nats", "gitea"}
+ERLANG_SERVERS = {"rabbitmq", "couchdb"}
 
 
 def ver(s: str | None) -> tuple[int, ...] | None:
@@ -61,7 +72,8 @@ def ver(s: str | None) -> tuple[int, ...] | None:
 
 def inventory(cbom: dict) -> dict:
     """The versions a consumer can read from cdxgen's own components."""
-    inv: dict = {"openssl": [], "crypto_policies": None, "go": [], "java": [], "node": [], "mysql": [], "openssh": []}
+    inv: dict = {"openssl": [], "crypto_policies": None, "go": [], "java": [], "node": [], "mysql": [], "openssh": [],
+                 "postgres": [], "envoy": [], "erlang": [], "servers": set()}
     for c in cbom.get("components", []):
         n, v = (c.get("name") or ""), c.get("version")
         if not v or v == "None":
@@ -82,9 +94,44 @@ def inventory(cbom: dict) -> dict:
             inv["mysql"].append(ver(v))
         elif n in ("openssh-server", "openssh"):
             inv["openssh"].append(ver(v))
-    for k in ("openssl", "go", "java", "node", "mysql", "openssh"):
+        elif (re.match(r"postgresql(-?\d+)?(-server)?$", n) or n == "postgres") and "arch=source" not in (c.get("purl") or ""):
+            # a Debian "source" entry is the origin of a client library (libpq), not an installed server
+            inv["postgres"].append(ver(v))
+        elif n == "envoy":
+            inv["envoy"].append(ver(v))
+        elif n in ("erlang", "erlang-base", "erts", "esl-erlang", "rabbitmq-server", "couchdb"):
+            inv["erlang"].append(ver(v))
+        for srv in ("nginx", "httpd", "apache2", "haproxy", "redis-server", "redis", "mongodb-org-server",
+                    "memcached", "mosquitto", "mariadb-server", "openresty"):
+            if n == srv:
+                inv["servers"].add(srv)
+    for k in ("openssl", "go", "java", "node", "mysql", "openssh", "postgres", "envoy", "erlang"):
         inv[k] = sorted({x for x in inv[k] if x})
+    inv["servers"] = sorted(inv["servers"])
     return inv
+
+
+def infer_service(inv: dict) -> str:
+    """Guess which process terminates TLS from the inventory alone (no operator knowledge)."""
+    if inv["mysql"]:
+        return "mysql"
+    if inv["postgres"]:
+        return "postgres"
+    if inv["envoy"]:
+        return "envoy"
+    if inv["erlang"]:
+        return "rabbitmq"
+    if inv["java"]:
+        return "java"
+    if inv["node"]:
+        return "node"
+    if inv["servers"]:
+        return "nginx"
+    if inv["go"] and not inv["openssl"]:
+        return "go"
+    if inv["go"] and inv["openssl"]:
+        return "go"  # a Go server image that also ships a system libssl
+    return "nginx" if inv["openssl"] else ""
 
 
 def stated_groups(theia: dict | None) -> list[str] | None:
@@ -109,14 +156,22 @@ def resolve(service: str, proto: str, inv: dict, stated: list[str] | None) -> tu
         if inv["openssh"]:
             return inv["openssh"][-1] >= (8, 5), "openssh>=8.5"
         return None, "no openssh version in inventory"
+    if service == "postgres":
+        return False, "postgres"
+    if service == "envoy":
+        if inv["envoy"] and inv["envoy"][-1] >= (1, 37):
+            return None, "envoy>=1.37 (no documented default)"
+        return False, "envoy<1.37"
+    if service in ERLANG_SERVERS:
+        return None, "no row for Erlang/OTP"
     if service == "mysql" and inv["mysql"]:
         return (True, "mysql>=26") if inv["mysql"][-1] >= (26,) else (False, "mysql<26")
-    if service in ("java", "elasticsearch", "tomcat", "jetty", "keycloak"):
+    if service in JAVA_SERVERS:
         if not inv["java"]:
             return None, "no java version in inventory"
         j = inv["java"][-1]
         return (j >= (25, 0, 5) and j[0] < 26) or j >= (27,), ("jdk>=25.0.5" if j >= (25, 0, 5) else "jdk<25.0.5")
-    if service in ("go", "traefik", "portainer", "caddy"):
+    if service in GO_SERVERS:
         if not inv["go"]:
             return None, "no Go version in inventory"
         return (True, "go>=1.24") if inv["go"][-1] >= (1, 24) else (False, "go<1.24")
@@ -138,61 +193,110 @@ def resolve(service: str, proto: str, inv: dict, stated: list[str] | None) -> tu
     return (True, "openssl>=3.5") if inv["openssl"][-1] >= (3, 5) else (False, "openssl<3.5")
 
 
+def load_cbom(path: Path):
+    try:
+        return json.loads(path.read_text())
+    except Exception:
+        return None
+
+
+def predict(image: str, proto: str, software: str, cbom_dir: Path, mode: str):
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", image)
+    cbom = load_cbom(cbom_dir / f"{safe}.cdxgen139-docker.json")
+    theia = load_cbom(cbom_dir / f"{safe}.theia-rebased.json")
+    if cbom is None:
+        return None, "no cdxgen CBOM (tool failed)", {}, ""
+    inv = inventory(cbom)
+    service = {"oracle": software, "inferred": infer_service(inv), "none": ""}[mode]
+    pred, row = resolve(service, proto, inv, stated_groups(theia))
+    return pred, row, inv, service
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> str:
+    if not n:
+        return "–"
+    import math
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return f"{100 * max(0, c - h):.0f}–{100 * min(1, c + h):.0f}%"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", default="results/corpus-with-controls.jsonl")
+    ap.add_argument("--corpus", default="results/corpus.jsonl",
+                    help="measured records (jsonl), or an image list (csv) to write predictions only")
     ap.add_argument("--cbom", default="results/cbom")
+    ap.add_argument("--conditions", default="C0,C1-runtime",
+                    help="comma list; controls (S0-control) are always kept apart")
     ap.add_argument("--out", default="results/defaults-resolver.json")
     a = ap.parse_args()
-    rows, seen = [], set()
+    cbom_dir = Path(a.cbom)
+    if a.corpus.endswith(".csv"):  # predict before measuring
+        import csv
+        preds = []
+        for row in csv.DictReader(open(a.corpus)):
+            for mode in ("oracle", "inferred", "none"):
+                pred, rowid, inv, svc = predict(row["image"], "tls", row["software"], cbom_dir, mode)
+                preds.append({"image": row["image"], "mode": mode, "service": svc, "assumed": pred, "row": rowid})
+        Path(a.out).write_text(json.dumps(preds, indent=1))
+        print(f"wrote {len(preds)} predictions to {a.out}")
+        return
+    conds = set(a.conditions.split(","))
+    eps = []
     for line in open(a.corpus):
         r = json.loads(line)
-        if r.get("status") != "ok" or r.get("condition") == "C2-minimal-config":
+        if r.get("status") != "ok" or r.get("condition") not in conds:
             continue
-        key = (r["image"], r["protocol"])
-        if key in seen:
+        if r.get("stratum") == "S0-control" and "S0-control" not in conds:
             continue
-        seen.add(key)
-        safe = re.sub(r"[^A-Za-z0-9._-]", "_", r["image"])
-        try:
-            cbom = json.loads((Path(a.cbom) / f"{safe}.cdxgen139-docker.json").read_text())
-        except Exception:
-            cbom = None
-        try:
-            theia = json.loads((Path(a.cbom) / f"{safe}.theia-rebased.json").read_text())
-        except Exception:
-            theia = None
-        if cbom is None:
-            pred, row, inv = None, "no cdxgen CBOM (tool failed)", {}
-        else:
-            inv = inventory(cbom)
-            pred, row = resolve(r.get("software") or "", r["protocol"], inv, stated_groups(theia))
-        rows.append({"image": r["image"], "protocol": r["protocol"], "stratum": r.get("stratum"),
-                     "observed": r.get("pq_by_default"), "assumed": pred, "row": row,
-                     "inventory": {k: (v if isinstance(v, str) or v is None else [".".join(map(str, x)) for x in v])
-                                   for k, v in inv.items()}})
+        obs = r.get("pq_by_default")
+        eps.append({"image": r["image"], "port": r.get("port"), "protocol": r["protocol"],
+                    "stratum": r.get("stratum"), "condition": r.get("condition"), "software": r.get("software"),
+                    "observed": "hybrid" if obs else ("classical" if obs is False else "incompatible")})
+    rows = []
+    for e in eps:
+        for mode in ("oracle", "inferred", "none"):
+            pred, rowid, inv, svc = predict(e["image"], e["protocol"], e["software"] or "", cbom_dir, mode)
+            rows.append({**e, "mode": mode, "service": svc, "assumed": pred, "row": rowid,
+                         "inventory": {k: (v if isinstance(v, (str, type(None))) else
+                                           [".".join(map(str, x)) if isinstance(x, tuple) else x for x in v])
+                                       for k, v in inv.items()}})
     Path(a.out).write_text(json.dumps(rows, indent=1))
-    lab = [x for x in rows if x["observed"] is not None]
 
-    def score(xs):
-        c = sum(1 for x in xs if x["assumed"] is not None and x["assumed"] == x["observed"])
-        w = sum(1 for x in xs if x["assumed"] is not None and x["assumed"] != x["observed"])
-        s = sum(1 for x in xs if x["assumed"] is None)
-        return c, w, s
-    out = ["# Defaults table applied to cdxgen 13.9.0 inventories", "",
-           "| Set | endpoints | correct | wrong | no claim |", "|---|---|---|---|---|"]
-    for name, xs in [("all labeled", lab),
-                     ("non-synthetic (off-the-shelf + runtime)",
-                      [x for x in lab if x["stratum"] not in ("S0-synthetic", "S0-control")]),
-                     ("TLS, all", [x for x in lab if x["protocol"] == "tls"]),
-                     ("SSH, all", [x for x in lab if x["protocol"] == "ssh"])]:
-        c, w, s = score(xs)
-        out.append(f"| {name} | {len(xs)} | {c} | {w} | {s} |")
-    out += ["", "| Image | Proto | Observed | Assumed | Row | Inventory used |", "|---|---|---|---|---|---|"]
+    def outcome(x):
+        if x["assumed"] is None:
+            return "none"
+        ok = x["assumed"] == (x["observed"] == "hybrid")
+        return "correct" if ok else "wrong"
+
+    out = [f"# Defaults table on cdxgen 13.9.0 inventories ({a.corpus}; conditions {sorted(conds)})", "",
+           "Unit: endpoint. 'incompatible' (server refuses a client offering hybrid + X25519) counts as not hybrid.",
+           "", "| Service hint | Set | Endpoints | Correct | Wrong | No claim | Correct, 95% CI | Images correct |",
+           "|---|---|---|---|---|---|---|---|"]
+    for mode in ("oracle", "inferred", "none"):
+        for name, filt in [("all", lambda x: True),
+                           ("non-synthetic", lambda x: not str(x["stratum"]).startswith("S0")),
+                           ("TLS", lambda x: x["protocol"] == "tls"), ("SSH", lambda x: x["protocol"] == "ssh")]:
+            xs = [x for x in rows if x["mode"] == mode and filt(x)]
+            if not xs:
+                continue
+            o = [outcome(x) for x in xs]
+            imgs = {}
+            for x, oc in zip(xs, o):
+                imgs.setdefault((x["image"], x["protocol"]), []).append(oc)
+            ic = sum(all(v == "correct" for v in vs) for vs in imgs.values())
+            out.append(f"| {mode} | {name} | {len(xs)} | {o.count('correct')} | {o.count('wrong')} | "
+                       f"{o.count('none')} | {wilson(o.count('correct'), len(xs))} | {ic}/{len(imgs)} |")
+    out += ["", "| Image | Port | Proto | Observed | Oracle | Inferred (service) | None |", "|---|---|---|---|---|---|---|"]
+    by = {}
     for x in rows:
-        inv = {k: v for k, v in x["inventory"].items() if v}
-        out.append(f"| {x['image']} | {x['protocol']} | {x['observed']} | {x['assumed']} | {x['row']} | "
-                   f"{json.dumps(inv)[:160]} |")
+        by.setdefault((x["image"], x["port"], x["protocol"], x["observed"]), {})[x["mode"]] = x
+    for (img, port, proto, obs), m in by.items():
+        f = lambda x: f"{x['assumed']} ({x['row']})"
+        out.append(f"| {img} | {port} | {proto} | {obs} | {f(m['oracle'])} | {f(m['inferred'])} [{m['inferred']['service']}] "
+                   f"| {f(m['none'])} |")
     out += ["", "## Table rows", ""] + [f"- `{k}`: {d} ({s})" for k, (d, s) in ROWS.items()]
     print("\n".join(out))
 
