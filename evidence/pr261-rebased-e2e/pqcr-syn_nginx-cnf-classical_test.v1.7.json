@@ -1,0 +1,1383 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "6e99976b-b37e-49d4-af77-1cb7beb23abe",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "37ad83ec-f5f1-4565-8bb4-c14068dfa1c7",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "80fb4fcf-2ef2-496a-afc7-2f4cba990744",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "47e48059-0647-4f9f-b95c-23867403c895",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "12147591-ff67-428d-9039-34446844770c",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "47e48059-0647-4f9f-b95c-23867403c895",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZi0vKM6VZTcWu2AI1CFcYCNSmvVnVMgJw2SVAJdfVB8CthEq1JMMumHY8jBiUZ6rPvSYp4Y8+jLjtVtfSNeudA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fbdc89b1-5ecc-43ec-8e26-1ebceed06e21",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:48:56Z",
+          "notValidBefore": "2026-12-08T15:48:56Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "80fb4fcf-2ef2-496a-afc7-2f4cba990744",
+              "type": "algorithm"
+            },
+            {
+              "ref": "12147591-ff67-428d-9039-34446844770c",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6ff6146f-8a88-4d88-9241-4b8ec6f86cb8",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "4b22db31-903c-4333-91cb-e7f5e2b2392d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8078bd3c-696d-4853-b14a-c1855552b3fe",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "b78d7c13-4c12-405f-b2b9-068c5ee9e786",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "abc7ee72-caed-48b6-99ac-e638c9c8488a",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "b78d7c13-4c12-405f-b2b9-068c5ee9e786",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZi0vKM6VZTcWu2AI1CFcYCNSmvVnVMgJw2SVAJdfVB8CthEq1JMMumHY8jBiUZ6rPvSYp4Y8+jLjtVtfSNeudA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "7f179538-7a51-45a3-a68c-7b120f6ab4c8",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:48:56Z",
+          "notValidBefore": "2026-12-08T15:48:56Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "8078bd3c-696d-4853-b14a-c1855552b3fe",
+              "type": "algorithm"
+            },
+            {
+              "ref": "abc7ee72-caed-48b6-99ac-e638c9c8488a",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a8b4545e-ec99-4640-be0d-5b581b4d227f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fefb3767-de3a-4704-8dac-dbec9247e23a",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "abb8cc6a-ec1e-46bd-affe-b5c28538f129",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "bf585c0d-dbd8-4b3d-befd-429424ac607e",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e4f890e0-8611-4826-bf93-e740ed28037c",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "bf585c0d-dbd8-4b3d-befd-429424ac607e",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZi0vKM6VZTcWu2AI1CFcYCNSmvVnVMgJw2SVAJdfVB8CthEq1JMMumHY8jBiUZ6rPvSYp4Y8+jLjtVtfSNeudA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "7cc342a9-2373-479a-ad1a-ce9a89eaefa4",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:48:56Z",
+          "notValidBefore": "2026-12-08T15:48:56Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "abb8cc6a-ec1e-46bd-affe-b5c28538f129",
+              "type": "algorithm"
+            },
+            {
+              "ref": "e4f890e0-8611-4826-bf93-e740ed28037c",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "965e2591-b62e-486d-a48c-08b495e1074e",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/etc/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a4b5982a-396a-4fa7-8349-e8bd10bfdbc5",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/lib/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "4bc876c0-ad2b-438b-bc8f-4c1c1ed710e1",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/usr/lib/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "07feaeb2-3741-4b13-ac1e-7b6e3065ae37",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0966327e-0e84-4380-8691-a1e304cd4fd0",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        },
+        {
+          "name": "theia:openssl:Groups",
+          "value": "X25519:secp256r1"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "bom-ref": "26abc127-5025-4c4b-ac10-1f6f6637051b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ChaCha20",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "ChaCha20-Poly1305",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "40b6b093-0d42-48ad-ba4c-fb58f9062c48",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "4d66877b-44e0-4399-a20f-9d1f650dac6a",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-256-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "4ee79c43-9027-4aeb-b643-be4eb6a359fc",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        },
+        {
+          "name": "theia:openssl:Groups",
+          "value": "X25519:secp256r1"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "bom-ref": "54047824-bdb7-4749-8193-bb67a4927d9e",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ChaCha20",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "ChaCha20-Poly1305",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6293fc05-720b-452c-af47-a043c1e6755c",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "62e62316-e129-4408-adaf-e63f0bc3b1ef",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ChaCha20",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "ChaCha20-Poly1305",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "89bfdfc1-1e4e-4e1b-ba12-a08deb42c79f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8c08220f-5bae-4ec0-a6e6-7a019e0e5816",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "384",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-384",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8d93b085-ff77-4ac7-9c63-60d921ae1280",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "128",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-128-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8eae2a96-086d-4fb4-ab6c-2775b03ff47d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "92bdbc3b-16e5-4dc4-ba22-a1ed2ee93d01",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "algorithms": [
+                "c1eb7a64-adc3-46bd-9c0b-ee4f95d56c8d",
+                "40b6b093-0d42-48ad-ba4c-fb58f9062c48"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ],
+              "name": "TLS_AES_128_GCM_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "941423c1-5518-484b-a23c-1ba8f2ba6364",
+                "8c08220f-5bae-4ec0-a6e6-7a019e0e5816"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ],
+              "name": "TLS_AES_256_GCM_SHA384",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "26abc127-5025-4c4b-ac10-1f6f6637051b",
+                "07feaeb2-3741-4b13-ac1e-7b6e3065ae37"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x03"
+              ],
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "ref": "c1eb7a64-adc3-46bd-9c0b-ee4f95d56c8d",
+              "type": "algorithm"
+            },
+            {
+              "ref": "40b6b093-0d42-48ad-ba4c-fb58f9062c48",
+              "type": "algorithm"
+            },
+            {
+              "ref": "941423c1-5518-484b-a23c-1ba8f2ba6364",
+              "type": "algorithm"
+            },
+            {
+              "ref": "8c08220f-5bae-4ec0-a6e6-7a019e0e5816",
+              "type": "algorithm"
+            },
+            {
+              "ref": "26abc127-5025-4c4b-ac10-1f6f6637051b",
+              "type": "algorithm"
+            },
+            {
+              "ref": "07feaeb2-3741-4b13-ac1e-7b6e3065ae37",
+              "type": "algorithm"
+            }
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "TLSv1.3",
+      "properties": [
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "MaxProtocol=TLSv1.3 (OpenSSL default; not set in this file)"
+        },
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "Ciphersuites=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256 (OpenSSL default; not set in this file)"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "941423c1-5518-484b-a23c-1ba8f2ba6364",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-256-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a2100feb-0955-45e5-a0a3-f6a0bbafdbb1",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-256-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c1eb7a64-adc3-46bd-9c0b-ee4f95d56c8d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "128",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-128-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "d33df151-fcba-4525-a543-5772ed0af0ac",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "AES",
+          "mode": "gcm",
+          "parameterSetIdentifier": "128",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "AES-128-GCM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e1f37cb6-fbea-46ec-a412-ee51f85eda8c",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "algorithms": [
+                "d33df151-fcba-4525-a543-5772ed0af0ac",
+                "89bfdfc1-1e4e-4e1b-ba12-a08deb42c79f"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ],
+              "name": "TLS_AES_128_GCM_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "4d66877b-44e0-4399-a20f-9d1f650dac6a",
+                "f075e4c9-c122-4bbf-b92f-0884ddf6500b"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ],
+              "name": "TLS_AES_256_GCM_SHA384",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "54047824-bdb7-4749-8193-bb67a4927d9e",
+                "e7027971-5df3-4b2f-a4b0-17f7811cad1b"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x03"
+              ],
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "ref": "d33df151-fcba-4525-a543-5772ed0af0ac",
+              "type": "algorithm"
+            },
+            {
+              "ref": "89bfdfc1-1e4e-4e1b-ba12-a08deb42c79f",
+              "type": "algorithm"
+            },
+            {
+              "ref": "4d66877b-44e0-4399-a20f-9d1f650dac6a",
+              "type": "algorithm"
+            },
+            {
+              "ref": "f075e4c9-c122-4bbf-b92f-0884ddf6500b",
+              "type": "algorithm"
+            },
+            {
+              "ref": "54047824-bdb7-4749-8193-bb67a4927d9e",
+              "type": "algorithm"
+            },
+            {
+              "ref": "e7027971-5df3-4b2f-a4b0-17f7811cad1b",
+              "type": "algorithm"
+            }
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "TLSv1.3",
+      "properties": [
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "MaxProtocol=TLSv1.3 (OpenSSL default; not set in this file)"
+        },
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "Ciphersuites=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256 (OpenSSL default; not set in this file)"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e7027971-5df3-4b2f-a4b0-17f7811cad1b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ef1cacdc-af66-4e4d-8a32-0191229760a4",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        },
+        {
+          "name": "theia:openssl:Groups",
+          "value": "X25519:secp256r1"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "bom-ref": "efc6653e-a4d5-4b08-a25d-bb4c97ade16f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "384",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-384",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f075e4c9-c122-4bbf-b92f-0884ddf6500b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "384",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "SHA-384",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fa1c43a5-3553-46ca-9d31-6315598c8e9b",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "algorithms": [
+                "8d93b085-ff77-4ac7-9c63-60d921ae1280",
+                "6293fc05-720b-452c-af47-a043c1e6755c"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x01"
+              ],
+              "name": "TLS_AES_128_GCM_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "a2100feb-0955-45e5-a0a3-f6a0bbafdbb1",
+                "efc6653e-a4d5-4b08-a25d-bb4c97ade16f"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x02"
+              ],
+              "name": "TLS_AES_256_GCM_SHA384",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            },
+            {
+              "algorithms": [
+                "62e62316-e129-4408-adaf-e63f0bc3b1ef",
+                "8eae2a96-086d-4fb4-ab6c-2775b03ff47d"
+              ],
+              "identifiers": [
+                "0x13",
+                "0x03"
+              ],
+              "name": "TLS_CHACHA20_POLY1305_SHA256",
+              "tlsGroups": [
+                "x25519",
+                "secp256r1"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "ref": "8d93b085-ff77-4ac7-9c63-60d921ae1280",
+              "type": "algorithm"
+            },
+            {
+              "ref": "6293fc05-720b-452c-af47-a043c1e6755c",
+              "type": "algorithm"
+            },
+            {
+              "ref": "a2100feb-0955-45e5-a0a3-f6a0bbafdbb1",
+              "type": "algorithm"
+            },
+            {
+              "ref": "efc6653e-a4d5-4b08-a25d-bb4c97ade16f",
+              "type": "algorithm"
+            },
+            {
+              "ref": "62e62316-e129-4408-adaf-e63f0bc3b1ef",
+              "type": "algorithm"
+            },
+            {
+              "ref": "8eae2a96-086d-4fb4-ab6c-2775b03ff47d",
+              "type": "algorithm"
+            }
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "TLSv1.3",
+      "properties": [
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "MaxProtocol=TLSv1.3 (OpenSSL default; not set in this file)"
+        },
+        {
+          "name": "theia:openssl:assumedDefault",
+          "value": "Ciphersuites=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256 (OpenSSL default; not set in this file)"
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "6e99976b-b37e-49d4-af77-1cb7beb23abe",
+        "37ad83ec-f5f1-4565-8bb4-c14068dfa1c7"
+      ],
+      "ref": "80fb4fcf-2ef2-496a-afc7-2f4cba990744"
+    },
+    {
+      "dependsOn": [
+        "6ff6146f-8a88-4d88-9241-4b8ec6f86cb8",
+        "4b22db31-903c-4333-91cb-e7f5e2b2392d"
+      ],
+      "ref": "8078bd3c-696d-4853-b14a-c1855552b3fe"
+    },
+    {
+      "dependsOn": [
+        "a8b4545e-ec99-4640-be0d-5b581b4d227f",
+        "fefb3767-de3a-4704-8dac-dbec9247e23a"
+      ],
+      "ref": "abb8cc6a-ec1e-46bd-affe-b5c28538f129"
+    },
+    {
+      "dependsOn": [
+        "c1eb7a64-adc3-46bd-9c0b-ee4f95d56c8d",
+        "40b6b093-0d42-48ad-ba4c-fb58f9062c48",
+        "941423c1-5518-484b-a23c-1ba8f2ba6364",
+        "8c08220f-5bae-4ec0-a6e6-7a019e0e5816",
+        "26abc127-5025-4c4b-ac10-1f6f6637051b",
+        "07feaeb2-3741-4b13-ac1e-7b6e3065ae37"
+      ],
+      "ref": "92bdbc3b-16e5-4dc4-ba22-a1ed2ee93d01"
+    },
+    {
+      "dependsOn": [
+        "8d93b085-ff77-4ac7-9c63-60d921ae1280",
+        "6293fc05-720b-452c-af47-a043c1e6755c",
+        "a2100feb-0955-45e5-a0a3-f6a0bbafdbb1",
+        "efc6653e-a4d5-4b08-a25d-bb4c97ade16f",
+        "62e62316-e129-4408-adaf-e63f0bc3b1ef",
+        "8eae2a96-086d-4fb4-ab6c-2775b03ff47d"
+      ],
+      "ref": "fa1c43a5-3553-46ca-9d31-6315598c8e9b"
+    },
+    {
+      "dependsOn": [
+        "d33df151-fcba-4525-a543-5772ed0af0ac",
+        "89bfdfc1-1e4e-4e1b-ba12-a08deb42c79f",
+        "4d66877b-44e0-4399-a20f-9d1f650dac6a",
+        "f075e4c9-c122-4bbf-b92f-0884ddf6500b",
+        "54047824-bdb7-4749-8193-bb67a4927d9e",
+        "e7027971-5df3-4b2f-a4b0-17f7811cad1b"
+      ],
+      "ref": "e1f37cb6-fbea-46ec-a412-ee51f85eda8c"
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-12-10T04:24:15Z",
+    "tools": {
+      "services": [
+        {
+          "name": "cbomkit-theia",
+          "provider": {
+            "name": "PQCA"
+          },
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            }
+          ],
+          "version": "edge"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:fd9fee51-585d-46dc-b3e5-c62817e1635f",
+  "specVersion": "1.7",
+  "version": 1
+}

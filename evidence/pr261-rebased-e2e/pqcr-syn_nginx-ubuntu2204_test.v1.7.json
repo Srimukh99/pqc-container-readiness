@@ -1,0 +1,651 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "efc04865-3656-44b6-a60e-8a40abe81ba1",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c8a9e20f-8146-45a1-aed3-ed60e4500054",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5a5f047f-120c-4bf2-b999-6f59ebf91eb2",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0f7d534f-1f49-4b4c-aa93-af825ca4578a",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "1e579484-3168-44ca-a0c2-a8143743cfed",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "0f7d534f-1f49-4b4c-aa93-af825ca4578a",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErTfGxgYzGScEfL19vpoXCw+M0JFP6MuF5afemUKjNe8ZC24ntkfnHfAjuNG/iQ9vJmB7R3LHThuRLiyu3dPxfw=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "3d0efd03-027d-49a5-864c-e28841cc92f6",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:49:23Z",
+          "notValidBefore": "2026-12-08T15:49:23Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "5a5f047f-120c-4bf2-b999-6f59ebf91eb2",
+              "type": "algorithm"
+            },
+            {
+              "ref": "1e579484-3168-44ca-a0c2-a8143743cfed",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "463cdff5-df89-4a89-b119-a67d234be4b8",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2991a97a-f42b-42a3-bb86-228611c21a96",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "79730c7a-eb28-4ba5-b748-822c908628be",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9ac39c78-63d3-41c9-96e5-e44cb27e4b45",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0e51e354-c68c-4734-8ea2-a879553f9dba",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9ac39c78-63d3-41c9-96e5-e44cb27e4b45",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErTfGxgYzGScEfL19vpoXCw+M0JFP6MuF5afemUKjNe8ZC24ntkfnHfAjuNG/iQ9vJmB7R3LHThuRLiyu3dPxfw=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "57c0b088-f200-405c-b95c-44b515ce109f",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:49:23Z",
+          "notValidBefore": "2026-12-08T15:49:23Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "79730c7a-eb28-4ba5-b748-822c908628be",
+              "type": "algorithm"
+            },
+            {
+              "ref": "0e51e354-c68c-4734-8ea2-a879553f9dba",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ec211dd8-2ecf-49e1-bb50-c13489f422eb",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "090ca102-bbb3-42fc-b71b-6284c2e66cb9",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6a796981-230d-4507-9c79-d54ba578a9bb",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-SHA-256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "d504af3b-9889-4f91-8ead-da2b34ee551b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "ellipticCurve": "secg/secp256r1",
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA-secp256r1",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "948099b2-f997-4bf0-9077-7a1e0215d5d1",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.10045.2.1",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "d504af3b-9889-4f91-8ead-da2b34ee551b",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErTfGxgYzGScEfL19vpoXCw+M0JFP6MuF5afemUKjNe8ZC24ntkfnHfAjuNG/iQ9vJmB7R3LHThuRLiyu3dPxfw=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "7998b5f1-d8a0-476a-87bc-e3f706bdd24c",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "target",
+          "notValidAfter": "2027-12-08T15:49:23Z",
+          "notValidBefore": "2026-12-08T15:49:23Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "6a796981-230d-4507-9c79-d54ba578a9bb",
+              "type": "algorithm"
+            },
+            {
+              "ref": "948099b2-f997-4bf0-9077-7a1e0215d5d1",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "target"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/certs/s.crt"
+          }
+        ]
+      },
+      "name": "target",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6a002dfb-6c60-4b5d-8942-390d8aaafd0e",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/etc/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "b02a1271-8b66-4771-bca2-2fb434b3f47a",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/lib/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c8c0293d-8a80-415c-94a7-7b6d95563b62",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "format": "PEM",
+          "type": "private-key"
+        }
+      },
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "/usr/lib/ssl/private/s.key"
+          }
+        ]
+      },
+      "name": "ECDSA",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "072ee506-b3dd-4ffb-8358-3d106263d4cc",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:CipherString",
+          "value": "DEFAULT:@SECLEVEL=2"
+        },
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "bom-ref": "647a0d89-9517-4328-9798-819cab79f785",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/lib/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:CipherString",
+          "value": "DEFAULT:@SECLEVEL=2"
+        },
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "bom-ref": "ed37c497-af39-4d4b-8503-5152bba0c5b4",
+      "description": "OpenSSL configuration",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssl/openssl.cnf"
+          }
+        ]
+      },
+      "name": "openssl.cnf",
+      "properties": [
+        {
+          "name": "theia:openssl:CipherString",
+          "value": "DEFAULT:@SECLEVEL=2"
+        },
+        {
+          "name": "theia:openssl:default_md",
+          "value": "default\t\t# use public key default MD"
+        }
+      ],
+      "type": "file"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "efc04865-3656-44b6-a60e-8a40abe81ba1",
+        "c8a9e20f-8146-45a1-aed3-ed60e4500054"
+      ],
+      "ref": "5a5f047f-120c-4bf2-b999-6f59ebf91eb2"
+    },
+    {
+      "dependsOn": [
+        "463cdff5-df89-4a89-b119-a67d234be4b8",
+        "2991a97a-f42b-42a3-bb86-228611c21a96"
+      ],
+      "ref": "79730c7a-eb28-4ba5-b748-822c908628be"
+    },
+    {
+      "dependsOn": [
+        "ec211dd8-2ecf-49e1-bb50-c13489f422eb",
+        "090ca102-bbb3-42fc-b71b-6284c2e66cb9"
+      ],
+      "ref": "6a796981-230d-4507-9c79-d54ba578a9bb"
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-12-10T04:27:01Z",
+    "tools": {
+      "services": [
+        {
+          "name": "cbomkit-theia",
+          "provider": {
+            "name": "PQCA"
+          },
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            }
+          ],
+          "version": "edge"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:73feb246-07f5-4212-8bdf-f6bd952b8277",
+  "specVersion": "1.7",
+  "version": 1
+}

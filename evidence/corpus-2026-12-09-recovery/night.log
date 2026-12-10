@@ -1,0 +1,26 @@
+sha256:7624dc42ae62f033b4270ad35c0f851d7ac046ee06330f7e5ca09b804c2b5f7d
+[rebased] pqcr-syn/nginx-cnf-classical:test 1.7 rc=0 bytes=   36831
+[rebased] pqcr-syn/nginx-cnf-classical:test 1.6 rc=0 bytes=   15857
+[rebased] pqcr-syn/nginx-cnf-hybrid:test 1.7 rc=0 bytes=   36891
+[rebased] pqcr-syn/nginx-cnf-hybrid:test 1.6 rc=0 bytes=   15872
+[rebased] pqcr-syn/nginx-trixie:test 1.7 rc=0 bytes=   16859
+[rebased] pqcr-syn/nginx-trixie:test 1.6 rc=0 bytes=   15554
+[rebased] pqcr-syn/nginx-ubuntu2204:test 1.7 rc=0 bytes=   17189
+[rebased] pqcr-syn/nginx-ubuntu2204:test 1.6 rc=0 bytes=   15884
+e2e complete
+[1/7] haproxy:latest (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[2/7] haproxy:alpine (S1-official, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[3/7] cgr.dev/chainguard/haproxy:latest (S3-hardened, C2-minimal-config)
+    port=8443 tls ok pq=True predicted={'tls': {'label': False, 'reason': 'OpenSSL 4.0.4; Groups=\\ [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[4/7] cassandra:latest (S1-official, C0-retry)
+    port=7000 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[5/7] couchdb:latest (S1-official, C0-retry)
+    port=5984 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[6/7] ghost:latest (S1-official, C0-retry)
+    port=2368 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'Node bundled OpenSSL 3.5.10'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[7/7] nextcloud:latest (S1-official, C0-retry)
+    port=80 unknown no_tls_handshake pq=None predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.9 default groups'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+corpus run complete
+recovery complete
