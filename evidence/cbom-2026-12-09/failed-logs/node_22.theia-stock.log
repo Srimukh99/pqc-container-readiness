@@ -1,0 +1,7 @@
+rc=0 seconds=24
+time="2026-12-09T03:24:21Z" level=info msg="try to fetch image node:22 ..."
+time="2026-12-09T03:24:43Z" level=info msg="successfully loaded image node:22 with id fb3e59925bd0d9a0bf78a4c0c387e1753275e94646c4ff650080dfe5cb3574da"
+time="2026-12-09T03:24:43Z" level=info msg="Since no BOM is provided as input the java security check is automatically disabled."
+time="2026-12-09T03:24:43Z" level=warning msg="No BOM provided or provided BOM does not have any components, this scan will only add components"
+time="2026-12-09T03:24:43Z" level=info msg="=> Running Certificate File Plugin"
+time="2026-12-09T03:24:44Z" level=error msg="could not scan image: plugin (Certificate File Plugin) failed to updated components of bom; max allowable directory traversal depth reached (maybe a link cycle?)"

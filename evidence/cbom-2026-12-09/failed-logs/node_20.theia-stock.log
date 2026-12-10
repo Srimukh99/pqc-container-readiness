@@ -1,0 +1,7 @@
+rc=0 seconds=24
+time="2026-12-09T03:18:04Z" level=info msg="try to fetch image node:20 ..."
+time="2026-12-09T03:18:25Z" level=info msg="successfully loaded image node:20 with id 197941e0d0b6415af3939acdf594cf7af7dfe2f6ca5e014dddde1461f0bb1d4d"
+time="2026-12-09T03:18:25Z" level=info msg="Since no BOM is provided as input the java security check is automatically disabled."
+time="2026-12-09T03:18:25Z" level=warning msg="No BOM provided or provided BOM does not have any components, this scan will only add components"
+time="2026-12-09T03:18:25Z" level=info msg="=> Running OpenSSL Config Plugin"
+time="2026-12-09T03:18:27Z" level=error msg="could not scan image: plugin (OpenSSL Config Plugin) failed to updated components of bom; max allowable directory traversal depth reached (maybe a link cycle?)"

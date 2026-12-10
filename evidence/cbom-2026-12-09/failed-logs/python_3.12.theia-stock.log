@@ -1,0 +1,7 @@
+rc=0 seconds=16
+time="2026-12-09T02:59:42Z" level=info msg="try to fetch image python:3.12 ..."
+time="2026-12-09T02:59:57Z" level=info msg="successfully loaded image python:3.12 with id df4dca637b516f25954b3fd70a61b7c19edb08b2757d67e14a82bca80dbf9037"
+time="2026-12-09T02:59:57Z" level=info msg="Since no BOM is provided as input the java security check is automatically disabled."
+time="2026-12-09T02:59:57Z" level=warning msg="No BOM provided or provided BOM does not have any components, this scan will only add components"
+time="2026-12-09T02:59:57Z" level=info msg="=> Running Certificate File Plugin"
+time="2026-12-09T02:59:58Z" level=error msg="could not scan image: plugin (Certificate File Plugin) failed to updated components of bom; max allowable directory traversal depth reached (maybe a link cycle?)"

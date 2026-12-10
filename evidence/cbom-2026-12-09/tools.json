@@ -1,0 +1,8 @@
+{
+ "pqcr-theia-stock": "https://github.com/cbomkit/cbomkit-theia.git#v1.1.2",
+ "pqcr-theia-pr": "https://github.com/Srimukh99/cbomkit-theia.git#feat/opensslconf-tls-groups",
+ "cdxgen": {
+  "image": "ghcr.io/cyclonedx/cdxgen:latest",
+  "version": "\u001b[1mCycloneDX Generator 13.2.0\u001b[0m\nRuntime: Node.js, Version: 24.21.0"
+ }
+}

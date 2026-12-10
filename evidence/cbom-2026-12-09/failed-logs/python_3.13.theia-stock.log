@@ -1,0 +1,8 @@
+rc=0 seconds=18
+time="2026-12-09T03:05:44Z" level=info msg="try to fetch image python:3.13 ..."
+time="2026-12-09T03:06:00Z" level=info msg="successfully loaded image python:3.13 with id 109fe8f3fcecf3f766c6cbf79cd2b88521e71bc5d72731ed8e2b668cc1c7932f"
+time="2026-12-09T03:06:00Z" level=info msg="Since no BOM is provided as input the java security check is automatically disabled."
+time="2026-12-09T03:06:00Z" level=warning msg="No BOM provided or provided BOM does not have any components, this scan will only add components"
+time="2026-12-09T03:06:00Z" level=info msg="=> Running Secret Detection Plugin"
+time="2026-12-09T03:06:01Z" level=error msg="Error while trying to scan for secrets" error="max allowable directory traversal depth reached (maybe a link cycle?)"
+time="2026-12-09T03:06:01Z" level=error msg="could not scan image: plugin (Secret Detection Plugin) failed to updated components of bom; max allowable directory traversal depth reached (maybe a link cycle?)"

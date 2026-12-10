@@ -1,0 +1,90 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 666B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/pqcr-syn/nginx-trixie:test
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/pqcr-syn/nginx-trixie:test@sha256:44f7695019b07b33a34dc268c920e0d0797176ed64af1aaa5a276dfc923883a4
+#4 resolve docker.io/pqcr-syn/nginx-trixie:test@sha256:44f7695019b07b33a34dc268c920e0d0797176ed64af1aaa5a276dfc923883a4 done
+#4 DONE 0.0s
+
+#5 [2/2] RUN set -e; f=/etc/ssl/openssl.cnf;     if grep -q '^\[system_default_sect\]' "$f"; then       sed -i "/^\[system_default_sect\]/a Groups = X25519:secp256r1" "$f";     else       sed -i '1i openssl_conf = openssl_init' "$f";       printf '\n[openssl_init]\nssl_conf = ssl_sect\n\n[ssl_sect]\nsystem_default = system_default_sect\n\n[system_default_sect]\nGroups = %s\n' "X25519:secp256r1" >> "$f";     fi;     grep -n 'Groups\|ssl_conf\|system_default' "$f"
+#5 0.093 1:openssl_conf = openssl_init
+#5 0.093 18:openssl_conf = openssl_init
+#5 0.093 394:ssl_conf = ssl_sect
+#5 0.093 397:system_default = system_default_sect
+#5 0.093 399:[system_default_sect]
+#5 0.093 400:Groups = X25519:secp256r1
+#5 DONE 0.1s
+
+#6 exporting to image
+#6 exporting layers 0.0s done
+#6 exporting manifest sha256:0dc7c00262a836803e4c739cfb7d0c8bea005aaed18e4eccb86228092b8fe411 done
+#6 exporting config sha256:ca78a85d97f833826c760021620eed79d1f84159be25af1615fce189fd4aa331 done
+#6 exporting attestation manifest sha256:671087422a2ce4970af49359f151528f7d27e74bde816b14ec802c817fae39ca done
+#6 exporting manifest list sha256:2d43dc434fe5881a006d319166df4c3cf076df0b20bcb8130dc33a0292b89dc8 done
+#6 naming to docker.io/pqcr-syn/nginx-cnf-classical:test done
+#6 unpacking to docker.io/pqcr-syn/nginx-cnf-classical:test done
+#6 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qjbp3vyfgun92rl2gmpqkoldn
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 666B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/pqcr-syn/nginx-trixie:test
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/pqcr-syn/nginx-trixie:test@sha256:44f7695019b07b33a34dc268c920e0d0797176ed64af1aaa5a276dfc923883a4
+#4 resolve docker.io/pqcr-syn/nginx-trixie:test@sha256:44f7695019b07b33a34dc268c920e0d0797176ed64af1aaa5a276dfc923883a4 done
+#4 CACHED
+
+#5 [2/2] RUN set -e; f=/etc/ssl/openssl.cnf;     if grep -q '^\[system_default_sect\]' "$f"; then       sed -i "/^\[system_default_sect\]/a Groups = X25519MLKEM768:X25519" "$f";     else       sed -i '1i openssl_conf = openssl_init' "$f";       printf '\n[openssl_init]\nssl_conf = ssl_sect\n\n[ssl_sect]\nsystem_default = system_default_sect\n\n[system_default_sect]\nGroups = %s\n' "X25519MLKEM768:X25519" >> "$f";     fi;     grep -n 'Groups\|ssl_conf\|system_default' "$f"
+#5 0.075 1:openssl_conf = openssl_init
+#5 0.075 18:openssl_conf = openssl_init
+#5 0.075 394:ssl_conf = ssl_sect
+#5 0.075 397:system_default = system_default_sect
+#5 0.075 399:[system_default_sect]
+#5 0.075 400:Groups = X25519MLKEM768:X25519
+#5 DONE 0.1s
+
+#6 exporting to image
+#6 exporting layers 0.0s done
+#6 exporting manifest sha256:04a8ec0dc9844355c10cb932ea0fb1950f1b8c40c03e5368b052c9e02a5e5cd2
+#6 exporting manifest sha256:04a8ec0dc9844355c10cb932ea0fb1950f1b8c40c03e5368b052c9e02a5e5cd2 done
+#6 exporting config sha256:895cf8912b75802fd5e7712bc38c53d8595a9106427652c29963df220f71cab1 done
+#6 exporting attestation manifest sha256:cfc32afe2e77bf74fc4c138b24b2cdeba0fc64484f7fd5310e676236f4cd4dc9 done
+#6 exporting manifest list sha256:3ab5505a707f85139701a1c75ac23fd0b42b14cd68b280f4222bf261cb253d24 done
+#6 naming to docker.io/pqcr-syn/nginx-cnf-hybrid:test done
+#6 unpacking to docker.io/pqcr-syn/nginx-cnf-hybrid:test done
+#6 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/hldrojj5x4heo242je91ubuhv
+[1/2] pqcr-syn/nginx-cnf-classical:test (S0-control, C0)
+    port=443 tls ok pq=False predicted={'tls': {'label': False, 'reason': 'OpenSSL 3.5.10; Groups=X25519:secp256r1 [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+[2/2] pqcr-syn/nginx-cnf-hybrid:test (S0-control, C0)
+    port=443 tls ok pq=True predicted={'tls': {'label': True, 'reason': 'OpenSSL 3.5.10; Groups=X25519MLKEM768:X25519 [etc/ssl/openssl.cnf]'}, 'ssh': {'label': None, 'reason': 'no OpenSSH server'}}
+corpus run complete
+[theia-stock] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=15507 29s
+[theia-pr] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=15810 27s
+[cdxgen-docker] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=1669513 6s
+[cdxgen-oci] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=1669513 6s
+[theia-stock] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=15507 29s
+[theia-pr] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=15825 30s
+[cdxgen-docker] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=1669513 6s
+[cdxgen-oci] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=1669513 6s
+cbom run complete
+controls complete

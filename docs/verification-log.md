@@ -33,3 +33,7 @@ Fill each item from a primary source before it is used in the paper (spec §8).
 - Oracle's JDK 25.0.5 release notes list "Post-Quantum Hybrid Key Exchange for TLS 1.3" (JDK-8314323), enabled by default and most preferred (https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html, retrieved 2026-12-08).
 - Matches the corpus run: eclipse-temurin:25 (25.0.5.1) observed PQ; eclipse-temurin:21 (21.0.13.1) classical.
 - Locked v1 predictor said classical for Temurin 25 (wrong fact). predict_v2 adds the 25.0.5 rule and is labelled post-hoc.
+
+## 2026-12-09 CBOM tool run
+- cdxgen actually run: 13.2.0 (ghcr.io/cyclonedx/cdxgen:latest at run time). v13.8.0 tag not pullable. Must be stated in the paper.
+- Positive controls added after the main run (S0-control): openssl.cnf-only Groups, classical and hybrid; handshakes confirm both.
