@@ -22,7 +22,12 @@ from harness.run_image import REPO
 
 THEIA_STOCK = ("pqcr-theia-stock", "https://github.com/cbomkit/cbomkit-theia.git#v1.1.2")
 THEIA_PR = ("pqcr-theia-pr", "https://github.com/Srimukh99/cbomkit-theia.git#feat/opensslconf-tls-groups")
+THEIA_FIX = ("pqcr-theia-fix", "https://github.com/Srimukh99/cbomkit-theia.git#7195236")  # PR #261 + groups-only fix
 CDXGEN_TAGS = ["ghcr.io/cyclonedx/cdxgen:v13.8.0", "ghcr.io/cyclonedx/cdxgen:latest"]
+# cdxgen moved to the @cdxgen/cdxgen npm package for v13; build it from npm at a pinned version.
+CDXGEN_NPM = ("pqcr-cdxgen:13.9.0", "13.9.0")
+ALL_TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci", "theia-fix", "cdxgen139-docker"]
+DEFAULT_TOOLS = ALL_TOOLS[:4]
 SOCK = ["-v", "/var/run/docker.sock:/var/run/docker.sock"]
 
 
@@ -36,13 +41,30 @@ def sh(cmd: list[str], timeout: int, name: str | None = None) -> tuple[int, str,
         return 124, (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""), "timeout"
 
 
-def ensure_tools(meta: dict) -> str:
-    for tag, src in (THEIA_STOCK, THEIA_PR):
+def ensure_cdxgen_npm(meta: dict) -> str:
+    tag, ver = CDXGEN_NPM
+    if sh(["docker", "image", "inspect", tag], 30)[0] != 0:
+        df = f"FROM node:22-bookworm-slim\nRUN npm install -g @cdxgen/cdxgen@{ver} && cdxgen --version\nENTRYPOINT [\"cdxgen\"]\n"
+        p = subprocess.run(["docker", "build", "-t", tag, "-"], input=df, capture_output=True, text=True, timeout=1200)
+        if p.returncode != 0:
+            raise SystemExit(f"build {tag} failed: {p.stderr[-800:]}")
+    rc, out, _ = sh(["docker", "run", "--rm", tag, "--version"], 120)
+    meta["cdxgen139"] = {"image": tag, "npm": f"@cdxgen/cdxgen@{ver}", "version": out.strip()[-80:]}
+    return tag
+
+
+def ensure_tools(meta: dict, tools: list[str]) -> str:
+    builds = [(THEIA_STOCK, "theia-stock"), (THEIA_PR, "theia-pr"), (THEIA_FIX, "theia-fix")]
+    for (tag, src), tool in builds:
+        if tool not in tools:
+            continue
         if sh(["docker", "image", "inspect", tag], 30)[0] != 0:
             rc, _, err = sh(["docker", "build", "-t", tag, src], 900)
             if rc != 0:
                 raise SystemExit(f"build {tag} failed: {err[-800:]}")
         meta[tag] = src
+    if not any(t.startswith("cdxgen-") for t in tools):
+        return ""
     cdx = None
     for tag in CDXGEN_TAGS:
         if sh(["docker", "image", "inspect", tag], 30)[0] == 0 or sh(["docker", "pull", tag], 600)[0] == 0:
@@ -71,6 +93,7 @@ def main() -> None:
     ap.add_argument("--only", default="")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--platform", default="linux/arm64")
+    ap.add_argument("--tools", default=",".join(DEFAULT_TOOLS), help="comma list of " + ",".join(ALL_TOOLS))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -79,8 +102,14 @@ def main() -> None:
                    "docker ps -q --filter ancestor=pqcr-theia-pr --filter ancestor=pqcr-theia-stock "
                    "--filter ancestor=ghcr.io/cyclonedx/cdxgen:latest | xargs docker kill",
                    shell=True, capture_output=True)
-    cdx = ensure_tools(meta)
-    (out / "tools.json").write_text(json.dumps(meta, indent=1))
+    tools = [t.strip() for t in a.tools.split(",") if t.strip()]
+    unknown = set(tools) - set(ALL_TOOLS)
+    if unknown:
+        raise SystemExit(f"unknown tools: {sorted(unknown)}")
+    cdx = ensure_tools(meta, tools)
+    cdx139 = ensure_cdxgen_npm(meta) if "cdxgen139-docker" in tools else ""
+    old = json.loads((out / "tools.json").read_text()) if (out / "tools.json").exists() else {}
+    (out / "tools.json").write_text(json.dumps({**old, **meta}, indent=1))
     for image, want_id in measured_images(Path(a.corpus)).items():
         if a.only and a.only not in image:
             continue
@@ -102,16 +131,22 @@ def main() -> None:
         (out / f"{safe}.meta.json").write_text(json.dumps({"image": image, "image_id": got_id,
                                                            "scan_image_id": want_id, "platform": platform}))
         tar_path = out / f"{safe}.image.tar"
-        sh(["docker", "save", "-o", str(tar_path), image], 600)
+        if any(t.startswith("cdxgen") for t in tools):
+            sh(["docker", "save", "-o", str(tar_path), image], 600)
         jobs = {
             "theia-stock": ["docker", "run", "--rm", *SOCK, THEIA_STOCK[0], "image", image],
             "theia-pr": ["docker", "run", "--rm", *SOCK, THEIA_PR[0], "image", image],
+            "theia-fix": ["docker", "run", "--rm", *SOCK, THEIA_FIX[0], "image", image],
         }
         # cdxgen: scan the saved tar (no registry lookups), write to a file, short timeout, two project types
         for ptype in ("docker", "oci"):
             jobs[f"cdxgen-{ptype}"] = ["docker", "run", "--rm", "-v", f"{out.resolve()}:/work", cdx, "-t", ptype,
                                       "--include-crypto", "--spec-version", "1.6", "-o", f"/work/{safe}.cdxgen-{ptype}.out",
                                       f"/work/{tar_path.name}"]
+        jobs["cdxgen139-docker"] = ["docker", "run", "--rm", "-v", f"{out.resolve()}:/work", cdx139, "-t", "docker",
+                                    "--include-crypto", "--spec-version", "1.7", "-o",
+                                    f"/work/{safe}.cdxgen139-docker.out", f"/work/{tar_path.name}"]
+        jobs = {k: v for k, v in jobs.items() if k in tools}
         for tool, cmd in jobs.items():
             dest = out / f"{safe}.{tool}.json"
             if dest.exists() and dest.stat().st_size > 0:

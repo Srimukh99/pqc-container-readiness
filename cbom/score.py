@@ -17,6 +17,7 @@ from analysis.analyze import pct
 from cbom.parse_cbom import parse_cbom, score, score_loose
 
 TOOLS = ["theia-stock", "theia-pr", "cdxgen-docker", "cdxgen-oci"]
+EXTRA_TOOLS = ["theia-fix", "cdxgen139-docker"]
 
 
 def observed_by_image(corpus: Path) -> dict[str, dict]:
@@ -42,17 +43,22 @@ def load(cbom_dir: Path, image: str, tool: str):
         return "failed"
 
 
-def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False) -> str:
+def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False, only: str = "") -> str:
+    # Score the extra tools only where they ran at all, so a partial re-run is not counted as "missing".
+    tools = TOOLS + [t for t in EXTRA_TOOLS if any(Path(cbom_dir).glob(f"*.{t}.json"))]
     obs = observed_by_image(Path(corpus))
+    if only:  # restrict to the images that tool was run on
+        obs = {k: v for k, v in obs.items()
+               if (Path(cbom_dir) / f"{re.sub(r'[^A-Za-z0-9._-]', '_', k)}.{only}.json").exists()}
     rows = []
-    res: dict[str, Counter] = {t: Counter() for t in TOOLS}
-    loose: dict[str, Counter] = {t: Counter() for t in TOOLS}
+    res: dict[str, Counter] = {t: Counter() for t in tools}
+    loose: dict[str, Counter] = {t: Counter() for t in tools}
     wrong: list[str] = []
     for img, o in sorted(obs.items()):
         if exclude_synthetic and o["stratum"].startswith("S0"):
             continue
         line = [img, o["stratum"], "PQ" if o["pq"] else "classical"]
-        for t in TOOLS:
+        for t in tools:
             doc = load(Path(cbom_dir), img, t)
             if doc in ("missing", "failed"):
                 outcome, shown = doc, "–"
@@ -72,21 +78,22 @@ def main(corpus: str, cbom_dir: str, exclude_synthetic: bool = False) -> str:
     out = ["# CBOM tools vs handshake ground truth", "",
            f"Images scored: {len(rows)}{' (synthetic excluded)' if exclude_synthetic else ''}.", "",
            "| Tool | correct | wrong | silent | failed/missing |", "|---|---|---|---|---|"]
-    for t in TOOLS:
+    for t in tools:
         c = res[t]
         n = sum(c.values())
         out.append(f"| {t} | {pct(c['correct'], n)} | {c['wrong']} | {c['silent']} | {c['failed'] + c['missing']} |")
     out += ["", "Same, counting groups recorded only as an unstructured config property (e.g. theia:openssl:Groups):", "",
             "| Tool | correct | wrong | silent | failed/missing |", "|---|---|---|---|---|"]
-    for t in TOOLS:
+    for t in tools:
         c = loose[t]
         n = sum(c.values())
         out.append(f"| {t} | {pct(c['correct'], n)} | {c['wrong']} | {c['silent']} | {c['failed'] + c['missing']} |")
-    out += ["", "## Per image", "", "| Image | Stratum | Handshake | " + " | ".join(TOOLS) + " |",
-            "|---|---|---|" + "---|" * len(TOOLS)] + rows
+    out += ["", "## Per image", "", "| Image | Stratum | Handshake | " + " | ".join(tools) + " |",
+            "|---|---|---|" + "---|" * len(tools)] + rows
     out += ["", "## Wrong claims", ""] + (wrong or ["(none)"])
     return "\n".join(out)
 
 
 if __name__ == "__main__":
-    print(main(sys.argv[1], sys.argv[2], "--exclude-synthetic" in sys.argv))
+    only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--only-images-with=")), "")
+    print(main(sys.argv[1], sys.argv[2], "--exclude-synthetic" in sys.argv, only))
