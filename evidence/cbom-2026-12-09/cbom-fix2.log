@@ -1,0 +1,13 @@
+[theia-fix] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=32428 28s
+[theia-fix] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=32488 28s
+cbom run complete
+[theia-fix] pqcr-syn/nginx-trixie:test rc=0 bytes=15507 30s
+cbom run complete
+[theia-fix] pqcr-syn/nginx-ubi9:test rc=0 bytes=7013291 106s
+cbom run complete
+[theia-fix] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=15837 33s
+cbom run complete
+cbom run complete
+[theia-fix] registry.access.redhat.com/ubi9/httpd-24:latest rc=0 bytes=7006113 127s
+cbom run complete
+cbom fix2 run complete

@@ -1,0 +1,101 @@
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+build pqcr-theia-fix failed: #0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236
+#1 ERROR: repository does not contain ref 7195236, output: ""
+------
+ > [internal] load git source https://github.com/Srimukh99/cbomkit-theia.git#7195236:
+------
+ERROR: failed to build: failed to stat policy file Dockerfile.rego: failed to load cache key: repository does not contain ref 7195236, output: ""
+
+[cdxgen139-docker] pqcr-syn/nginx-bookworm:test rc=0 bytes=1610738 4s
+[cdxgen139-docker] pqcr-syn/nginx-trixie:test rc=0 bytes=1674119 5s
+[cdxgen139-docker] pqcr-syn/nginx-trixie-classical-override:test rc=0 bytes=1674119 5s
+[cdxgen139-docker] pqcr-syn/nginx-alpine321:test rc=0 bytes=649725 2s
+[cdxgen139-docker] pqcr-syn/nginx-alpine323:test rc=0 bytes=642694 3s
+[cdxgen139-docker] pqcr-syn/sshd-bookworm:test rc=0 bytes=1637799 5s
+[cdxgen139-docker] pqcr-syn/sshd-trixie:test rc=0 bytes=1855578 5s
+[cdxgen139-docker] pqcr-syn/go124-tls:test rc=0 bytes=656816 2s
+[cdxgen139-docker] pqcr-syn/nginx-ubuntu2204:test rc=0 bytes=1916415 5s
+[cdxgen139-docker] pqcr-syn/nginx-ubuntu2404:test rc=0 bytes=1735651 4s
+[cdxgen139-docker] pqcr-syn/nginx-ubuntu2604:test rc=0 bytes=4091698 7s
+[cdxgen139-docker] pqcr-syn/sshd-ubuntu2204:test rc=0 bytes=1648633 4s
+[cdxgen139-docker] pqcr-syn/sshd-ubuntu2404:test rc=0 bytes=1757111 4s
+[cdxgen139-docker] pqcr-syn/nginx-ubi9:test rc=0 bytes=7809379 19s
+[cdxgen139-docker] pqcr-syn/nginx-ubi10:test rc=0 bytes=7271739 18s
+[cdxgen139-docker] pqcr-syn/nginx-al2023:test rc=0 bytes=7654487 11s
+[cdxgen139-docker] pqcr-syn/nginx-fedora:test rc=0 bytes=6306441 30s
+[cdxgen139-docker] pqcr-syn/sshd-centos10:test rc=0 bytes=3901096 17s
+[cdxgen139-docker] pqcr-syn/sshd-al2023:test rc=0 bytes=7605675 11s
+[cdxgen139-docker] traefik:latest rc=0 bytes=953915 4s
+[cdxgen139-docker] python:3.12 rc=0 bytes=13279619 26s
+[cdxgen139-docker] python:3.13 rc=0 bytes=13288549 26s
+[cdxgen139-docker] python:3.13-alpine rc=0 bytes=866425 4s
+[cdxgen139-docker] python:3.14 rc=0 bytes=13288069 28s
+[cdxgen139-docker] node:20 rc=0 bytes=11846365 27s
+[cdxgen139-docker] node:22 rc=0 bytes=11871687 28s
+[cdxgen139-docker] node:24 rc=0 bytes=11804885 30s
+[cdxgen139-docker] node:lts-alpine rc=0 bytes=856664 6s
+[cdxgen139-docker] eclipse-temurin:21 rc=0 bytes=5397655 11s
+[cdxgen139-docker] eclipse-temurin:25 rc=0 bytes=5277304 9s
+[cdxgen139-docker] golang:1.23 rc=0 bytes=8217282 24s
+[cdxgen139-docker] golang:1.24 rc=0 bytes=11108730 26s
+[cdxgen139-docker] golang:1.25 rc=0 bytes=11109151 28s
+[cdxgen139-docker] registry.access.redhat.com/ubi9/httpd-24:latest rc=0 bytes=8690641 20s
+[cdxgen139-docker] registry.access.redhat.com/ubi10/httpd-24:latest rc=0 bytes=7839005 18s
+[cdxgen139-docker] gitea/gitea:latest rc=0 bytes=1403249 3s
+[cdxgen139-docker] portainer/portainer-ce:latest rc=0 bytes=660372 8s
+[cdxgen139-docker] mysql:latest rc=0 bytes=3288752 23s
+[cdxgen139-docker] mysql:lts rc=0 bytes=3327790 49s
+[cdxgen139-docker] mariadb:latest rc=0 bytes=6516109 12s
+[cdxgen139-docker] elasticsearch:9.2.0 rc=124 bytes=0 240s
+[cdxgen139-docker] kong:latest rc=0 bytes=3833816 11s
+[cdxgen139-docker] linuxserver/openssh-server:latest rc=0 bytes=1065107 3s
+[cdxgen139-docker] pqcr-syn/nginx-cnf-classical:test rc=0 bytes=1674199 4s
+[cdxgen139-docker] pqcr-syn/nginx-cnf-hybrid:test rc=0 bytes=1674199 4s
+cbom run complete
+cbom fix run complete

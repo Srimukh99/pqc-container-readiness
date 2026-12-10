@@ -4,5 +4,11 @@
  "cdxgen": {
   "image": "ghcr.io/cyclonedx/cdxgen:latest",
   "version": "\u001b[1mCycloneDX Generator 13.2.0\u001b[0m\nRuntime: Node.js, Version: 24.21.0"
- }
+ },
+ "cdxgen139": {
+  "image": "pqcr-cdxgen:13.9.0",
+  "npm": "@cdxgen/cdxgen@13.9.0",
+  "version": "\u001b[1mCycloneDX Generator 13.9.0\u001b[0m\nRuntime: Node.js, Version: 22.24.0"
+ },
+ "pqcr-theia-fix": "https://github.com/Srimukh99/cbomkit-theia.git#feat/opensslconf-tls-groups"
 }

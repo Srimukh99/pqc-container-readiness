@@ -18,6 +18,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 5397707,
+   "components": 5845,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 5846998,
    "components": 8082,
@@ -53,6 +62,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 5277356,
+   "components": 5729,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -94,6 +112,9 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "status": "empty-output"
+  },
   "theia-pr": {
    "bytes": 8358114,
    "components": 11333,
@@ -129,6 +150,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1403313,
+   "components": 1210,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -170,6 +200,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 8217363,
+   "components": 8966,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 7545840,
    "components": 10412,
@@ -205,6 +244,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 11108802,
+   "components": 10843,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -246,6 +294,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 11109223,
+   "components": 10838,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 9893329,
    "components": 13526,
@@ -281,6 +338,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 3833868,
+   "components": 3971,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -322,6 +388,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1065175,
+   "components": 778,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 4684572,
    "components": 6414,
@@ -357,6 +432,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 6516161,
+   "components": 7254,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -398,6 +482,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 3289015,
+   "components": 2223,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 9200958,
    "components": 12408,
@@ -429,6 +522,15 @@
   },
   "cdxgen-oci": {
    "status": "empty-output"
+  },
+  "cdxgen139-docker": {
+   "bytes": 3328053,
+   "components": 2239,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
   },
   "theia-pr": {
    "status": "empty-output"
@@ -462,6 +564,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 11846523,
+   "components": 13026,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "status": "empty-output"
   },
@@ -485,6 +596,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 11871833,
+   "components": 13040,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -514,6 +634,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 11805028,
+   "components": 12998,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "status": "empty-output"
   },
@@ -537,6 +666,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 856699,
+   "components": 522,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -565,6 +703,15 @@
   },
   "cdxgen-oci": {
    "status": "empty-output"
+  },
+  "cdxgen139-docker": {
+   "bytes": 660400,
+   "components": 556,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
   },
   "theia-pr": {
    "bytes": 508977,
@@ -601,6 +748,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 656844,
+   "components": 341,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -642,6 +798,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 7654626,
+   "components": 7200,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 9703351,
    "components": 13209,
@@ -680,6 +845,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 649759,
+   "components": 384,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 2089477,
    "components": 2884,
@@ -715,6 +889,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 642728,
+   "components": 378,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -759,6 +942,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1610750,
+   "components": 1719,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 15507,
    "components": 24,
@@ -796,6 +988,30 @@
    "spec": "1.6",
    "status": "ok",
    "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1674203,
+   "components": 1776,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 32428,
+   "components": 45,
+   "config_groups": [
+    "secp256r1",
+    "x25519"
+   ],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": [
+    "secp256r1",
+    "x25519"
+   ]
   },
   "theia-pr": {
    "bytes": 15810,
@@ -838,6 +1054,30 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1674203,
+   "components": 1776,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 32488,
+   "components": 45,
+   "config_groups": [
+    "x25519",
+    "x25519mlkem768"
+   ],
+   "mentions_hybrid": true,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": [
+    "x25519",
+    "x25519mlkem768"
+   ]
+  },
   "theia-pr": {
    "bytes": 15825,
    "components": 24,
@@ -879,6 +1119,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 6306704,
+   "components": 5645,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 6458020,
    "components": 8785,
@@ -914,6 +1163,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1674123,
+   "components": 1776,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -955,6 +1213,24 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1674123,
+   "components": 1776,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 15507,
+   "components": 24,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 15507,
    "components": 24,
@@ -990,6 +1266,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 7272002,
+   "components": 5729,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1031,6 +1316,24 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 7809642,
+   "components": 6260,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 7013528,
+   "components": 9495,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 7013528,
    "components": 9495,
@@ -1066,6 +1369,24 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1916415,
+   "components": 2092,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 15837,
+   "components": 24,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1107,6 +1428,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1735651,
+   "components": 1869,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 15507,
    "components": 24,
@@ -1142,6 +1472,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 4091698,
+   "components": 4782,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1183,6 +1522,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 7605814,
+   "components": 7154,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 9702173,
    "components": 13208,
@@ -1218,6 +1566,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1637811,
+   "components": 1750,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1259,6 +1616,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 3901359,
+   "components": 2929,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 7933128,
    "components": 10852,
@@ -1294,6 +1660,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1855582,
+   "components": 1965,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1335,6 +1710,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 1648633,
+   "components": 1787,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 5103,
    "components": 8,
@@ -1370,6 +1754,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 1757111,
+   "components": 1888,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1411,6 +1804,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 13279901,
+   "components": 14774,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "status": "empty-output"
   },
@@ -1437,6 +1839,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 13288831,
+   "components": 14782,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "status": "empty-output"
   },
@@ -1460,6 +1871,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 866491,
+   "components": 564,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1501,6 +1921,15 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 13288351,
+   "components": 14782,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "status": "empty-output"
   },
@@ -1524,6 +1953,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 7839268,
+   "components": 6373,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
@@ -1565,6 +2003,24 @@
    "status": "ok",
    "tls_groups": []
   },
+  "cdxgen139-docker": {
+   "bytes": 8690904,
+   "components": 7251,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "theia-fix": {
+   "bytes": 7006350,
+   "components": 9484,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
+   "status": "ok",
+   "tls_groups": []
+  },
   "theia-pr": {
    "bytes": 7006350,
    "components": 9484,
@@ -1600,6 +2056,15 @@
    "config_groups": [],
    "mentions_hybrid": false,
    "spec": "1.6",
+   "status": "ok",
+   "tls_groups": []
+  },
+  "cdxgen139-docker": {
+   "bytes": 953973,
+   "components": 853,
+   "config_groups": [],
+   "mentions_hybrid": false,
+   "spec": "1.7",
    "status": "ok",
    "tls_groups": []
   },
