@@ -37,3 +37,17 @@ Fill each item from a primary source before it is used in the paper (spec §8).
 ## 2026-12-09 CBOM tool run
 - cdxgen actually run: 13.2.0 (ghcr.io/cyclonedx/cdxgen:latest at run time). v13.8.0 tag not pullable. Must be stated in the paper.
 - Positive controls added after the main run (S0-control): openssl.cnf-only Groups, classical and hybrid; handshakes confirm both.
+
+## 2026-12-09 mysql: application overrides the system crypto policy
+- Both mysql images are Oracle Linux 9.9, OpenSSL 3.5.9 (openssl-libs-3.5.9-1.0.1.el9_9), crypto-policies DEFAULT whose
+  opensslcnf back-end (a symlink) lists `Groups = *X25519:secp256r1:X448:...` with no hybrid. mysqld links the
+  system /lib64/libssl.so.3 (diag log: results/diag-mysql.log, copy in evidence/diag-2026-12-09/).
+- mysql:latest = MySQL 26.10.0: negotiated X25519MLKEM768 on P1 and upgraded a classical-share client by HRR (P2).
+  MySQL documents its own `tls_kex` group list whose default prefers hybrid PQC groups when built with OpenSSL 3.5+
+  (dev.mysql.com refman 26.10 "post-quantum cryptography"; Oracle MySQL blog "Post-quantum cryptography support in
+  MySQL"). The server-level list replaces the system policy's groups.
+- mysql:lts = MySQL 9.7.4: P1 and P2 (offer only X25519MLKEM768/X25519) end in alert 40; P3 HRRs to secp256r1. Its
+  group list excludes X25519 although the system policy puts X25519 first, so 9.7 also sets its own list (NIST
+  curves). Exact 9.7 list not yet confirmed from docs.
+- Model implication: MySQL is a fourth server whose own directive (tls_kex, or its built-in default) outranks
+  layer 2, like nginx ssl_ecdh_curve. TODO: add a MySQL rule to the post-hoc predictor (26.x + OpenSSL 3.5+ -> PQ).

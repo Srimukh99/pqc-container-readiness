@@ -1,0 +1,49 @@
+===== mysql:latest
+NAME="Oracle Linux Server"
+VERSION="9.9"
+--- openssl:
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+openssl-libs-3.5.9-1.0.1.el9_9.aarch64
+crypto-policies-20260714-1.git65b74f7.0.1.el9.noarch
+--- policy:
+DEFAULT
+lrwxrwxrwx 1 root root 49 Dec  5 02:11 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- mysqld:
+/usr/sbin/mysqld  Ver 26.10.0 for Linux on aarch64 (MySQL Community Server - GPL)
+binary /usr/sbin/mysqld
+--- libssl linked:
+	libssl.so.3 => /lib64/libssl.so.3 (0x0000ffffb1c0a000)
+	libcrypto.so.3 => /lib64/libcrypto.so.3 (0x0000ffffb1744000)
+--- bundled ssl libs:
+/usr/lib64/libssl.so.3.5.9
+/usr/lib64/libssl.so.3
+/usr/lib64/libcrypto.so.3.5.9
+/usr/lib64/libcrypto.so.3
+--- OPENSSL_CONF env:
+--- strings: groups/config calls in mysqld
+===== mysql:lts
+NAME="Oracle Linux Server"
+VERSION="9.9"
+--- openssl:
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+openssl-libs-3.5.9-1.0.1.el9_9.aarch64
+crypto-policies-20260714-1.git65b74f7.0.1.el9.noarch
+--- policy:
+DEFAULT
+lrwxrwxrwx 1 root root 49 Dec  5 02:11 /etc/crypto-policies/back-ends/opensslcnf.config -> /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- mysqld:
+/usr/sbin/mysqld  Ver 9.7.4 for Linux on aarch64 (MySQL Community Server - GPL)
+binary /usr/sbin/mysqld
+--- libssl linked:
+	libssl.so.3 => /lib64/libssl.so.3 (0x0000ffffb8afa000)
+	libcrypto.so.3 => /lib64/libcrypto.so.3 (0x0000ffffb8634000)
+--- bundled ssl libs:
+/usr/lib64/libssl.so.3.5.9
+/usr/lib64/libssl.so.3
+/usr/lib64/libcrypto.so.3.5.9
+/usr/lib64/libcrypto.so.3
+--- OPENSSL_CONF env:
+--- strings: groups/config calls in mysqld
+mysql diag complete
