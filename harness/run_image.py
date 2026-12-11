@@ -53,7 +53,8 @@ def parse_discovery(text: str) -> dict[int, str]:
 
 def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0",
               probe_image: str = DEFAULT_PROBE_IMAGE, start_timeout_s: int = 30, probe_timeout_s: int = 10,
-              extra_run_args: list[str] | None = None, prune: bool = False) -> list[EndpointRecord]:
+              extra_run_args: list[str] | None = None, prune: bool = False,
+              starttls: str | None = None) -> list[EndpointRecord]:
     start_s, probe_s = effective_timeouts(platform, start_timeout_s, probe_timeout_s)
     network = f"pqcr-{uuid.uuid4().hex[:8]}"
     probe_id = d.image_identity(probe_image)[1]  # raises if the probe image is missing: never measure blind
@@ -85,7 +86,8 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
 
         records = []
         for port, banner in sorted(found.items()):
-            rec = (_probe_ssh if banner.startswith("SSH-") else _probe_tls)(probe_image, network, port, probe_s, base)
+            rec = (_probe_ssh(probe_image, network, port, probe_s, base) if banner.startswith("SSH-")
+                   else _probe_tls(probe_image, network, port, probe_s, base, starttls))
             rec.pq_by_default = classify_pq_by_default(rec)
             rec.cnsa = classify_cnsa(rec)
             records.append(rec)
@@ -98,10 +100,10 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
         d.cleanup(cid, network, image, prune)
 
 
-def _probe_tls(probe_image, network, port, probe_s, base) -> EndpointRecord:
+def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None = None) -> EndpointRecord:
     obs, notes = {}, []
     for profile in tls.PROFILES:
-        cmd = tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s, tls.STARTTLS_PORTS.get(port))
+        cmd = tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s, tls.starttls_for(port, starttls))
         out = d.exec_probe(probe_image, network, cmd, probe_s)
         if out == d.PROBE_TIMEOUT:
             notes.append(f"{profile}: probe timed out")

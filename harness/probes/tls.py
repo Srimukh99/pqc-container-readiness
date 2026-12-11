@@ -54,16 +54,36 @@ class TlsObservation:
     client_log: str = ""     # tail of openssl s_client output, kept as evidence
 
 
-STARTTLS_PORTS = {5432: "postgres", 3306: "mysql"}
+# Protocols openssl s_client -starttls supports, by default port; a corpus row can override (non-default ports).
+STARTTLS_PORTS = {5432: "postgres", 3306: "mysql", 25: "smtp", 587: "smtp", 143: "imap", 110: "pop3",
+                  389: "ldap", 5222: "xmpp", 21: "ftp", 119: "nntp", 4190: "sieve", 24: "lmtp"}
+# tshark dissector to hand the plaintext phase to, so STARTTLS on any port is decoded.
+STARTTLS_DISSECTOR = {"postgres": "pgsql", "mysql": "mysql", "smtp": "smtp", "imap": "imap", "pop3": "pop",
+                      "ldap": "ldap", "xmpp": "xmpp", "ftp": "ftp", "nntp": "nntp", "sieve": "managesieve",
+                      "lmtp": "smtp"}
+
+
+def starttls_for(port: int, row_override: str | None) -> str | None:
+    """STARTTLS protocol for this endpoint: the corpus row's value wins over the port map.
+    row_override is either one protocol for every non-SSH port ("smtp") or per-port ("587=smtp,3389=ldap");
+    with the per-port form, unlisted ports fall back to the port map."""
+    if row_override and "=" in row_override:
+        per = dict(kv.split("=", 1) for kv in row_override.replace(" ", "").split(",") if kv)
+        row_override = per.get(str(port))
+    if row_override:
+        if row_override not in STARTTLS_DISSECTOR:
+            raise ValueError(f"unsupported STARTTLS protocol {row_override!r}; one of {sorted(STARTTLS_DISSECTOR)}")
+        return row_override
+    return STARTTLS_PORTS.get(port)
 
 
 def probe_command(host: str, port: int, profile: str, timeout_s: int, starttls: str | None = None) -> list[str]:
     """Argv run inside the probe container: start a capture, wait until it is live, handshake, dump fields.
-    With starttls ('postgres' | 'mysql') the handshake runs inside that protocol and tshark's own
-    dissector hands off to TLS, so no port override is applied."""
+    With starttls (a key of STARTTLS_DISSECTOR) the handshake runs inside that protocol; tshark is told to
+    decode the port as that protocol, whose dissector hands off to TLS."""
     groups = PROFILES[profile]
     st = f"-starttls {starttls} " if starttls else ""
-    decode = "" if starttls else f"-d tcp.port=={port},tls "
+    decode = f"-d tcp.port=={port},{STARTTLS_DISSECTOR[starttls]} " if starttls else f"-d tcp.port=={port},tls "
     fields = " ".join(f"-e {f}" for f in TSHARK_FIELDS)
     script = (
         f"dumpcap -i eth0 -f 'tcp port {port}' -w /tmp/c.pcap -q 2>/tmp/d.err & TP=$!; "

@@ -123,7 +123,8 @@ def main() -> None:
                         prediction={k: {"label": v[0], "reason": v[1]} for k, v in pred.items()})
             slow = row["software"] in SLOW_START or cond == "C1-runtime"
             recs = run_image(image, platform=platform, condition=cond, probe_image=a.probe_image,
-                             extra_run_args=run_args, start_timeout_s=120 if slow else 45)
+                             extra_run_args=run_args, start_timeout_s=120 if slow else 45,
+                             starttls=(row.get("starttls") or None))
             lines = [{**json.loads(r.to_json()), **meta} for r in recs]
         except Exception as e:  # record and continue; never stop the batch for one image
             lines = [{"image": image, "condition": cond, "status": "error", "port": 0, "protocol": "unknown",

@@ -45,9 +45,23 @@ def exposed_ports(image: str) -> list[int]:
     return sorted(int(p.split("/")[0]) for p in ports if p.endswith("/tcp"))
 
 
+_FORBIDDEN_FLAGS = ("-p", "--publish", "-P", "--publish-all", "--network", "--net", "--privileged", "--add-host")
+
+
+def guard_run_args(args: list[str]) -> None:
+    """Lab isolation (loop 3 safety boundary): a target may never publish ports, join another network, run
+    privileged, or be given extra host routes. Only the docker-flag part (before '--') is checked."""
+    flags = args[: args.index("--")] if "--" in args else list(args)
+    for a in flags:
+        name = a.split("=", 1)[0]
+        if name in _FORBIDDEN_FLAGS or (a.startswith("-p") and not a.startswith("--") and len(a) > 2 and a[2].isdigit()):
+            raise ValueError(f"run argument {a!r} is not allowed: targets run only on the internal lab network")
+
+
 def run_target(image: str, platform: str, network: str, extra_args: list[str]) -> str:
     """Start the target detached with no published ports. extra_args: run flags, then '--', then the command."""
     # extra_args = docker run flags, optionally followed by '--' and a command override
+    guard_run_args(extra_args)
     flags, cmd = (extra_args[: extra_args.index("--")], extra_args[extra_args.index("--") + 1:]) \
         if "--" in extra_args else (list(extra_args), [])
     return _docker(
