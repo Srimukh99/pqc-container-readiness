@@ -15,7 +15,7 @@ from pathlib import Path
 from harness import docker_ops as d
 from harness.probes import ssh, tls
 from harness.record import (EndpointRecord, ERROR, EXITED, NO_LISTENER, NO_TLS, NO_TLS13, OK, TIMEOUT,
-                            classify_pq_by_default, effective_timeouts)
+                            classify_cnsa, classify_pq_by_default, effective_timeouts)
 
 SWEEP_PORTS = [22, 443, 2222, 5432, 3306, 6379, 5671, 8200, 8443, 8444, 8883, 9093, 9200, 9443]
 DEFAULT_PROBE_IMAGE = "pqcr-probe:latest"
@@ -87,6 +87,7 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
         for port, banner in sorted(found.items()):
             rec = (_probe_ssh if banner.startswith("SSH-") else _probe_tls)(probe_image, network, port, probe_s, base)
             rec.pq_by_default = classify_pq_by_default(rec)
+            rec.cnsa = classify_cnsa(rec)
             records.append(rec)
         return records
     except d.DockerError as e:

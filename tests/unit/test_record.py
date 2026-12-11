@@ -61,3 +61,42 @@ def test_run_target_splits_flags_and_command(monkeypatch):
     docker_ops.run_target("img", "linux/arm64", "net", ["-e", "A=1"])
     args = seen["args"]
     assert args[args.index("img") - 2:args.index("img")] == ("-e", "A=1") and args[-1] == "img"
+
+
+# --- loop 3: CNSA 2.0 key-establishment labels (P4 = ML-KEM-1024 only, P5 = SecP384r1MLKEM1024 only) ---
+from harness.probes.tls import CNSA_GROUP, PROFILES  # noqa: E402
+from harness.record import classify_cnsa  # noqa: E402
+
+
+def obs_full(selected=None, hrr=False, hrr_group=None, alert=None):
+    return TlsObservation(selected, hrr, hrr_group, alert, True)
+
+
+def test_profiles_include_cnsa_probes_and_keep_p1():
+    assert PROFILES["P1"] == "*X25519MLKEM768:*X25519"
+    assert PROFILES["P4"] == "*MLKEM1024" and PROFILES["P5"] == "*SecP384r1MLKEM1024" and CNSA_GROUP == 0x0202
+
+
+def test_cnsa_label_requires_mlkem1024_selected():
+    assert classify_cnsa(rec(tls={"P4": obs_full(selected=0x0202)})) == "cnsa_kem"
+    assert classify_cnsa(rec(tls={"P4": obs_full(hrr=True, hrr_group=0x001D, selected=0x001D)})) == "no"
+
+
+def test_cnsa_hybrid_when_only_p5_succeeds():
+    assert classify_cnsa(rec(tls={"P4": obs_full(alert=40), "P5": obs_full(selected=0x11ED)})) == "cnsa_hybrid"
+
+
+def test_cnsa_no_and_unknown():
+    assert classify_cnsa(rec(tls={"P4": obs_full(alert=40), "P5": obs_full(alert=40)})) == "no"
+    assert classify_cnsa(rec(status="timeout")) is None and classify_cnsa(rec(protocol="ssh")) is None
+    assert classify_cnsa(rec(tls={"P1": obs_full(selected=0x11EC)})) is None   # loop 1/2 records: no P4/P5
+
+
+def test_headline_label_unchanged_by_new_profiles():
+    r = rec(tls={"P1": obs_full(selected=0x11EC), "P4": obs_full(alert=40), "P5": obs_full(alert=40)})
+    assert classify_pq_by_default(r) is True
+
+
+def test_record_roundtrip_keeps_cnsa_field():
+    r = rec(tls={"P4": obs_full(selected=0x0202)}, cnsa="cnsa_kem")
+    assert EndpointRecord.from_json(r.to_json()).cnsa == "cnsa_kem"

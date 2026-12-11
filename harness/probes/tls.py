@@ -10,9 +10,15 @@ PROFILES: dict[str, str] = {
     "P1": "*X25519MLKEM768:*X25519",  # PQ-first: both key shares (what modern stock clients send)
     "P2": "X25519:X25519MLKEM768",    # offers the hybrid, key share for X25519 only -> tests HRR upgrade
     "P3": "X25519:secp256r1",         # classical control
+    # Loop 3: CNSA 2.0 key establishment (ML-KEM-1024, draft-becker-cnsa2-tls-profile). Capability only.
+    "P4": "*MLKEM1024",               # pure ML-KEM-1024 (0x0202): what a CNSA 2.0 client offers
+    "P5": "*SecP384r1MLKEM1024",      # hybrid with ML-KEM-1024 (0x11ED)
 }
 
 HYBRID_GROUPS = {0x11EC, 0x11EB, 0x11ED}  # X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
+MLKEM_GROUPS = {0x0200, 0x0201, 0x0202}   # pure MLKEM512, MLKEM768, MLKEM1024
+CNSA_GROUP = 0x0202                        # MLKEM1024
+CNSA_HYBRID_GROUP = 0x11ED                 # SecP384r1MLKEM1024
 
 # RFC 8446 section 4.1.3: a HelloRetryRequest is a ServerHello with this fixed random.
 HRR_RANDOM = "cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c"

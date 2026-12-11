@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass, field
 
 from harness.probes.ssh import PQ_SSH_KEX, SshAudit
-from harness.probes.tls import HYBRID_GROUPS, TlsObservation
+from harness.probes.tls import CNSA_GROUP, CNSA_HYBRID_GROUP, HYBRID_GROUPS, TlsObservation
 
 AMD64_TIMEOUT_FACTOR = 3
 
@@ -28,6 +28,7 @@ class EndpointRecord:
     ssh_kex: str | None = None
     ssh_audit: SshAudit | None = None
     pq_by_default: bool | None = None
+    cnsa: str | None = None  # loop 3: "cnsa_kem" | "cnsa_hybrid" | "no" | None (see classify_cnsa)
     probe_image: str = ""    # tag@image-id of the probe toolchain
     started_at: str = ""
     harness_sha: str = ""
@@ -59,6 +60,22 @@ def classify_pq_by_default(rec: EndpointRecord) -> bool | None:
     if rec.protocol == "ssh":
         return rec.ssh_kex in PQ_SSH_KEX if rec.ssh_kex else None
     return None
+
+
+def classify_cnsa(rec: EndpointRecord) -> str | None:
+    """Loop 3 CNSA 2.0 key-establishment capability. Only a ServerHello that selects the probed group counts;
+    a fallback after HelloRetryRequest to a classical group is "no". None when not TLS, not OK, or no P4/P5 run."""
+    if rec.status != OK or rec.protocol != "tls":
+        return None
+    t = rec.tls or {}
+    p4, p5 = t.get("P4"), t.get("P5")
+    if p4 is None and p5 is None:
+        return None
+    if p4 is not None and p4.selected_group == CNSA_GROUP:
+        return "cnsa_kem"
+    if p5 is not None and p5.selected_group == CNSA_HYBRID_GROUP:
+        return "cnsa_hybrid"
+    return "no"
 
 
 def effective_timeouts(platform: str, start_s: int, probe_s: int) -> tuple[int, int]:
