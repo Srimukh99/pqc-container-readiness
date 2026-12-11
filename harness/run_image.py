@@ -51,10 +51,18 @@ def parse_discovery(text: str) -> dict[int, str]:
     return found
 
 
+def discovery_ports(exposed: list[int], starttls: str | None) -> list[int]:
+    """Ports to sweep: EXPOSEd ports, the standard sweep, and any port named in a per-port STARTTLS override."""
+    extra = set()
+    if starttls and "=" in starttls:
+        extra = {int(kv.split("=", 1)[0]) for kv in starttls.replace(" ", "").split(",") if "=" in kv}
+    return sorted(set(exposed) | set(SWEEP_PORTS) | extra)
+
+
 def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0",
               probe_image: str = DEFAULT_PROBE_IMAGE, start_timeout_s: int = 30, probe_timeout_s: int = 10,
               extra_run_args: list[str] | None = None, prune: bool = False,
-              starttls: str | None = None) -> list[EndpointRecord]:
+              starttls: str | None = None, mount_root=None) -> list[EndpointRecord]:
     start_s, probe_s = effective_timeouts(platform, start_timeout_s, probe_timeout_s)
     network = f"pqcr-{uuid.uuid4().hex[:8]}"
     probe_id = d.image_identity(probe_image)[1]  # raises if the probe image is missing: never measure blind
@@ -65,9 +73,9 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
     try:
         d.pull_if_missing(image, platform)
         base["digest"], base["image_id"] = d.image_identity(image)
-        ports = sorted(set(d.exposed_ports(image)) | set(SWEEP_PORTS))
+        ports = discovery_ports(d.exposed_ports(image), starttls)
         d.create_network(network)
-        cid = d.run_target(image, platform, network, extra_run_args or [])
+        cid = d.run_target(image, platform, network, extra_run_args or [], mount_root)
 
         found: dict[int, str] = {}
         deadline = time.monotonic() + start_s

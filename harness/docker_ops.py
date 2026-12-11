@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import os
 import subprocess
 import uuid
 
@@ -45,23 +47,68 @@ def exposed_ports(image: str) -> list[int]:
     return sorted(int(p.split("/")[0]) for p in ports if p.endswith("/tcp"))
 
 
-_FORBIDDEN_FLAGS = ("-p", "--publish", "-P", "--publish-all", "--network", "--net", "--privileged", "--add-host")
+# Lab isolation (loop 3 safety boundary). ALLOW-LIST: any docker-run flag not listed here is refused.
+_VALUE_FLAGS = {"-e", "--env", "--env-file", "-v", "--volume", "--mount", "--tmpfs", "-u", "--user", "-w", "--workdir",
+                "--entrypoint", "--hostname", "--shm-size", "--ulimit", "--memory", "--memory-swap", "--pids-limit",
+                "--cap-add", "--cpus"}
+_SAFE_CAPS = {"IPC_LOCK", "NET_BIND_SERVICE", "CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER", "KILL", "SETPCAP",
+              "SYS_CHROOT", "SYS_RESOURCE", "AUDIT_WRITE", "FSETID"}
 
 
-def guard_run_args(args: list[str]) -> None:
-    """Lab isolation (loop 3 safety boundary): a target may never publish ports, join another network, run
-    privileged, or be given extra host routes. Only the docker-flag part (before '--') is checked."""
+def _check_mount_source(src: str, mount_root: Path | None) -> None:
+    if not src.startswith("/"):            # named volume (no host path)
+        if "/" in src or "\\" in src or src.startswith("."):
+            raise ValueError(f"mount source {src!r} must be a named volume or a path under the lab's certs folder")
+        return
+    if mount_root is None:
+        raise ValueError(f"host mount {src!r} refused: no lab mount root configured")
+    p = Path(os.path.normpath(src))
+    root = Path(os.path.normpath(str(mount_root)))
+    if p != root and root not in p.parents:
+        raise ValueError(f"host mount {src!r} refused: only files under {root} may be mounted")
+    if "docker.sock" in src:
+        raise ValueError("mounting the Docker socket is never allowed")
+
+
+def guard_run_args(args: list[str], mount_root: Path | None = None) -> None:
+    """Lab isolation: allow only the docker-run flags in _VALUE_FLAGS (with checks), each taking one value;
+    everything before '--' must parse as such flags. Refuses published ports, host namespaces, extra networks,
+    privileged mode, devices, unsafe capabilities, the Docker socket and host mounts outside the certs folder."""
     flags = args[: args.index("--")] if "--" in args else list(args)
-    for a in flags:
-        name = a.split("=", 1)[0]
-        if name in _FORBIDDEN_FLAGS or (a.startswith("-p") and not a.startswith("--") and len(a) > 2 and a[2].isdigit()):
-            raise ValueError(f"run argument {a!r} is not allowed: targets run only on the internal lab network")
+    i = 0
+    while i < len(flags):
+        tok = flags[i]
+        name, eq, val = tok.partition("=")
+        if name not in _VALUE_FLAGS or not name.startswith("-"):
+            raise ValueError(f"run argument {tok!r} is not allowed: targets run only on the internal lab network")
+        if not eq:
+            if i + 1 >= len(flags):
+                raise ValueError(f"run argument {tok!r} needs a value")
+            val = flags[i + 1]
+            i += 1
+        if val.startswith("-") and name not in ("-e", "--env"):
+            raise ValueError(f"run argument {name} has a flag-like value {val!r}")
+        if name in ("-v", "--volume"):
+            _check_mount_source(val.split(":", 1)[0], mount_root)
+        elif name == "--mount":
+            kv = dict(x.split("=", 1) for x in val.split(",") if "=" in x)
+            if kv.get("type", "volume") == "bind":
+                _check_mount_source(kv.get("src") or kv.get("source") or "", mount_root)
+            elif "docker.sock" in val:
+                raise ValueError("mounting the Docker socket is never allowed")
+        elif name == "--cap-add" and val.upper() not in _SAFE_CAPS:
+            raise ValueError(f"capability {val!r} is not allowed in the lab")
+        i += 1
+    if "--" in args:
+        idx = args.index("--")
+        if idx > 0 and args[idx - 1] in _VALUE_FLAGS and "=" not in args[idx - 1]:
+            raise ValueError("a value-taking flag cannot consume the '--' separator")
 
 
-def run_target(image: str, platform: str, network: str, extra_args: list[str]) -> str:
+def run_target(image: str, platform: str, network: str, extra_args: list[str], mount_root: Path | None = None) -> str:
     """Start the target detached with no published ports. extra_args: run flags, then '--', then the command."""
     # extra_args = docker run flags, optionally followed by '--' and a command override
-    guard_run_args(extra_args)
+    guard_run_args(extra_args, mount_root)
     flags, cmd = (extra_args[: extra_args.index("--")], extra_args[extra_args.index("--") + 1:]) \
         if "--" in extra_args else (list(extra_args), [])
     return _docker(
