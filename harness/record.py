@@ -75,7 +75,8 @@ def classify_cnsa(rec: EndpointRecord) -> str | None:
         return "cnsa_kem"
     if p5 is not None and p5.selected_group == CNSA_HYBRID_GROUP:
         return "cnsa_hybrid"
-    return "no"
+    answered = [p for p in (p4, p5) if p is not None and p.is_tls and p.capture_ok]
+    return "no" if answered else None   # no server answer to P4/P5 (timeout, client refused group): unknown
 
 
 def effective_timeouts(platform: str, start_s: int, probe_s: int) -> tuple[int, int]:

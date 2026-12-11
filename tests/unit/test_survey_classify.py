@@ -51,12 +51,12 @@ def test_history_dates_on_fixture_repo(tmp_path):
 
 
 def _review(path, rows):
-    cols = ["product", "lang", "path", "line", "text", "verdict", "lists", "hybrid", "notes"]
+    cols = ["product", "lang", "path", "line", "text", "verdict", "lists", "hybrid", "notes", "ref_used"]
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in rows:
-            w.writerow({c: r.get(c, "") for c in cols})
+            w.writerow({c: r.get(c, "v1" if c == "ref_used" else "") for c in cols})
 
 
 def test_finalize_refuses_unreviewed_rows(tmp_path):
@@ -76,6 +76,6 @@ def test_finalize_writes_classes_and_predictions(tmp_path):
     finalize(tmp_path / "review.csv", ["postgres", "rethinkdb", "caddy", "nats", "nginx"], tmp_path)
     classes = {r["product"]: r["class"] for r in csv.DictReader(open(tmp_path / "classes.csv"))}
     assert classes == {"postgres": "own_no_hybrid", "rethinkdb": "own_no_x25519", "caddy": "own_hybrid_first",
-                       "nats": "configurable_only", "nginx": "defers"}
+                       "nats": "configurable_only", "nginx": "not_scanned"}
     pred = json.loads((tmp_path / "predictions-survey.json").read_text())
     assert pred["postgres"] is False and pred["caddy"] is True and pred["nginx"] is None

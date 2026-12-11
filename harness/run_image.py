@@ -17,7 +17,8 @@ from harness.probes import ssh, tls
 from harness.record import (EndpointRecord, ERROR, EXITED, NO_LISTENER, NO_TLS, NO_TLS13, OK, TIMEOUT,
                             classify_cnsa, classify_pq_by_default, effective_timeouts)
 
-SWEEP_PORTS = [22, 443, 2222, 5432, 3306, 6379, 5671, 8200, 8443, 8444, 8883, 9093, 9200, 9443]
+SWEEP_PORTS = [22, 443, 2222, 5432, 3306, 6379, 5671, 8200, 8443, 8444, 8883, 9093, 9200, 9443,
+               25, 587, 465, 143, 993, 110, 995, 389, 636, 5222, 853]  # loop 3: mail, LDAP, XMPP, DoT
 DEFAULT_PROBE_IMAGE = "pqcr-probe:latest"
 REPO = Path(__file__).resolve().parent.parent
 
@@ -118,7 +119,8 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
         obs[profile] = tls.parse_capture("" if out == d.PROBE_TIMEOUT else out, port)
         if not obs[profile].capture_ok:
             notes.append(f"{profile}: capture did not start")
-    if any(not o.capture_ok for o in obs.values()):
+    core = {k: o for k, o in obs.items() if k in ("P1", "P2", "P3")}   # the headline profiles
+    if any(not o.capture_ok for o in core.values()):
         return EndpointRecord(port=port, protocol="unknown", status=ERROR, tls=obs, notes=notes, **base)
     if not any(o.is_tls for o in obs.values()):
         return EndpointRecord(port=port, protocol="unknown", status=NO_TLS, notes=notes, **base)

@@ -93,11 +93,14 @@ def build_candidates(entries: list[SourceEntry], aliases: dict[str, str], rules:
     for c in by.values():
         if c.product in rules.exclude:
             c.decision, c.reason = "exclude", rules.exclude[c.product]
+        elif UBI_BASE.match(c.product):
+            c.decision, c.reason = "exclude", "OS/base image"
     return sorted(by.values(), key=lambda c: (-(c.max_pulls or 0), c.product))
 
 
-COLUMNS = ["product", "images", "sources", "max_pulls", "protocol_family", "decision", "reason",
+COLUMNS = ["product", "images", "sources", "memberships", "max_pulls", "protocol_family", "decision", "reason",
            "condition", "run_args", "starttls"]
+UBI_BASE = re.compile(r"^ubi\d*(-minimal|-micro|-init)?$")
 
 
 def write_candidates(cands: list[Candidate], out: Path) -> None:
@@ -107,6 +110,7 @@ def write_candidates(cands: list[Candidate], out: Path) -> None:
         for c in cands:
             w.writerow({"product": c.product, "images": "|".join(c.images),
                         "sources": "|".join(c.image_sources if c.images else c.sources),
+                        "memberships": "|".join(c.sources),
                         "max_pulls": c.max_pulls or "", "protocol_family": c.protocol_family,
                         "decision": c.decision, "reason": c.reason, "condition": "", "run_args": "", "starttls": ""})
 
@@ -115,19 +119,26 @@ def freeze(decided_csv: Path, out_csv: Path) -> str:
     """Refuse undecided rows; write included images as run rows; return the SHA-256 of the written file."""
     with open(decided_csv, newline="") as f:
         rows = list(csv.DictReader(f))
-    blank = [r["product"] for r in rows if (r.get("decision") or "").strip() not in ("include", "exclude")]
+    for r in rows:
+        r["decision"] = (r.get("decision") or "").strip()
+    blank = [r["product"] for r in rows if r["decision"] not in ("include", "exclude")]
     if blank:
         raise ValueError(f"undecided rows: {blank[:10]}{'…' if len(blank) > 10 else ''}")
+    noimg = [r["product"] for r in rows if r["decision"] == "include" and not (r.get("images") or "").strip()]
+    if noimg:
+        raise ValueError(f"included products with no images (add an image or exclude): {noimg}")
     out = []
     for r in rows:
         if r["decision"] != "include":
             continue
         imgs = [i for i in r["images"].split("|") if i]
         srcs = r["sources"].split("|")
+        if len(srcs) != len(imgs):
+            raise ValueError(f"{r['product']}: sources must list one stratum per image")
         for i, img in enumerate(imgs):
             out.append({"image": img, "stratum": srcs[i] if i < len(srcs) else srcs[-1], "software": r["product"],
                         "condition": r.get("condition") or "C0", "run_args": r.get("run_args") or "",
-                        "notes": f"loop 3; family={r['protocol_family']}",
+                        "notes": f"loop 3; family={r['protocol_family']}; memberships={r.get('memberships', '')}",
                         "starttls": r.get("starttls") or ""})
     with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["image", "stratum", "software", "condition", "run_args", "notes", "starttls"])

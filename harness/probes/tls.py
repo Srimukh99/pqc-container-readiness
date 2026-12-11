@@ -63,13 +63,28 @@ STARTTLS_DISSECTOR = {"postgres": "pgsql", "mysql": "mysql", "smtp": "smtp", "im
                       "lmtp": "smtp"}
 
 
+IMPLICIT_TLS_PORTS = {443, 465, 636, 853, 993, 995, 5671, 6697, 8443, 8883, 9093, 9443}
+
+
 def starttls_for(port: int, row_override: str | None) -> str | None:
     """STARTTLS protocol for this endpoint: the corpus row's value wins over the port map.
-    row_override is either one protocol for every non-SSH port ("smtp") or per-port ("587=smtp,3389=ldap");
-    with the per-port form, unlisted ports fall back to the port map."""
+    row_override is per-port ("587=smtp,3389=ldap,5432=none") or a single protocol. A single value applies only
+    to ports that are neither in the port map nor implicit-TLS ports, so it cannot hijack 993 or 143 on a mail
+    image. 'none' disables STARTTLS for that port."""
     if row_override and "=" in row_override:
         per = dict(kv.split("=", 1) for kv in row_override.replace(" ", "").split(",") if kv)
-        row_override = per.get(str(port))
+        if str(port) in per:
+            v = per[str(port)]
+            if v == "none":
+                return None
+            if v not in STARTTLS_DISSECTOR:
+                raise ValueError(f"unsupported STARTTLS protocol {v!r}; one of {sorted(STARTTLS_DISSECTOR)}")
+            return v
+        row_override = None
+    elif row_override and (port in STARTTLS_PORTS or port in IMPLICIT_TLS_PORTS):
+        if row_override not in STARTTLS_DISSECTOR:
+            raise ValueError(f"unsupported STARTTLS protocol {row_override!r}; one of {sorted(STARTTLS_DISSECTOR)}")
+        row_override = None
     if row_override:
         if row_override not in STARTTLS_DISSECTOR:
             raise ValueError(f"unsupported STARTTLS protocol {row_override!r}; one of {sorted(STARTTLS_DISSECTOR)}")

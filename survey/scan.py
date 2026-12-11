@@ -8,11 +8,12 @@ from pathlib import Path
 
 from survey.patterns import PATTERNS, SSH_LANGS, language_of
 
-EXCLUDE_DIR = re.compile(r"(^|/)(test|tests|testing|testdata|spec|specs|vendor|third_party|thirdparty|3rdparty|deps|"
-                         r"external|extern|docs?|examples?|samples?|node_modules|fixtures?|benchmarks?|mocks?|"
-                         r"\.git)(/|$)", re.I)
-EXCLUDE_FILE = re.compile(r"(_test\.go|Test[A-Za-z0-9]*\.java|Tests?\.kt|\.test\.[jt]s|\.spec\.[jt]s|_test\.py|"
-                          r"test_[^/]*\.py|_tests?\.rs|_SUITE\.erl)$")
+# Recall over precision: deps/, external/, spec/ hold real server code in some projects (RabbitMQ keeps its
+# broker in deps/rabbit), so only unambiguous test, vendored and doc trees are excluded; reviewers mark the rest.
+EXCLUDE_DIR = re.compile(r"(^|/)(test|tests|testing|testdata|vendor|third_party|thirdparty|3rdparty|docs?|examples?|"
+                         r"samples?|node_modules|fixtures?|benchmarks?|mocks?|\.git)(/|$)", re.I)
+EXCLUDE_FILE = re.compile(r"(_test\.go|[A-Za-z0-9]Tests?\.java|[A-Za-z0-9]IT\.java|Tests?\.kt|\.test\.[jt]s|"
+                          r"\.spec\.[jt]s|_test\.py|(^|/)test_[^/]*\.py|_tests?\.rs|_SUITE\.erl)$")
 MAX_BYTES = 2_000_000
 
 

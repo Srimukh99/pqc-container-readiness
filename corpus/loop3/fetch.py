@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import subprocess
 import sys
 import time
@@ -93,7 +94,9 @@ def parse_redhat_catalog(payload: dict) -> list[SourceEntry]:
     for r in payload.get("data", []):
         reg, repo = r.get("registry", ""), r.get("repository", "")
         if reg == "registry.access.redhat.com" and repo.startswith("ubi"):
-            out.append(SourceEntry("S5", repo.split("/")[-1], f"{reg}/{repo}:latest"))
+            # ubi9/nginx-124 -> product nginx (strip the RHEL stream version so it merges with upstream)
+            name = re.sub(r"-\d+$", "", repo.split("/")[-1]) if "/" in repo else repo
+            out.append(SourceEntry("S5", name, f"{reg}/{repo}:latest"))
     return out
 
 
@@ -163,6 +166,26 @@ def _git_file(repo: str, path: str, dest: Path) -> str:
                           capture_output=True, text=True, check=True).stdout
 
 
+def _redhat_all(page_size: int = 500, max_pages: int = 20) -> list[SourceEntry]:
+    """All pages of the Red Hat catalogue for the public registry; fails loudly if the total is not reached."""
+    out, total, page = [], None, 0
+    while page < max_pages:
+        payload = _get_json("https://catalog.redhat.com/api/containers/v1/repositories?filter=registry=="
+                            f"registry.access.redhat.com&page_size={page_size}&page={page}")
+        total = payload.get("total", total)
+        data = payload.get("data", [])
+        if not data:
+            break
+        out.extend(parse_redhat_catalog({"data": data}))
+        page += 1
+        if total is not None and page * page_size >= total:
+            break
+        time.sleep(1.0)
+    if total is not None and page * page_size < total:
+        raise RuntimeError(f"Red Hat catalogue truncated: {page * page_size} of {total}")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=Path("corpus/loop3/sources"))
@@ -185,9 +208,7 @@ def main() -> None:
             "https://hub.docker.com/v2/repositories/bitnamisecure/?page_size=100", 3)
             for e in parse_docker_namespace(p, "S3S", "bitnamisecure")],
         "S4": lambda: parse_chainguard(_git_ls("chainguard-images/images", "images", a.cache / "chainguard")),
-        "S5": lambda: parse_redhat_catalog(_get_json(
-            "https://catalog.redhat.com/api/containers/v1/repositories?page_size=500"
-            "&filter=registry==registry.access.redhat.com")),
+        "S5": lambda: _redhat_all(),
         "S6": lambda: parse_cncf_landscape(_git_file("cncf/landscape", "landscape.yml", a.cache / "landscape")),
         "S8": lambda: load_user_supplied(a.s8) if a.s8 else [],
     }
