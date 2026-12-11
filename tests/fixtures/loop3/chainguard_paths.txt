@@ -1,0 +1,3 @@
+images/postgres
+images/nginx
+images/curl

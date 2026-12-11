@@ -1,0 +1,4 @@
+{"count": 3, "next": null, "results": [
+ {"name": "postgres", "namespace": "library", "pull_count": 10000000000, "description": "The PostgreSQL object-relational database system"},
+ {"name": "alpine", "namespace": "library", "pull_count": 9000000000, "description": "A minimal Docker image"},
+ {"name": "nginx", "namespace": "library", "pull_count": 12000000000, "description": "Official build of Nginx."}]}

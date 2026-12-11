@@ -1,0 +1,27 @@
+landscape:
+  - category:
+    name: Orchestration
+    subcategories:
+      - subcategory:
+        name: Coordination
+        items:
+          - item:
+            name: etcd
+            project: graduated
+            homepage_url: https://etcd.io
+            repo_url: https://github.com/etcd-io/etcd
+          - item:
+            name: sandbox-project
+            project: sandbox
+            homepage_url: https://example.org
+          - item:
+            name: NATS
+            project: incubating
+            homepage_url: https://nats.io
+            repo_url: https://github.com/nats-io/nats-server
+      - subcategory:
+        name: Empty
+        items:
+  - category:
+    name: Nothing
+    subcategories:

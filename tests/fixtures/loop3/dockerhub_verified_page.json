@@ -1,0 +1,3 @@
+{"total": 2, "results": [
+ {"id": "bitnami/redis", "name": "redis", "publisher": {"name": "VMware"}, "pull_count": "1B+", "short_description": "Redis"},
+ {"slug": "grafana/grafana", "name": "grafana", "pull_count": "500M+"}]}

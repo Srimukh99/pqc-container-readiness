@@ -1,0 +1,4 @@
+{"data": [
+ {"registry": "registry.access.redhat.com", "repository": "ubi9/nginx-124"},
+ {"registry": "registry.redhat.io", "repository": "rhel9/postgresql-16"},
+ {"registry": "registry.access.redhat.com", "repository": "ubi9/postgresql-16"}]}

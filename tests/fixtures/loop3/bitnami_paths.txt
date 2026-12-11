@@ -1,0 +1,3 @@
+bitnami/postgresql
+bitnami/redis
+bitnami/README.md
