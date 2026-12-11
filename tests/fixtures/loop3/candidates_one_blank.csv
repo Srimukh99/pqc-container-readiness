@@ -1,0 +1,3 @@
+product,images,sources,max_pulls,protocol_family,decision,reason,condition,run_args,starttls
+postgres,postgres:latest|bitnamilegacy/postgresql:latest,S1|S3L,10000000000,database,include,,C2-minimal-config,,
+nginx,nginx:latest,S1,12000000000,web,,,,,

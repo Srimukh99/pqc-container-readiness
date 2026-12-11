@@ -1,0 +1,18 @@
+# product name map: name as published -> canonical product
+postgresql: postgres
+postgresql-repmgr: postgres
+mongodb: mongo
+mongodb-sharded: mongo
+mariadb-galera: mariadb
+mysql-server: mysql
+redis-cluster: redis
+valkey-cluster: valkey
+rabbitmq-cluster-operator: rabbitmq-operator
+nginx-ingress-controller: ingress-nginx
+apache: httpd
+apache2: httpd
+eclipse-mosquitto: mosquitto
+elasticsearch-oss: elasticsearch
+opensearch-dashboards: opensearch-dashboards
+bind: bind9
+nats-server: nats
