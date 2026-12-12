@@ -59,3 +59,33 @@ def test_freeze_writes_run_rows_and_returns_sha(tmp_path):
     rows = list(csv.DictReader(open(tmp_path / "c4.csv")))
     assert len(sha) == 64 and [r["image"] for r in rows] == ["postgres:latest", "bitnamilegacy/postgresql:latest"]
     assert rows[1]["stratum"] == "S3L" and rows[0]["software"] == "postgres" and rows[0]["condition"] == "C2-minimal-config"
+
+
+def test_mirrored_and_variant_names_collapse_to_upstream_product():
+    from corpus.loop3.build import canonical_product
+    assert canonical_product("mirrored-library-nginx") == "nginx"
+    assert canonical_product("mirrored-coredns-coredns") == "coredns"
+    assert canonical_product("coredns-coredns") == "coredns"
+    assert canonical_product("nginx-unprivileged") == "nginx"
+    assert canonical_product("grafana-oss") == "grafana"
+    assert canonical_product("redis") == "redis"
+
+
+def test_monitoring_servers_are_a_family():
+    assert protocol_family("postgres-exporter") == "monitoring" or protocol_family("postgres-exporter") == "database"
+    assert protocol_family("node-exporter") == "monitoring" and protocol_family("loki") == "monitoring"
+    assert protocol_family("alertmanager") == "monitoring" and protocol_family("pushgateway") == "monitoring"
+
+
+def test_rule_decide_includes_server_families_and_records_reasons():
+    from corpus.loop3.build import Candidate, rule_decide
+    c = [Candidate("nginx", ["nginx:latest"], ["S1"], ["S1"], protocol_family="web"),
+         Candidate("todo-app", ["x/todo-app:latest"], ["S2"], ["S2"], protocol_family="other"),
+         Candidate("alpine", ["alpine:latest"], ["S1"], ["S1"], decision="exclude", reason="OS/base image"),
+         Candidate("etcd", [], ["S6"], [], protocol_family="database")]
+    rule_decide(c)
+    d = {x.product: (x.decision, x.reason) for x in c}
+    assert d["nginx"] == ("include", "server-family keyword rule (web)")
+    assert d["todo-app"][0] == "exclude" and "keyword" in d["todo-app"][1]
+    assert d["alpine"] == ("exclude", "OS/base image")
+    assert d["etcd"][0] == "exclude" and "no public image" in d["etcd"][1]

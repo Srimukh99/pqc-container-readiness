@@ -30,6 +30,8 @@ FAMILY_KEYWORDS = {
     "directory": ["openldap", "389-ds", "ldap", "keycloak", "dex", "authelia"],
     "dns": ["unbound", "knot", "bind9", "coredns", "powerdns", "dnsmasq"],
     "vpn": ["strongswan", "libreswan", "openvpn", "wireguard", "headscale"],
+    "monitoring": ["exporter", "alertmanager", "pushgateway", "prometheus", "loki", "tempo", "jaeger", "otel",
+                   "opentelemetry", "zabbix", "thanos", "mimir", "victoriametrics", "telegraf", "fluent", "vector"],
     "web": ["nginx", "httpd", "haproxy", "traefik", "envoy", "caddy", "tomcat", "jetty", "lighttpd", "varnish",
             "openresty", "kong", "apisix", "ingress", "istio", "linkerd", "wildfly", "tomee", "undertow", "registry",
             "harbor", "vault", "consul", "grafana", "prometheus", "jenkins", "gitea", "gitlab", "nextcloud", "wordpress"],
@@ -69,6 +71,23 @@ def load_rules(path: Path) -> Rules:
     return Rules(exclude, s7)
 
 
+_VARIANT_SUFFIX = re.compile(r"-(unprivileged|oss|ce|community|server|alpine|slim|debian|ubi\d*|rhel\d*)$")
+
+
+def canonical_product(name: str) -> str:
+    """Collapse registry-mirror and packaging variants onto the upstream product name
+    (mirrored-library-nginx, nginx-unprivileged -> nginx; coredns-coredns -> coredns)."""
+    n = name.lower()
+    n = re.sub(r"^mirrored-(library-)?", "", n)
+    parts = n.split("-")
+    if len(parts) % 2 == 0 and parts[: len(parts) // 2] == parts[len(parts) // 2:]:
+        n = "-".join(parts[: len(parts) // 2])          # coredns-coredns -> coredns
+    prev = None
+    while prev != n:
+        prev, n = n, _VARIANT_SUFFIX.sub("", n)
+    return n
+
+
 def protocol_family(product: str) -> str:
     p = product.lower()
     for fam, kws in FAMILY_KEYWORDS.items():
@@ -81,7 +100,8 @@ def build_candidates(entries: list[SourceEntry], aliases: dict[str, str], rules:
     by: dict[str, Candidate] = {}
     s7fam = dict(rules.s7)
     for e in entries:
-        prod = aliases.get(e.name.lower(), e.name.lower())
+        base = canonical_product(e.name)
+        prod = aliases.get(e.name.lower()) or aliases.get(base, base)
         c = by.setdefault(prod, Candidate(prod, protocol_family=s7fam.get(prod) or protocol_family(prod)))
         if e.source not in c.sources:
             c.sources.append(e.source)
@@ -96,6 +116,21 @@ def build_candidates(entries: list[SourceEntry], aliases: dict[str, str], rules:
         elif UBI_BASE.match(c.product):
             c.decision, c.reason = "exclude", "OS/base image"
     return sorted(by.values(), key=lambda c: (-(c.max_pulls or 0), c.product))
+
+
+def rule_decide(cands: list[Candidate]) -> None:
+    """Pre-registered first pass (RULES.md 'Inclusion rule'): include a product whose name matches a server-family
+    keyword and that has at least one public image; exclude the rest with the reason recorded. Human review may
+    only move rows with a written reason; every change shows in git history."""
+    for c in cands:
+        if c.decision:
+            continue
+        if c.protocol_family == "other":
+            c.decision, c.reason = "exclude", "not matched by the server-family keyword rule"
+        elif not c.images:
+            c.decision, c.reason = "exclude", "no public image in any source"
+        else:
+            c.decision, c.reason = "include", f"server-family keyword rule ({c.protocol_family})"
 
 
 COLUMNS = ["product", "images", "sources", "memberships", "max_pulls", "protocol_family", "decision", "reason",
@@ -162,6 +197,7 @@ def main() -> None:
     c = sub.add_parser("candidates")
     c.add_argument("--sources", type=Path, default=Path("corpus/loop3/sources"))
     c.add_argument("--out", type=Path, default=Path("corpus/loop3/candidates.csv"))
+    c.add_argument("--rule-decide", action="store_true", help="apply the pre-registered inclusion rule")
     fz = sub.add_parser("freeze")
     fz.add_argument("decided", type=Path)
     fz.add_argument("out", type=Path)
@@ -177,9 +213,12 @@ def main() -> None:
         entries += [SourceEntry("S7", name, "") for name, _ in rules.s7]
         aliases = yaml.safe_load((here / "aliases.yaml").read_text()) or {}
         cands = build_candidates(entries, aliases, rules)
+        if a.rule_decide:
+            rule_decide(cands)
         write_candidates(cands, a.out)
-        print(f"{len(cands)} products; {sum(c.decision == 'exclude' for c in cands)} auto-excluded; "
-              f"{sum(c.decision == '' for c in cands)} for review -> {a.out}")
+        print(f"{len(cands)} products; {sum(c.decision == 'include' for c in cands)} included, "
+              f"{sum(c.decision == 'exclude' for c in cands)} excluded, "
+              f"{sum(c.decision == '' for c in cands)} undecided -> {a.out}")
     else:
         print(freeze(a.decided, a.out, a.s8_terms))
 

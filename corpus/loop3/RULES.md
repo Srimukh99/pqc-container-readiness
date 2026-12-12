@@ -78,3 +78,12 @@ Also excluded:
 A **product** (for example `postgres`) can have several **images**, one per publisher. Products are merged using `corpus/loop3/aliases.yaml`.
 
 Each product is assigned a protocol family: web, database, messaging, iot, mail, directory, dns, vpn or other.
+
+## Inclusion rule (pre-registered first pass)
+
+`python -m corpus.loop3.build candidates --rule-decide` applies these rules:
+
+- A product is **included** when its canonical name matches a server-family keyword in `build.FAMILY_KEYWORDS` (web, database, messaging, iot, mail, directory, dns, vpn, monitoring) and it has at least one public image.
+- Every other product is **excluded**, with the reason recorded.
+
+Canonical names collapse registry mirrors and packaging variants (see `build.canonical_product`). Human review may then move individual rows, but only with a written reason in the `reason` column. Every change is visible in git history before the freeze.

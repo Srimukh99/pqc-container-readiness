@@ -99,3 +99,9 @@ def test_load_raw_dir_dispatches_by_prefix(tmp_path):
     assert sorted((e.source, e.image) for e in got) == [
         ("S1", "redis:latest"), ("S3S", "bitnamisecure/redis:latest"),
         ("S8", "registry1.dso.mil/ironbank/opensource/redis/redis7:latest")]
+
+
+def test_load_raw_dir_reads_official_library_list(tmp_path):
+    from corpus.loop3.fetch import load_raw_dir
+    (tmp_path / "s1-library.txt").write_text("postgres\nnginx\n")
+    assert sorted(e.image for e in load_raw_dir(tmp_path)) == ["nginx:latest", "postgres:latest"]

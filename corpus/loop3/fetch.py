@@ -127,6 +127,9 @@ def parse_ironbank_projects(projects: list[dict]) -> list[SourceEntry]:
 def load_raw_dir(raw: Path) -> list[SourceEntry]:
     """Parse catalogue pages fetched on the Mac (fetch-loop3-lists.command), by file-name prefix."""
     out: list[SourceEntry] = []
+    lib = Path(raw) / "s1-library.txt"   # complete official list from github.com/docker-library/official-images
+    if lib.exists():
+        out += [SourceEntry("S1", n, f"{n}:latest") for n in lib.read_text().split() if n]
     for f in sorted(Path(raw).glob("*.json")):
         try:
             payload = json.loads(f.read_text())
