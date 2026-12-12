@@ -55,6 +55,8 @@ class Candidate:
     protocol_family: str = "other"
     decision: str = ""
     reason: str = ""
+    rank: int | None = None
+    wave: int | None = None
 
 
 def _fences(text: str) -> dict[str, str]:
@@ -102,11 +104,32 @@ def protocol_family(product: str) -> str:
     return "other"
 
 
+_VERSIONISH = re.compile(r"^v?\d+(\.[\dx]+)*([-_.].*)?$")
+GENERIC_NAMES = {"ui", "frontend", "backend", "web", "webapp", "app", "api", "server", "service", "worker", "proxy",
+                 "router", "agent", "operator", "controller", "db", "database", "gateway", "core", "portal", "engine",
+                 "manager", "console", "dashboard", "scheduler", "client", "admin", "auth", "infrastructure",
+                 "floating", "main", "platform", "base-app"}
+
+
+def entry_product(e: SourceEntry) -> str:
+    """Product name for one catalogue entry. A version-only leaf (boundary/0.20) takes its parent's name; a generic
+    leaf (kasten/frontend, temporalio/ui) is prefixed with its parent so unrelated vendors never merge."""
+    parts = [p for p in e.image.split(":")[0].split("/") if p] if e.image else []
+    leaf = e.name.lower()
+    parent = parts[-2].lower() if len(parts) >= 2 else ""
+    if _VERSIONISH.match(leaf) and parent:
+        return canonical_product(parent)
+    base = canonical_product(leaf)
+    if base in GENERIC_NAMES and parent and parent not in ("library", "ironbank", "registry1.dso.mil"):
+        return f"{canonical_product(parent)}-{base}"
+    return base
+
+
 def build_candidates(entries: list[SourceEntry], aliases: dict[str, str], rules: Rules) -> list[Candidate]:
     by: dict[str, Candidate] = {}
     s7fam = dict(rules.s7)
     for e in entries:
-        base = canonical_product(e.name)
+        base = entry_product(e)
         prod = aliases.get(e.name.lower()) or aliases.get(base, base)
         c = by.setdefault(prod, Candidate(prod, protocol_family=s7fam.get(prod) or protocol_family(prod)))
         if e.source not in c.sources:
@@ -142,8 +165,43 @@ def rule_decide(cands: list[Candidate], rules: Rules | None = None) -> None:
             c.decision, c.reason = "include", f"application ({c.protocol_family})"
 
 
+ANCHOR_SOURCES = {"S1", "S7"}
+
+
+def _h(seed: str, name: str) -> str:
+    return hashlib.sha256(f"{seed}:{name}".encode()).hexdigest()
+
+
+def assign_waves(cands: list[Candidate], size: int = 500, seed: str = "loop3") -> None:
+    """Pre-registered order (RULES.md 'Waves'). Anchor tier first: products published both in Iron Bank and
+    elsewhere (cross-publisher comparison), Docker official images (S1) and the protocol-breadth list (S7).
+    Then the rest in a seeded random order, stratified so every prefix holds federal-only and enterprise-only
+    products in proportion to their pool sizes. Wave k is ranks (k-1)*size+1 .. k*size, so growing the corpus
+    only ever appends; earlier picks never change."""
+    inc = [c for c in cands if c.decision == "include"]
+    for c in cands:
+        c.rank = c.wave = None
+
+    def anchor(c):
+        m = set(c.sources)
+        return ("S8" in m and len(m - {"S8"}) > 0) or bool(m & ANCHOR_SOURCES)
+
+    anchors = sorted((c for c in inc if anchor(c)), key=lambda c: _h(seed, c.product))
+    pools: dict[str, list[Candidate]] = {}
+    for c in inc:
+        if not anchor(c):
+            pools.setdefault("federal" if "S8" in c.sources else "enterprise", []).append(c)
+    keyed = []
+    for pool in pools.values():
+        pool.sort(key=lambda c: _h(seed, c.product))
+        keyed += [((k + 0.5) / len(pool), _h(seed, c.product), c) for k, c in enumerate(pool)]
+    order = anchors + [c for _, _, c in sorted(keyed, key=lambda t: (t[0], t[1]))]
+    for r, c in enumerate(order, 1):
+        c.rank, c.wave = r, (r - 1) // size + 1
+
+
 COLUMNS = ["product", "images", "sources", "memberships", "max_pulls", "protocol_family", "decision", "reason",
-           "condition", "run_args", "starttls"]
+           "condition", "run_args", "starttls", "rank", "wave"]
 UBI_BASE = re.compile(r"^ubi\d*(-minimal|-micro|-init)?$")
 
 
@@ -156,16 +214,24 @@ def write_candidates(cands: list[Candidate], out: Path) -> None:
                         "sources": "|".join(c.image_sources if c.images else c.sources),
                         "memberships": "|".join(c.sources),
                         "max_pulls": c.max_pulls or "", "protocol_family": c.protocol_family,
-                        "decision": c.decision, "reason": c.reason, "condition": "", "run_args": "", "starttls": ""})
+                        "decision": c.decision, "reason": c.reason, "condition": "", "run_args": "", "starttls": "",
+                        "rank": c.rank or "", "wave": c.wave or ""})
 
 
-def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None) -> str:
-    """Refuse undecided rows; write included images as run rows; return the SHA-256 of the written file."""
+def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_wave: int | None = None) -> str:
+    """Refuse undecided rows; write included images (of waves 1..max_wave, or all) as run rows; return the
+    SHA-256 of the written file."""
     with open(decided_csv, newline="") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         r["decision"] = (r.get("decision") or "").strip()
-    blank = [r["product"] for r in rows if r["decision"] not in ("include", "exclude")]
+        if max_wave is not None and r["decision"] == "include":
+            w = (r.get("wave") or "").strip()
+            if not w:
+                raise ValueError(f"{r['product']}: included but has no wave (re-run candidates --rule-decide)")
+            if int(w) > max_wave:
+                r["decision"] = "later"
+    blank = [r["product"] for r in rows if r["decision"] not in ("include", "exclude", "later")]
     if blank:
         raise ValueError(f"undecided rows: {blank[:10]}{'…' if len(blank) > 10 else ''}")
     noimg = [r["product"] for r in rows if r["decision"] == "include" and not (r.get("images") or "").strip()]
@@ -206,11 +272,14 @@ def main() -> None:
     c = sub.add_parser("candidates")
     c.add_argument("--sources", type=Path, default=Path("corpus/loop3/sources"))
     c.add_argument("--out", type=Path, default=Path("corpus/loop3/candidates.csv"))
-    c.add_argument("--rule-decide", action="store_true", help="apply the pre-registered inclusion rule")
+    c.add_argument("--rule-decide", action="store_true", help="apply the pre-registered inclusion rule and waves")
+    c.add_argument("--wave-size", type=int, default=500)
+    c.add_argument("--seed", default="loop3-2026-12-12")
     fz = sub.add_parser("freeze")
     fz.add_argument("decided", type=Path)
     fz.add_argument("out", type=Path)
     fz.add_argument("--s8-terms", type=Path, default=Path("corpus/loop3/S8-TERMS.csv"))
+    fz.add_argument("--max-wave", type=int, default=None, help="freeze only waves 1..N")
     a = ap.parse_args()
     here = Path(__file__).parent
     if a.cmd == "candidates":
@@ -224,12 +293,13 @@ def main() -> None:
         cands = build_candidates(entries, aliases, rules)
         if a.rule_decide:
             rule_decide(cands, rules)
+            assign_waves(cands, size=a.wave_size, seed=a.seed)
         write_candidates(cands, a.out)
         print(f"{len(cands)} products; {sum(c.decision == 'include' for c in cands)} included, "
               f"{sum(c.decision == 'exclude' for c in cands)} excluded, "
               f"{sum(c.decision == '' for c in cands)} undecided -> {a.out}")
     else:
-        print(freeze(a.decided, a.out, a.s8_terms))
+        print(freeze(a.decided, a.out, a.s8_terms, a.max_wave))
 
 
 if __name__ == "__main__":

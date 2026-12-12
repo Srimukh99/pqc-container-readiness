@@ -96,6 +96,9 @@ Coverage is reported at the end as included-and-measured ÷ applications in the 
 Each line below is a regex, two spaces, then the reason:
 
 ```exclude-pattern
+^(pause|hadolint|dockerfile|renovate|cypress|flyway|liquibase|azul-zulu|zulu|rakudo-star|sonar-scanner|semgrep|checkov|kaniko|buildah|podman|mc|s3cmd|rclone)$  CLI/tool, no server
+ctl$  CLI/tool, no server
+^(rockylinux|almalinux|oraclelinux|centos|fedora)\d.*$  OS/base image
 ^(alpine|ubuntu|debian|centos|fedora|rocky|alma|oracle|amazonlinux|busybox|photon|opensuse|wolfi|distroless|scratch|base|ubi)([-_.]?\d.*|[-_](minimal|micro|init|base|core|stig.*))?$  OS/base image
 ^(python|py|pypy|node|nodejs|golang|go|openjdk|jdk|jre|java|temurin|corretto|dotnet|dotnet-sdk|dotnet-runtime|aspnetcore-runtime|aspnet|php|ruby|perl|rust|gcc|clang|r-base|erlang|elixir|swift|julia|kotlin|scala|lua|tcl|mono)([-_.]?\d.*|[-_.](alpine|slim|runtime|composer|pipenv|fips|stig|minimal|full|devel|jdk|jre)([-_.].*)?)?$  language runtime or SDK
 (^|[-_])(devel|sdk|toolchain|compiler|builder|build|buildpack|buildkit|kaniko|stig-venv|venv)([-_.]|$)  build tool or SDK image
@@ -106,3 +109,12 @@ Each line below is a regex, two spaces, then the reason:
 (^|[-_])(test|tests|e2e|example|sample|demo|hello-world)$  test or demo image
 ```
 
+
+## Waves (pre-registered order)
+
+The included products are measured in waves of 500 (`--wave-size 500`, seed `loop3-2026-12-12`). Growing the corpus only adds the next wave; earlier picks never change.
+
+1. **Anchor tier first:** products published both in Iron Bank and elsewhere (same software, different publishers), Docker official images (S1), and the protocol-breadth list (S7). Within the tier the order is seeded random.
+2. **Everything else:** seeded random order, stratified so that every prefix holds federal-only and enterprise-only products in proportion to their pool sizes. Each wave is then a random sample of the remaining universe, so its results generalise to the whole catalogue with stated error bars.
+
+`freeze --max-wave N` writes only waves 1..N. Wave 1 is the first measured set; later waves are frozen as their own pre-registered additions.

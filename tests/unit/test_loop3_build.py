@@ -106,3 +106,62 @@ def test_application_rule_keeps_enterprise_apps_and_drops_non_services():
     got = {c.product: c.decision for c in cands}
     assert got == names, {k: (got[k], v) for k, v in names.items() if got[k] != v}
     assert all(c.reason for c in cands)
+
+
+def test_waves_are_deterministic_prefix_stable_and_put_anchor_products_first():
+    from corpus.loop3.build import Candidate, assign_waves
+    def mk():
+        c = [Candidate(f"fed{i}", [f"r/fed{i}"], ["S8"], ["S8"], decision="include") for i in range(60)]
+        c += [Candidate(f"ent{i}", [f"d/ent{i}"], ["S2"], ["S2"], decision="include") for i in range(40)]
+        c += [Candidate("nginx", ["nginx", "r/nginx"], ["S1", "S8"], ["S1", "S8"], decision="include"),
+              Candidate("alpine", ["alpine"], ["S1"], ["S1"], decision="exclude")]
+        return c
+    a, b = mk(), mk()
+    assign_waves(a, size=20, seed="s")
+    assign_waves(b, size=30, seed="s")
+    first = lambda cs, n: [c.product for c in sorted((c for c in cs if c.rank), key=lambda c: c.rank) if c.rank <= n]
+    assert first(a, 20) == first(b, 20)                      # growing the wave keeps the earlier picks
+    nginx = next(c for c in a if c.product == "nginx")
+    assert nginx.rank == 1 and nginx.wave == 1               # anchor tier (cross-publisher) first
+    w1 = [c for c in a if c.wave == 1]
+    assert len(w1) == 20
+    fed = sum(c.product.startswith("fed") for c in w1); ent = sum(c.product.startswith("ent") for c in w1)
+    assert abs(fed / (fed + ent) - 0.6) <= 0.1               # random fill is proportional to pool sizes
+    assert next(c for c in a if c.product == "alpine").wave is None
+
+
+def test_freeze_takes_only_requested_waves(tmp_path):
+    import csv
+    from corpus.loop3.build import COLUMNS, freeze
+    p = tmp_path / "d.csv"
+    with open(p, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS); w.writeheader()
+        for i, wave in enumerate([1, 1, 2]):
+            w.writerow({"product": f"p{i}", "images": f"x/p{i}", "sources": "S2", "memberships": "S2",
+                        "protocol_family": "other", "decision": "include", "reason": "application (other)",
+                        "rank": i + 1, "wave": wave})
+    out = tmp_path / "c4.csv"
+    freeze(p, out, max_wave=1)
+    assert [r["image"] for r in csv.DictReader(open(out))] == ["x/p0", "x/p1"]
+
+
+def test_entry_product_uses_parent_for_version_names_and_vendor_for_generic_names():
+    from corpus.loop3.build import entry_product
+    from corpus.loop3.fetch import SourceEntry
+    E = lambda n, img: SourceEntry("S8", n, img)
+    assert entry_product(E("0.20", "registry1.dso.mil/ironbank/hashicorp/boundary/0.20:latest")) == "boundary"
+    assert entry_product(E("2026", "registry1.dso.mil/ironbank/x/acme-suite/2026:latest")) == "acme-suite"
+    assert entry_product(E("frontend", "registry1.dso.mil/ironbank/veeam/kasten/frontend:latest")) == "kasten-frontend"
+    assert entry_product(E("ui", "temporalio/ui:latest")) == "temporalio-ui"
+    assert entry_product(E("nginx-unprivileged", "nginxinc/nginx-unprivileged:latest")) == "nginx"
+    assert entry_product(E("postgres", "postgres:latest")) == "postgres"
+
+
+def test_more_tools_excluded():
+    from corpus.loop3.build import Candidate, rule_decide, load_rules
+    from pathlib import Path
+    rules = load_rules(Path("corpus/loop3/RULES.md"))
+    names = ["pause", "hadolint", "istioctl", "renovate", "rockylinux10-minimal", "azul-zulu", "flyway"]
+    c = [Candidate(n, [f"x/{n}"], ["S8"], ["S8"]) for n in names]
+    rule_decide(c, rules)
+    assert all(x.decision == "exclude" for x in c), [(x.product, x.decision) for x in c]
