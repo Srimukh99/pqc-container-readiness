@@ -105,3 +105,20 @@ def test_load_raw_dir_reads_official_library_list(tmp_path):
     from corpus.loop3.fetch import load_raw_dir
     (tmp_path / "s1-library.txt").write_text("postgres\nnginx\n")
     assert sorted(e.image for e in load_raw_dir(tmp_path)) == ["nginx:latest", "postgres:latest"]
+
+
+def test_registry1_catalogue_replaces_repo1_projects(tmp_path):
+    import json
+    from corpus.loop3.fetch import parse_registry1_repos, load_raw_dir
+    repos = [{"name": "ironbank/opensource/nginx/nginx-alpine", "artifact_count": 4, "pull_count": 1200},
+             {"name": "ironbank/rapidfort-bigbang-pilot/nginx", "artifact_count": 0, "pull_count": 3},
+             {"name": "other/thing", "artifact_count": 2, "pull_count": 1}]
+    e = parse_registry1_repos(repos)
+    assert [(x.name, x.image, x.pulls) for x in e] == [
+        ("nginx-alpine", "registry1.dso.mil/ironbank/opensource/nginx/nginx-alpine:latest", 1200)]
+    raw = tmp_path / "raw"; raw.mkdir()
+    (raw / "s8-p1.json").write_text(json.dumps([{"path_with_namespace": "dsop/opensource/nginx/1.30/nginx-alpine"}]))
+    reg = tmp_path / "registry1"; reg.mkdir()
+    (reg / "s8reg-p1.json").write_text(json.dumps(repos))
+    got = [x.image for x in load_raw_dir(raw) if x.source == "S8"]
+    assert got == ["registry1.dso.mil/ironbank/opensource/nginx/nginx-alpine:latest"]

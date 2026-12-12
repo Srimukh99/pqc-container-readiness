@@ -124,9 +124,28 @@ def parse_ironbank_projects(projects: list[dict]) -> list[SourceEntry]:
     return out
 
 
+def parse_registry1_repos(repos: list[dict]) -> list[SourceEntry]:
+    """Iron Bank as actually published on Registry1 (Harbor project 'ironbank'), with Registry1's pull counts.
+    Repositories with no artifacts are skipped. Fetched read-only with the user's own login (S8 rule)."""
+    out = []
+    for r in repos:
+        name = r.get("name") or ""
+        if not name.startswith("ironbank/") or not r.get("artifact_count"):
+            continue
+        out.append(SourceEntry("S8", name.rsplit("/", 1)[-1], f"registry1.dso.mil/{name}:latest",
+                               pulls=r.get("pull_count")))
+    return out
+
+
 def load_raw_dir(raw: Path) -> list[SourceEntry]:
     """Parse catalogue pages fetched on the Mac (fetch-loop3-lists.command), by file-name prefix."""
     out: list[SourceEntry] = []
+    reg = sorted((Path(raw).parent / "registry1").glob("*.json"))
+    for f in reg:   # Registry1's own catalogue supersedes repo1 project paths (which differ from image names)
+        try:
+            out += parse_registry1_repos(json.loads(f.read_text()))
+        except ValueError:
+            pass
     lib = Path(raw) / "s1-library.txt"   # complete official list from github.com/docker-library/official-images
     if lib.exists():
         out += [SourceEntry("S1", n, f"{n}:latest") for n in lib.read_text().split() if n]
@@ -144,7 +163,7 @@ def load_raw_dir(raw: Path) -> list[SourceEntry]:
             out += parse_docker_namespace(payload, "S3S", "bitnamisecure")
         elif key == "s5":
             out += parse_redhat_catalog(payload)
-        elif key == "s8":
+        elif key == "s8" and not reg:
             out += parse_ironbank_projects(payload if isinstance(payload, list) else [])
     return out
 

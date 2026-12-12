@@ -118,3 +118,7 @@ The included products are measured in waves of 500 (`--wave-size 500`, seed `loo
 2. **Everything else:** seeded random order, stratified so that every prefix holds federal-only and enterprise-only products in proportion to their pool sizes. Each wave is then a random sample of the remaining universe, so its results generalise to the whole catalogue with stated error bars.
 
 `freeze --max-wave N` writes only waves 1..N. Wave 1 is the first measured set; later waves are frozen as their own pre-registered additions.
+
+## Change before freeze (2026-12-12): Iron Bank source
+
+S8 now comes from Registry1's own repository list (Harbor project `ironbank`, 2,658 repositories, fetched read-only with the user's login; `sources/registry1/`), not from repo1 project paths. Repo1 paths do not match published image names: version folders are dropped and some vendor folders differ, so 232 of 452 wave-1 Iron Bank references did not exist. Repositories with no artifacts are skipped. Registry1's pull counts are kept as a federal-usage measure. The waves were redrawn with the same seed and rules. Nothing had been frozen or measured.
