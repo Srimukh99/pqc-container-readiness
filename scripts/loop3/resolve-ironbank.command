@@ -23,10 +23,16 @@ tail -n +2 "$IN" | while IFS=$'\t' read -r image kind path branch; do
     "https://registry1.dso.mil/api/v2.0/projects/ironbank/repositories/${enc}/artifacts?page_size=10&sort=-push_time&with_tag=true&with_scan_overview=false")
   status=notfound; ref=""; digest=""
   i=0
-  while [ $i -lt 10 ]; do
+  while [ $i -lt 10 ]; do   # newest IMAGE artifact; skip cosign signatures/attestations/SBOMs (sha256-*.sig|.att|.sbom)
     d=$(printf '%s' "$body" | plutil -extract "$i.digest" raw -o - - 2>/dev/null) || break
-    t=$(printf '%s' "$body" | plutil -extract "$i.tags.0.name" raw -o - - 2>/dev/null)
-    if [ -n "$d" ] && [ -n "$t" ]; then digest=$d; ref="registry1.dso.mil/ironbank/${repo}:${t}"; status=ok; break; fi
+    typ=$(printf '%s' "$body" | plutil -extract "$i.type" raw -o - - 2>/dev/null)
+    t=""; j=0
+    while [ $j -lt 8 ]; do
+      tj=$(printf '%s' "$body" | plutil -extract "$i.tags.$j.name" raw -o - - 2>/dev/null) || break
+      case "$tj" in sha256-*|*.sig|*.att|*.sbom) ;; latest) t=latest; break;; *) [ -z "$t" ] && t=$tj;; esac
+      j=$((j+1))
+    done
+    if [ -n "$d" ] && [ -n "$t" ] && [ "$typ" = IMAGE ]; then digest=$d; ref="registry1.dso.mil/ironbank/${repo}:${t}"; status=ok; break; fi
     i=$((i+1))
   done
   if [ "$status" != ok ]; then

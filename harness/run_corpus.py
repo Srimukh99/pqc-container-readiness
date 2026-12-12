@@ -57,6 +57,20 @@ def entrypoint_of(image: str, run_args: list[str]) -> list[str]:
     return list(ep) + list(cmd)
 
 
+def resolve_platform(image: str, preferred: str) -> str:
+    """Pull for the preferred platform; when the image has no build for it (an error, or Docker quietly storing
+    the only build it has, as with most Iron Bank images), run that build emulated. Recorded in each record."""
+    try:
+        d.pull_if_missing(image, preferred)
+    except d.DockerError as e:
+        if "no matching manifest" not in str(e) and "does not match the specified platform" not in str(e):
+            raise
+        d.pull_if_missing(image, "linux/amd64")
+        return "linux/amd64"
+    actual = d.local_platform(image)
+    return actual if actual and actual != preferred else preferred
+
+
 def static_facts(image: str, platform: str):
     cid = subprocess.run(["docker", "create", "--platform", platform, image], capture_output=True, text=True,
                          check=True).stdout.strip()
@@ -107,15 +121,8 @@ def main() -> None:
         print(f"[{i}/{len(rows)}] {image} ({row['stratum']}, {cond})", flush=True)
         run_args = expand_run_args(row["run_args"], certs)
         meta = {"stratum": row["stratum"], "software": row["software"], "corpus_notes": row["notes"]}
-        platform = a.platform
         try:
-            try:
-                d.pull_if_missing(image, platform)
-            except d.DockerError as e:
-                if "no matching manifest" not in str(e):
-                    raise
-                platform = "linux/amd64"  # no arm64 build: run emulated (recorded in each record)
-                d.pull_if_missing(image, platform)
+            platform = resolve_platform(image, a.platform)
             ep = entrypoint_of(image, run_args)
             facts = static_facts(image, platform)
             pred = predict(facts, ep)

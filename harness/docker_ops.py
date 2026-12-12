@@ -33,6 +33,13 @@ def pull_if_missing(image: str, platform: str) -> None:
         _docker("pull", "--platform", platform, image)
 
 
+def local_platform(image: str) -> str | None:
+    """os/arch of the locally stored image, or None if it is not present."""
+    r = subprocess.run(["docker", "image", "inspect", "--format", "{{.Os}}/{{.Architecture}}", image],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+
+
 def image_identity(image: str) -> tuple[str | None, str]:
     """(repo digest = registry index digest if pulled, local image ID = per-platform config digest)."""
     out = _docker("image", "inspect", "--format", "{{json .RepoDigests}} {{.Id}}", image)
