@@ -85,7 +85,24 @@ def test_rule_decide_includes_server_families_and_records_reasons():
          Candidate("etcd", [], ["S6"], [], protocol_family="database")]
     rule_decide(c)
     d = {x.product: (x.decision, x.reason) for x in c}
-    assert d["nginx"] == ("include", "server-family keyword rule (web)")
-    assert d["todo-app"][0] == "exclude" and "keyword" in d["todo-app"][1]
+    assert d["nginx"] == ("include", "application (web)")
+    assert d["todo-app"] == ("include", "application (other)")
     assert d["alpine"] == ("exclude", "OS/base image")
     assert d["etcd"][0] == "exclude" and "no public image" in d["etcd"][1]
+
+
+def test_application_rule_keeps_enterprise_apps_and_drops_non_services():
+    from corpus.loop3.build import Candidate, rule_decide, load_rules
+    from pathlib import Path
+    rules = load_rules(Path("corpus/loop3/RULES.md"))
+    names = {"jira": "include", "mattermost": "include", "sonarqube-9": "include", "synapse": "include",
+             "kube-controller-manager": "include", "apm": "include", "node-agent": "include", "python310-pipenv": "exclude", "nodejs-composer": "exclude",
+             "python315": "exclude", "nodejs-24": "exclude", "openjdk25-devel": "exclude", "golang-1.26": "exclude",
+             "debian-13.x": "exclude", "dotnet-sdk-10.0": "exclude", "aws-cli": "exclude",
+             "pipeline-runner": "exclude", "pre-receive": "exclude", "cert-manager-startupapicheck": "exclude",
+             "k10tools": "exclude", "php83": "exclude", "python39-stig-venv": "exclude"}
+    cands = [Candidate(n, [f"x/{n}:latest"], ["S8"], ["S8"], protocol_family="other") for n in names]
+    rule_decide(cands, rules)
+    got = {c.product: c.decision for c in cands}
+    assert got == names, {k: (got[k], v) for k, v in names.items() if got[k] != v}
+    assert all(c.reason for c in cands)

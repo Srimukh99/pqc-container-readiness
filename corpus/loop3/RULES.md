@@ -81,9 +81,28 @@ Each product is assigned a protocol family: web, database, messaging, iot, mail,
 
 ## Inclusion rule (pre-registered first pass)
 
+The aim is to cover at least 90% of the general-purpose applications federal and enterprise organisations run in containers. Iron Bank (the DoD-accredited catalogue) stands for federal use; Docker official/verified, Bitnami, Chainguard, Red Hat and the CNCF landscape stand for enterprise use.
+
 `python -m corpus.loop3.build candidates --rule-decide` applies these rules:
 
-- A product is **included** when its canonical name matches a server-family keyword in `build.FAMILY_KEYWORDS` (web, database, messaging, iot, mail, directory, dns, vpn, monitoring) and it has at least one public image.
-- Every other product is **excluded**, with the reason recorded.
+- Every product with a public image is **included** as an application, unless one of the patterns below matches its canonical name.
+- A matched product is **excluded**: OS base images, language runtimes and SDKs, CLIs and tools, build/CI helpers, and one-shot jobs. None of these run a network service by default.
+- Whether an included application actually listens is decided in the lab. An image with no listener is reported in the "no listener" row, never silently dropped.
+- The server-family label (web, database, messaging…) is kept only for analysis.
+- Human review may move rows, but only with a written reason in the `reason` column.
 
-Canonical names collapse registry mirrors and packaging variants (see `build.canonical_product`). Human review may then move individual rows, but only with a written reason in the `reason` column. Every change is visible in git history before the freeze.
+Coverage is reported at the end as included-and-measured ÷ applications in the universe, with the reasons for every shortfall (pull failure, licence key needed, no listener, crash). The target is at least 90%.
+
+Each line below is a regex, two spaces, then the reason:
+
+```exclude-pattern
+^(alpine|ubuntu|debian|centos|fedora|rocky|alma|oracle|amazonlinux|busybox|photon|opensuse|wolfi|distroless|scratch|base|ubi)([-_.]?\d.*|[-_](minimal|micro|init|base|core|stig.*))?$  OS/base image
+^(python|py|pypy|node|nodejs|golang|go|openjdk|jdk|jre|java|temurin|corretto|dotnet|dotnet-sdk|dotnet-runtime|aspnetcore-runtime|aspnet|php|ruby|perl|rust|gcc|clang|r-base|erlang|elixir|swift|julia|kotlin|scala|lua|tcl|mono)([-_.]?\d.*|[-_.](alpine|slim|runtime|composer|pipenv|fips|stig|minimal|full|devel|jdk|jre)([-_.].*)?)?$  language runtime or SDK
+(^|[-_])(devel|sdk|toolchain|compiler|builder|build|buildpack|buildkit|kaniko|stig-venv|venv)([-_.]|$)  build tool or SDK image
+(^|[-_])(cli|tools?|utils?|toolkit|toolbox|debug|shell)$  CLI/tool, no server
+^(aws-cli|azure-cli|gcloud|kubectl|helm|kustomize|terraform|packer|ansible|jq|yq|curl|wget|git|git-lfs|skopeo|crane|cosign|syft|grype|trivy|oras|vault-cli|k10tools|kanister-tools)$  CLI/tool, no server
+(^|[-_])(pipeline|pipeline-runner|runner|pre-receive|ci|cimg|jenkins-agent|inbound-agent|actions-runner)([-_]|$)  build/CI helper
+(^|[-_])(startupapicheck|init|migrate|migrations|migrator|job|hook|upgrade|bootstrap|installer|setup|seed|cleanup|backup-job)$  one-shot job
+(^|[-_])(test|tests|e2e|example|sample|demo|hello-world)$  test or demo image
+```
+

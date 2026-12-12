@@ -42,6 +42,7 @@ FAMILY_KEYWORDS = {
 class Rules:
     exclude: dict[str, str]            # name -> reason
     s7: list[tuple[str, str]]          # (product, family)
+    patterns: list[tuple["re.Pattern[str]", str]] = field(default_factory=list)   # (regex, reason)
 
 
 @dataclass
@@ -68,7 +69,12 @@ def load_rules(path: Path) -> Rules:
         for n in f.get(key, "").split():
             exclude[n] = why
     s7 = [tuple(line.split()[:2]) for line in f.get("s7", "").splitlines() if len(line.split()) >= 2]
-    return Rules(exclude, s7)
+    patterns = []
+    for line in f.get("exclude-pattern", "").splitlines():
+        rx, _, why = line.partition("  ")
+        if rx.strip():
+            patterns.append((re.compile(rx.strip()), why.strip() or "not a network service"))
+    return Rules(exclude, s7, patterns)
 
 
 _VARIANT_SUFFIX = re.compile(r"-(unprivileged|oss|ce|community|server|alpine|slim|debian|ubi\d*|rhel\d*)$")
@@ -118,19 +124,22 @@ def build_candidates(entries: list[SourceEntry], aliases: dict[str, str], rules:
     return sorted(by.values(), key=lambda c: (-(c.max_pulls or 0), c.product))
 
 
-def rule_decide(cands: list[Candidate]) -> None:
-    """Pre-registered first pass (RULES.md 'Inclusion rule'): include a product whose name matches a server-family
-    keyword and that has at least one public image; exclude the rest with the reason recorded. Human review may
-    only move rows with a written reason; every change shows in git history."""
+def rule_decide(cands: list[Candidate], rules: Rules | None = None) -> None:
+    """Pre-registered first pass (RULES.md 'Inclusion rule'). Every product with a public image is an application
+    unless an exclude-pattern names it as an OS base, language runtime or SDK, CLI/tool, build helper or one-shot
+    job. Whether an application actually listens is decided in the lab (no listener -> reported, not dropped
+    silently). The family label is kept for analysis only. Human review may move rows with a written reason."""
+    pats = rules.patterns if rules else []
     for c in cands:
         if c.decision:
             continue
-        if c.protocol_family == "other":
-            c.decision, c.reason = "exclude", "not matched by the server-family keyword rule"
-        elif not c.images:
+        hit = next((why for rx, why in pats if rx.search(c.product)), None)
+        if not c.images:
             c.decision, c.reason = "exclude", "no public image in any source"
+        elif hit:
+            c.decision, c.reason = "exclude", hit
         else:
-            c.decision, c.reason = "include", f"server-family keyword rule ({c.protocol_family})"
+            c.decision, c.reason = "include", f"application ({c.protocol_family})"
 
 
 COLUMNS = ["product", "images", "sources", "memberships", "max_pulls", "protocol_family", "decision", "reason",
@@ -214,7 +223,7 @@ def main() -> None:
         aliases = yaml.safe_load((here / "aliases.yaml").read_text()) or {}
         cands = build_candidates(entries, aliases, rules)
         if a.rule_decide:
-            rule_decide(cands)
+            rule_decide(cands, rules)
         write_candidates(cands, a.out)
         print(f"{len(cands)} products; {sum(c.decision == 'include' for c in cands)} included, "
               f"{sum(c.decision == 'exclude' for c in cands)} excluded, "
