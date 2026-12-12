@@ -165,3 +165,18 @@ def test_more_tools_excluded():
     c = [Candidate(n, [f"x/{n}"], ["S8"], ["S8"]) for n in names]
     rule_decide(c, rules)
     assert all(x.decision == "exclude" for x in c), [(x.product, x.decision) for x in c]
+
+
+def test_freeze_uses_pinned_refs_and_lists_unavailable(tmp_path):
+    import csv
+    from corpus.loop3.build import COLUMNS, freeze
+    p = tmp_path / "d.csv"
+    with open(p, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS); w.writeheader()
+        w.writerow({"product": "a", "images": "x/a:latest|y/a:latest", "sources": "S2|S3L", "memberships": "S2|S3L",
+                    "protocol_family": "web", "decision": "include", "reason": "application (web)", "rank": 1, "wave": 1})
+    out = tmp_path / "c4.csv"
+    freeze(p, out, max_wave=1, pinned={"x/a:latest": "x/a:1.2@sha256:aa"})
+    assert [r["image"] for r in csv.DictReader(open(out))] == ["x/a:1.2@sha256:aa"]
+    un = list(csv.DictReader(open(tmp_path / "c4-unavailable.csv")))
+    assert [(r["image"], r["software"]) for r in un] == [("y/a:latest", "a")]

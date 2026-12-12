@@ -218,7 +218,8 @@ def write_candidates(cands: list[Candidate], out: Path) -> None:
                         "rank": c.rank or "", "wave": c.wave or ""})
 
 
-def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_wave: int | None = None) -> str:
+def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_wave: int | None = None,
+           pinned: dict[str, str] | None = None) -> str:
     """Refuse undecided rows; write included images (of waves 1..max_wave, or all) as run rows; return the
     SHA-256 of the written file."""
     with open(decided_csv, newline="") as f:
@@ -246,7 +247,7 @@ def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_w
         if not ok:
             raise ValueError("S8 (government-hardened) images included, but no signed terms acknowledgement "
                              "(S8-TERMS.csv with terms_read_by and terms_read_on): the user must read the registry's terms first")
-    out = []
+    out, unavailable = [], []
     for r in rows:
         if r["decision"] != "include":
             continue
@@ -255,6 +256,11 @@ def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_w
         if len(srcs) != len(imgs):
             raise ValueError(f"{r['product']}: sources must list one stratum per image")
         for i, img in enumerate(imgs):
+            if pinned is not None:
+                if img not in pinned:
+                    unavailable.append({"image": img, "stratum": srcs[i], "software": r["product"]})
+                    continue
+                img = pinned[img]
             out.append({"image": img, "stratum": srcs[i] if i < len(srcs) else srcs[-1], "software": r["product"],
                         "condition": r.get("condition") or "C0", "run_args": r.get("run_args") or "",
                         "notes": f"loop 3; family={r['protocol_family']}; memberships={r.get('memberships', '')}",
@@ -263,6 +269,11 @@ def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_w
         w = csv.DictWriter(f, fieldnames=["image", "stratum", "software", "condition", "run_args", "notes", "starttls"])
         w.writeheader()
         w.writerows(out)
+    if pinned is not None:
+        with open(Path(out_csv).with_name(Path(out_csv).stem + "-unavailable.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["image", "stratum", "software"])
+            w.writeheader()
+            w.writerows(unavailable)
     return hashlib.sha256(Path(out_csv).read_bytes()).hexdigest()
 
 
@@ -280,6 +291,7 @@ def main() -> None:
     fz.add_argument("out", type=Path)
     fz.add_argument("--s8-terms", type=Path, default=Path("corpus/loop3/S8-TERMS.csv"))
     fz.add_argument("--max-wave", type=int, default=None, help="freeze only waves 1..N")
+    fz.add_argument("--pinned", type=Path, default=None, help="image -> ref@digest CSV (resolve merge)")
     a = ap.parse_args()
     here = Path(__file__).parent
     if a.cmd == "candidates":
@@ -299,7 +311,10 @@ def main() -> None:
               f"{sum(c.decision == 'exclude' for c in cands)} excluded, "
               f"{sum(c.decision == '' for c in cands)} undecided -> {a.out}")
     else:
-        print(freeze(a.decided, a.out, a.s8_terms, a.max_wave))
+        pinned = None
+        if a.pinned:
+            pinned = {r["image"]: r["pinned"] for r in csv.DictReader(open(a.pinned, newline=""))}
+        print(freeze(a.decided, a.out, a.s8_terms, a.max_wave, pinned))
 
 
 if __name__ == "__main__":

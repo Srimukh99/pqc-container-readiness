@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from harness import docker_ops as d
-from harness.run_corpus import entrypoint_of, expand_run_args
+from harness.run_corpus import entrypoint_of, expand_run_args, resolve_platform
 from harness.run_image import REPO
 from harness.static import analyze_tar, predict_v2
 
@@ -47,15 +47,8 @@ def main() -> None:
         if image in seen:
             continue
         print(f"[v2] {image}", flush=True)
-        platform = a.platform
         try:
-            try:
-                d.pull_if_missing(image, platform)
-            except d.DockerError as e:
-                if "no matching manifest" not in str(e):
-                    raise
-                platform = "linux/amd64"
-                d.pull_if_missing(image, platform)
+            platform = resolve_platform(image, a.platform)
             ep = entrypoint_of(image, expand_run_args(row["run_args"], certs))
             facts = facts_v2(image, platform)
             ident = subprocess.run(["docker", "image", "inspect", "--format", "{{.Id}}", image],
