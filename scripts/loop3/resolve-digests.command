@@ -4,8 +4,9 @@
 # Docker Hub: anonymous HEAD requests (do not count against the pull rate limit).
 # Iron Bank: real tags from the public hardening_manifest.yaml on repo1.dso.mil, digest via `docker buildx imagetools inspect`.
 cd "$(dirname "$0")" || exit 1
-IN=wave1-targets.tsv; OUT=wave1-digests.tsv; LOG=resolve-digests.log
+IN=${1:-wave1-targets.tsv}; OUT=${2:-wave1-digests.tsv}; LOG=${OUT%.tsv}.log
 ACC='application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'
+[ "$IN" != wave1-targets.tsv ] && echo "retry run: $IN -> $OUT"
 echo "=== start $(date -u +%FT%TZ)" | tee "$LOG"
 printf 'image\tstatus\tref\tdigest\n' > "$OUT"
 pick_tag() { # newest numeric-looking tag from stdin, else first line
@@ -36,7 +37,11 @@ tail -n +2 "$IN" | while IFS=$'\t' read -r image kind path branch; do
     ref="${image%%:*}:${tag}"
     ;;
   registry1)
-    hm=$(curl -sf --max-time 30 "https://repo1.dso.mil/${path}/-/raw/${branch}/hardening_manifest.yaml")
+    enc=$(printf '%s' "$path" | sed 's#/#%2F#g')
+    hm=$(curl -sfL --max-time 30 "https://repo1.dso.mil/api/v4/projects/${enc}/repository/files/hardening_manifest.yaml/raw?ref=${branch}")
+    [ -z "$hm" ] && hm=$(curl -sfL --max-time 30 "https://repo1.dso.mil/${path}/-/raw/${branch}/hardening_manifest.yaml")
+    case "$hm" in *"<html"*|*"<!DOCTYPE"*) hm="";; esac
+    [ -z "$hm" ] && hmcode=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://repo1.dso.mil/api/v4/projects/${enc}/repository/files/hardening_manifest.yaml/raw?ref=${branch}")
     rname=$(printf '%s\n' "$hm" | sed -n 's/^name:[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' | head -1)
     tags=$(printf '%s\n' "$hm" | awk '/^tags:/{f=1;next} f&&/^[^[:space:]-]/{f=0} f&&/^[[:space:]]*-/{gsub(/^[[:space:]]*-[[:space:]]*/,"");gsub(/["'"'"']/,"");print}')
     base="${image%%:*}"
@@ -45,7 +50,7 @@ tail -n +2 "$IN" | while IFS=$'\t' read -r image kind path branch; do
     [ -z "$tag" ] && tag=latest
     ref="${base}:${tag}"; digest=$(imagetools "$ref")
     if [ -z "$digest" ] && [ "$tag" != latest ]; then ref="${base}:latest"; digest=$(imagetools "$ref"); fi
-    if [ -n "$digest" ]; then status=ok; elif [ -z "$hm" ]; then status=nomanifest; else status=notfound; fi
+    if [ -n "$digest" ]; then status=ok; elif [ -z "$hm" ]; then status="nomanifest-${hmcode}"; else status=notfound; fi
     ;;
   other)
     digest=$(imagetools "$image"); [ -n "$digest" ] && status=ok || status=notfound
