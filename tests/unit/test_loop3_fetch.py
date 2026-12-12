@@ -73,3 +73,29 @@ def test_user_supplied_s8_requires_terms_ack_column():
 def test_user_supplied_s8_ok():
     e = load_user_supplied(FX / "s8_ok.csv")
     assert len(e) == 1 and e[0].source == "S8" and isinstance(e[0], SourceEntry)
+
+
+def test_parse_ironbank_projects_maps_repo1_paths_to_registry1_images():
+    from corpus.loop3.fetch import parse_ironbank_projects
+    e = parse_ironbank_projects([
+        {"path_with_namespace": "dsop/opensource/nginx/nginx", "name": "nginx", "archived": False},
+        {"path_with_namespace": "dsop/redhat/ubi/ubi9", "name": "ubi9", "archived": False},
+        {"path_with_namespace": "dsop/opensource/old/thing", "name": "thing", "archived": True},
+        {"path_with_namespace": "dsop/dccscr-whitelists", "name": "x", "archived": False},
+    ])
+    assert [x.image for x in e] == ["registry1.dso.mil/ironbank/opensource/nginx/nginx:latest",
+                                    "registry1.dso.mil/ironbank/redhat/ubi/ubi9:latest"]
+    assert e[0].source == "S8" and e[0].name == "nginx"
+
+
+def test_load_raw_dir_dispatches_by_prefix(tmp_path):
+    from corpus.loop3.fetch import load_raw_dir
+    (tmp_path / "s1-p1.json").write_text(json.dumps({"results": [{"name": "redis", "pull_count": 5}]}))
+    (tmp_path / "s3s-p1.json").write_text(json.dumps({"results": [{"name": "redis"}]}))
+    (tmp_path / "s8-p1.json").write_text(json.dumps([{"path_with_namespace": "dsop/opensource/redis/redis7",
+                                                      "name": "redis7", "archived": False}]))
+    (tmp_path / "s5-p0.json").write_text("not json")  # a failed fetch must not crash the load
+    got = load_raw_dir(tmp_path)
+    assert sorted((e.source, e.image) for e in got) == [
+        ("S1", "redis:latest"), ("S3S", "bitnamisecure/redis:latest"),
+        ("S8", "registry1.dso.mil/ironbank/opensource/redis/redis7:latest")]

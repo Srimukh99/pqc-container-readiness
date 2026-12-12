@@ -115,7 +115,7 @@ def write_candidates(cands: list[Candidate], out: Path) -> None:
                         "decision": c.decision, "reason": c.reason, "condition": "", "run_args": "", "starttls": ""})
 
 
-def freeze(decided_csv: Path, out_csv: Path) -> str:
+def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None) -> str:
     """Refuse undecided rows; write included images as run rows; return the SHA-256 of the written file."""
     with open(decided_csv, newline="") as f:
         rows = list(csv.DictReader(f))
@@ -127,6 +127,15 @@ def freeze(decided_csv: Path, out_csv: Path) -> str:
     noimg = [r["product"] for r in rows if r["decision"] == "include" and not (r.get("images") or "").strip()]
     if noimg:
         raise ValueError(f"included products with no images (add an image or exclude): {noimg}")
+    s8 = [r["product"] for r in rows if r["decision"] == "include" and "S8" in (r.get("sources") or "").split("|")]
+    if s8:
+        ok = False
+        if s8_terms and Path(s8_terms).exists():
+            acks = list(csv.DictReader(open(s8_terms, newline="")))
+            ok = any((a.get("terms_read_by") or "").strip() and (a.get("terms_read_on") or "").strip() for a in acks)
+        if not ok:
+            raise ValueError("S8 (government-hardened) images included, but no signed terms acknowledgement "
+                             "(S8-TERMS.csv with terms_read_by and terms_read_on): the user must read the registry's terms first")
     out = []
     for r in rows:
         if r["decision"] != "include":
@@ -156,12 +165,15 @@ def main() -> None:
     fz = sub.add_parser("freeze")
     fz.add_argument("decided", type=Path)
     fz.add_argument("out", type=Path)
+    fz.add_argument("--s8-terms", type=Path, default=Path("corpus/loop3/S8-TERMS.csv"))
     a = ap.parse_args()
     here = Path(__file__).parent
     if a.cmd == "candidates":
         rules = load_rules(here / "RULES.md")
         entries = [SourceEntry(**json.loads(line)) for p in sorted(a.sources.glob("*.jsonl"))
                    for line in p.read_text().splitlines() if line.strip()]
+        from corpus.loop3.fetch import load_raw_dir
+        entries += load_raw_dir(a.sources / "raw")
         entries += [SourceEntry("S7", name, "") for name, _ in rules.s7]
         aliases = yaml.safe_load((here / "aliases.yaml").read_text()) or {}
         cands = build_candidates(entries, aliases, rules)
@@ -169,7 +181,7 @@ def main() -> None:
         print(f"{len(cands)} products; {sum(c.decision == 'exclude' for c in cands)} auto-excluded; "
               f"{sum(c.decision == '' for c in cands)} for review -> {a.out}")
     else:
-        print(freeze(a.decided, a.out))
+        print(freeze(a.decided, a.out, a.s8_terms))
 
 
 if __name__ == "__main__":

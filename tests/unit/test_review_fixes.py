@@ -166,3 +166,14 @@ def test_redhat_names_strip_version_and_ubi_bases_excluded():
 def test_sweep_covers_mail_ldap_xmpp_dot():
     from harness.run_image import SWEEP_PORTS
     assert {25, 587, 465, 143, 993, 389, 636, 5222, 853} <= set(SWEEP_PORTS)
+
+
+def test_freeze_refuses_iron_bank_without_terms_ack(tmp_path):
+    p = tmp_path / "d.csv"
+    p.write_text("product,images,sources,memberships,max_pulls,protocol_family,decision,reason,condition,run_args,starttls\n"
+                 "nginx,registry1.dso.mil/ironbank/opensource/nginx/nginx:latest,S8,S8,,web,include,,,,\n")
+    with pytest.raises(ValueError, match="terms"):
+        freeze(p, tmp_path / "c4.csv")
+    ack = tmp_path / "S8-TERMS.csv"
+    ack.write_text("registry,terms_url,terms_read_by,terms_read_on\nregistry1.dso.mil,https://x,Srimukh Yerneni,2026-12-12\n")
+    freeze(p, tmp_path / "c4.csv", s8_terms=ack)

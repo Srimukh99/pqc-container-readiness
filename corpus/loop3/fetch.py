@@ -111,6 +111,41 @@ def parse_cncf_landscape(yaml_text: str) -> list[SourceEntry]:
     return out
 
 
+def parse_ironbank_projects(projects: list[dict]) -> list[SourceEntry]:
+    """Iron Bank (DoD hardened images): repo1.dso.mil project dsop/<vendor>/.../<name> is published as
+    registry1.dso.mil/ironbank/<vendor>/.../<name>. Metadata only; pulling needs the user's own account (S8 rule)."""
+    out = []
+    for p in projects:
+        path = p.get("path_with_namespace") or ""
+        parts = path.split("/")
+        if p.get("archived") or len(parts) < 3 or parts[0] != "dsop":
+            continue
+        out.append(SourceEntry("S8", parts[-1], f"registry1.dso.mil/ironbank/{'/'.join(parts[1:])}:latest"))
+    return out
+
+
+def load_raw_dir(raw: Path) -> list[SourceEntry]:
+    """Parse catalogue pages fetched on the Mac (fetch-loop3-lists.command), by file-name prefix."""
+    out: list[SourceEntry] = []
+    for f in sorted(Path(raw).glob("*.json")):
+        try:
+            payload = json.loads(f.read_text())
+        except ValueError:
+            continue
+        key = f.name.split("-")[0]
+        if key == "s1":
+            out += parse_docker_official(payload)
+        elif key == "s2":
+            out += parse_docker_verified(payload)
+        elif key == "s3s":
+            out += parse_docker_namespace(payload, "S3S", "bitnamisecure")
+        elif key == "s5":
+            out += parse_redhat_catalog(payload)
+        elif key == "s8":
+            out += parse_ironbank_projects(payload if isinstance(payload, list) else [])
+    return out
+
+
 S8_REQUIRED = ("image", "terms_url", "terms_read_by", "terms_read_on")
 
 
