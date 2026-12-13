@@ -96,6 +96,25 @@ def done_images(out: Path) -> set[tuple[str, str]]:
     return seen
 
 
+def done_images_all(paths) -> set[tuple[str, str]]:
+    seen: set[tuple[str, str]] = set()
+    for p in paths:
+        seen |= done_images(Path(p))
+    return seen
+
+
+def claim(claims_dir: Path, image: str, cond: str) -> bool:
+    """Atomically claim (image, condition) for this worker, so parallel workers never measure the same target."""
+    import hashlib, os
+    Path(claims_dir).mkdir(parents=True, exist_ok=True)
+    name = hashlib.sha256(f"{image}|{cond}".encode()).hexdigest()[:32]
+    try:
+        os.close(os.open(Path(claims_dir) / name, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        return True
+    except FileExistsError:
+        return False
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", default=str(REPO / "corpus" / "images.csv"))
@@ -105,18 +124,22 @@ def main() -> None:
     ap.add_argument("--only", default=None, help="stratum prefix, e.g. S1")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--prune", action="store_true", help="remove each non-synthetic image after scanning")
+    ap.add_argument("--claims", default=None, help="shared claims directory for parallel workers")
+    ap.add_argument("--also-done", nargs="*", default=[], help="other results files whose targets count as done")
     a = ap.parse_args()
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     certs = ensure_certs(a.probe_image, (REPO / "results" / "certs").resolve())
-    seen = done_images(out)
+    seen = done_images_all([out, *a.also_done])
     rows = [r for r in csv.DictReader(open(a.corpus)) if not a.only or r["stratum"].startswith(a.only)]
     if a.limit:
         rows = rows[: a.limit]
     for i, row in enumerate(rows, 1):
         image, cond = row["image"], row["condition"] or "C0"
         if (image, cond) in seen:
+            continue
+        if a.claims and not claim(Path(a.claims), image, cond):
             continue
         print(f"[{i}/{len(rows)}] {image} ({row['stratum']}, {cond})", flush=True)
         run_args = expand_run_args(row["run_args"], certs)
