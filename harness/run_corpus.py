@@ -57,6 +57,12 @@ def entrypoint_of(image: str, run_args: list[str]) -> list[str]:
     return list(ep) + list(cmd)
 
 
+def image_created(image: str) -> str | None:
+    """Build date recorded in the image config (local inspect, no registry call): for 'stale images stay classical'."""
+    r = subprocess.run(["docker", "image", "inspect", "--format", "{{.Created}}", image], capture_output=True, text=True)
+    return r.stdout.strip() or None if r.returncode == 0 else None
+
+
 def resolve_platform(image: str, preferred: str) -> str:
     """Pull for the preferred platform; when the image has no build for it (an error, or Docker quietly storing
     the only build it has, as with most Iron Bank images), run that build emulated. Recorded in each record."""
@@ -151,7 +157,7 @@ def main() -> None:
             ep = entrypoint_of(image, run_args)
             facts = static_facts(image, platform)
             pred = predict(facts, ep)
-            meta.update(static=facts.to_dict(), entrypoint=ep,
+            meta.update(static=facts.to_dict(), entrypoint=ep, image_created=image_created(image),
                         prediction={k: {"label": v[0], "reason": v[1]} for k, v in pred.items()})
             slow = row["software"] in SLOW_START or cond == "C1-runtime"
             recs = run_image(image, platform=platform, condition=cond, probe_image=a.probe_image,
