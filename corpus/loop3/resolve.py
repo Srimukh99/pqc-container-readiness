@@ -30,7 +30,7 @@ def hub_repo(image: str):
     return name, tag or "latest"
 
 
-def targets(candidates: Path, projects: list[dict], max_wave: int = 1) -> list[dict]:
+def targets(candidates: Path, projects: list[dict], max_wave: int = 1, min_wave: int = 1) -> list[dict]:
     p1 = {}
     for p in projects:
         path = p.get("path_with_namespace") or ""
@@ -38,8 +38,10 @@ def targets(candidates: Path, projects: list[dict], max_wave: int = 1) -> list[d
             p1[f"registry1.dso.mil/ironbank/{path[5:]}"] = (path, p.get("default_branch") or "master")
     out, seen = [], set()
     for r in csv.DictReader(open(candidates, newline="")):
-        if not r.get("wave") or int(r["wave"]) > max_wave:
+        if not r.get("wave") or not (min_wave <= int(r["wave"]) <= max_wave):
             continue
+        if any(i.startswith("bitnamicharts/") for i in r["images"].split("|")):
+            r["images"] = "|".join(i for i in r["images"].split("|") if not i.startswith("bitnamicharts/"))
         for img in (i for i in r["images"].split("|") if i):
             if img in seen:
                 continue
@@ -68,6 +70,7 @@ def main() -> None:
     t.add_argument("--candidates", type=Path, default=Path("corpus/loop3/candidates.csv"))
     t.add_argument("--raw", type=Path, default=Path("corpus/loop3/sources/raw"))
     t.add_argument("--max-wave", type=int, default=1)
+    t.add_argument("--min-wave", type=int, default=1)
     t.add_argument("--out", type=Path, default=Path("corpus/loop3/wave1-targets.tsv"))
     m = sub.add_parser("merge")
     m.add_argument("results", type=Path)
@@ -80,7 +83,7 @@ def main() -> None:
                 projects += json.loads(f.read_text())
             except ValueError:
                 pass
-        rows = targets(a.candidates, projects, a.max_wave)
+        rows = targets(a.candidates, projects, a.max_wave, a.min_wave)
         with open(a.out, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=["image", "kind", "repo1_path", "branch"], delimiter="\t")
             w.writeheader(); w.writerows(rows)

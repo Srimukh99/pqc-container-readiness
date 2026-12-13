@@ -1,0 +1,2082 @@
+image	kind	repo1_path	branch
+amazon/aws-for-fluent-bit:latest	hub		
+amazon/aws-xray-daemon:latest	hub		
+amazon/cloudwatch-agent:latest	hub		
+lacework/datacollector:latest	hub		
+datadog/agent:latest	hub		
+dynatrace/dynatrace-operator:latest	hub		
+newrelic/infrastructure-bundle:latest	hub		
+newrelic/newrelic-fluentbit-output:latest	hub		
+nginx/nginx-ingress:latest	hub		
+newrelic/nri-kube-events:latest	hub		
+newrelic/nri-kubernetes:latest	hub		
+dynatrace/oneagent:latest	hub		
+percona/percona-xtradb-cluster-operator:latest	hub		
+perconalab/percona-xtradb-cluster-operator:latest	hub		
+portainer/portainer:latest	hub		
+portainer/portainer-ce:latest	hub		
+portainer/agent:latest	hub		
+rancher/rancher-agent:latest	hub		
+rancher/agent:latest	hub		
+grafana/synthetic-monitoring-agent:latest	hub		
+dynatrace/dynatrace-codemodules:latest	hub		
+docker/gordon:latest	hub		
+newrelic/k8s-metadata-injection:latest	hub		
+kong/kong-gateway:latest	hub		
+localstack/localstack:latest	hub		
+netdata/netdata:latest	hub		
+newrelic/nri-ecs:latest	hub		
+docker/ucp-agent:latest	hub		
+mirantis/ucp-agent:latest	hub		
+mirantis/ucp-auth:latest	hub		
+docker/ucp-auth:latest	hub		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/proxyv2:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/istio/proxyv2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.8/proxyv2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio/proxyv2:latest	registry1		
+balena/aarch64-supervisor:latest	hub		
+amazon/aws-alb-ingress-controller:latest	hub		
+amazon/aws-otel-collector:latest	hub		
+datadog/cluster-agent:latest	hub		
+hashicorp/consul-template:latest	hub		
+datadog/docker-dd-agent:latest	hub		
+onlyoffice/documentserver:latest	hub		
+amazon/dynamodb-local:latest	hub		
+docker/ecs-searchdomain-sidecar:latest	hub		
+grafana/agent:latest	hub		
+hashicorp/http-echo:latest	hub		
+oryd/hydra:latest	hub		
+oryd/kratos:latest	hub		
+kong/kubernetes-ingress-controller:latest	hub		
+newrelic/infrastructure:latest	hub		
+newrelic/newrelic-prometheus-configurator:latest	hub		
+sonatype/nexus3:latest	hub		
+newrelic/nrsysmond:latest	hub		
+newrelic/php-daemon:latest	hub		
+atlassian/pipelines-agent:latest	hub		
+atlassian/pipelines-dvcstools:latest	hub		
+portainer/portainer-ee:latest	hub		
+rancher/rancher-webhook:latest	hub		
+datadog/synthetics-private-location-worker:latest	hub		
+docker/ucp-agent-win:latest	hub		
+mirantis/ucp-agent-win:latest	hub		
+docker/ucp-interlock-proxy:latest	hub		
+victoriametrics/victoria-metrics:latest	hub		
+victoriametrics/operator:latest	hub		
+victoriametrics/vmagent:latest	hub		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/istio-operator:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/istio/operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio/operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/postgres/postgresql12:latest	registry1		
+airbyte/webapp:latest	hub		
+balena/armv7hf-supervisor:latest	hub		
+rancher/calico-cni:latest	hub		
+rancher/mirrored-calico-cni:latest	hub		
+rancher/calico-node:latest	hub		
+rancher/mirrored-calico-node:latest	hub		
+docker/compose:latest	hub		
+atlassian/confluence-server:latest	hub		
+rancher/coreos-flannel:latest	hub		
+atlassian/default-image:latest	hub		
+circleci/docker-gc:latest	hub		
+docker/docker-model-backend-llamacpp:latest	hub		
+docker/dockerfile-copy:latest	hub		
+rancher/fleet:latest	hub		
+rancher/gitjob:latest	hub		
+rancher/mirrored-istio-proxyv2:latest	hub		
+rancher/istio-proxyv2:latest	hub		
+atlassian/jira-software:latest	hub		
+cgr.dev/chainguard/k3s:latest	other		
+rancher/k3s:latest	hub		
+newrelic/k8s-events-forwarder:latest	hub		
+rancher/net:latest	hub		
+nginx/nginx-prometheus-exporter:latest	hub		
+oryd/oathkeeper:latest	hub		
+atlassian/pipelines-auth-proxy:latest	hub		
+atlassian/pipelines-docker-daemon:latest	hub		
+rancher/mirrored-prometheus-node-exporter:latest	hub		
+rancher/server:latest	hub		
+redislabs/redisearch:latest	hub		
+ubuntu/squid:latest	hub		
+rancher/system-agent-installer-k3s:latest	hub		
+jetbrains/teamcity-server:latest	hub		
+jetbrains/youtrack:latest	hub		
+zabbix/zabbix-agent:latest	hub		
+zabbix/zabbix-proxy-sqlite3:latest	hub		
+registry1.dso.mil/ironbank/opensource/clamav/clamav:latest	registry1	dsop/opensource/clamav/clamav	development
+registry1.dso.mil/ironbank/opensource/mkdocs:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tomcat9-openjdk11:latest	registry1	dsop/opensource/apache/tomcat9-openjdk11	development
+registry1.dso.mil/ironbank/opensource/jupyterhub/k8s-hub:latest	registry1		
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python:latest	registry1	dsop/nextgen-federal/mistk/mistk-python	development
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk17:latest	registry1	dsop/opensource/gradle/gradle-jdk17	development
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python-cuda:latest	registry1	dsop/nextgen-federal/mistk/mistk-python-cuda	development
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python-cuda-pytorch:latest	registry1	dsop/nextgen-federal/mistk/mistk-python-cuda-pytorch	development
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/kyvernopre:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kyverno/kyvernopre:latest	registry1		
+registry1.dso.mil/ironbank/nirmata/kyvernopre:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/background-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kyverno/kyverno/background-controller:latest	registry1	dsop/opensource/kyverno/kyverno/background-controller	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/pilot:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/istio/pilot:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.8/pilot:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio/pilot:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/reports-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kyverno/kyverno/reports-controller:latest	registry1	dsop/opensource/kyverno/kyverno/reports-controller	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/prometheus-config-reloader:latest	registry1		
+registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader:latest	registry1	dsop/opensource/prometheus-operator/prometheus-config-reloader	development
+registry1.dso.mil/ironbank/opensource/coreos/prometheus-config-reloader:latest	registry1		
+datadog/agent-dev:latest	hub		
+cimg/android:latest	hub		
+rancher/mirrored-calico-pod2daemon-flexvol:latest	hub		
+rancher/calico-pod2daemon-flexvol:latest	hub		
+docker/ecs-secrets-sidecar:latest	hub		
+docker/getting-started:latest	hub		
+intel/intel-gpu-plugin:latest	hub		
+percona/percona-server-mongodb:latest	hub		
+percona/percona-xtradb-cluster:latest	hub		
+testcontainers/sshd:latest	hub		
+temporalio/ui:latest	hub		
+zabbix/zabbix-server-mysql:latest	hub		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/source-controller:latest	registry1		
+registry1.dso.mil/ironbank/fluxcd/source-controller:latest	registry1	dsop/fluxcd/source-controller	development
+registry1.dso.mil/ironbank/gitlab/gitlab/certificates:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/helm-controller:latest	registry1		
+registry1.dso.mil/ironbank/fluxcd/helm-controller:latest	registry1	dsop/fluxcd/helm-controller	development
+registry1.dso.mil/ironbank/anchore/enterprise/enterprise:latest	registry1	dsop/anchore/enterprise/enterprise	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/velero-plugin-for-aws:latest	registry1		
+registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:latest	registry1	dsop/opensource/velero/velero-plugin-for-aws	development
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-base:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/authservice:latest	registry1		
+registry1.dso.mil/ironbank/istio-ecosystem/authservice:latest	registry1	dsop/istio-ecosystem/authservice	development
+registry1.dso.mil/ironbank/opensource/redis/redis7:latest	registry1	dsop/opensource/redis/redis7	development
+registry1.dso.mil/ironbank/redis7:latest	registry1		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/k8s-sidecar:latest	registry1		
+registry1.dso.mil/ironbank/kiwigrid/k8s-sidecar:latest	registry1	dsop/kiwigrid/k8s-sidecar	development
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-webservice:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/argocd:latest	registry1	dsop/big-bang/argocd	development
+registry1.dso.mil/ironbank/opensource/argoproj/argocd:latest	registry1	dsop/opensource/argoproj/argocd	development
+registry1.dso.mil/ironbank/big-bang/grafana/grafana-plugins:latest	registry1	dsop/big-bang/grafana/grafana-plugins	development
+registry1.dso.mil/ironbank/nirmata/policy-reporter/policy-reporter-ui:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-container-registry:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mysql8:latest	registry1		
+registry1.dso.mil/ironbank/bitnami/mysql8:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mysql/mysql8:latest	registry1	dsop/opensource/mysql/mysql8	development
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-workhorse:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jkroepke/kube-webhook-certgen:latest	registry1	dsop/opensource/jkroepke/kube-webhook-certgen	development
+registry1.dso.mil/ironbank/opensource/ingress-nginx/kube-webhook-certgen:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jet/kube-webhook-certgen:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/gitaly:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kiali/kiali-operator:latest	registry1	dsop/opensource/kiali/kiali-operator	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/cert-manager-cainjector:latest	registry1		
+registry1.dso.mil/ironbank/jetstack/cert-manager-cainjector:latest	registry1		
+registry1.dso.mil/ironbank/anchore/enterpriseui/enterpriseui:latest	registry1	dsop/anchore/enterpriseui/enterpriseui	development
+registry1.dso.mil/ironbank/opensource/kyverno/policy-reporter/kyverno-plugin:latest	registry1	dsop/opensource/kyverno/policy-reporter/kyverno-plugin	development
+registry1.dso.mil/ironbank/opensource/apache/active-mq-artemis:latest	registry1	dsop/opensource/apache/active-mq-artemis	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/kiali:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kiali/kiali:latest	registry1	dsop/opensource/kiali/kiali	development
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/minio/operator-sidecar:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/enforcer:latest	registry1		
+registry1.dso.mil/ironbank/neuvector/neuvector/enforcer:latest	registry1		
+registry1.dso.mil/ironbank/opensource/redis/redis6-alpine:latest	registry1	dsop/opensource/redis/redis6-alpine	development
+registry1.dso.mil/ironbank/opensource/redis/redis6:latest	registry1	dsop/opensource/redis/redis6	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/install-cni:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/istio/install-cni:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio/install-cni:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.8/install-cni:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defectdojo/defectdojo:latest	registry1		
+registry1.dso.mil/ironbank/opensource/grafana/alloy-operator:latest	registry1	dsop/opensource/grafana/alloy-operator	development
+registry1.dso.mil/ironbank/opensource/apache/solr-9:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mongodb/mongodb_8.x:latest	registry1	dsop/opensource/mongodb/mongodb_8.x	development
+registry1.dso.mil/ironbank/microfocus/fortify/ssc:latest	registry1	dsop/microfocus/fortify/ssc	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/scanner:latest	registry1		
+registry1.dso.mil/ironbank/neuvector/neuvector/scanner:latest	registry1		
+registry1.dso.mil/ironbank/stackrox/stackrox/scanner-rhel:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/aqua-security/scanner:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/blackbox_exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/prometheus/blackbox_exporter:latest	registry1	dsop/opensource/prometheus/blackbox_exporter	development
+registry1.dso.mil/ironbank/opensource/nodejs/nodejs-current:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/bats:latest	registry1		
+registry1.dso.mil/ironbank/opensource/dduportal/bats:latest	registry1		
+registry1.dso.mil/ironbank/opensource/bats/bats:latest	registry1	dsop/opensource/bats/bats	development
+registry1.dso.mil/ironbank/kubecost/cost-model:latest	registry1		
+registry1.dso.mil/ironbank/neuvector/neuvector/controller:latest	registry1		
+registry1.dso.mil/ironbank/sonatype/nexus/nexus:latest	registry1	dsop/sonatype/nexus/nexus	development
+registry1.dso.mil/ironbank/opensource/mysql/mysql-5.7:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-aspnet-5.0:latest	registry1		
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-appdb:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-appdb	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-appdb-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-appdb-ubi	development
+registry1.dso.mil/ironbank/virtualitics/predict/predict-backend:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mattermost/mattermost:latest	registry1	dsop/opensource/mattermost/mattermost	development
+registry1.dso.mil/ironbank/canonical/ubuntu-pro-stig:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/cfssl-self-sign:latest	registry1	dsop/gitlab/gitlab/cfssl-self-sign	development
+registry1.dso.mil/ironbank/neuvector/neuvector/prometheus-exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubescape/prometheus-exporter:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/prometheus-exporter:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/platform/explore:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/license_management/client_license_management:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/license_management/iviz_licensing:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/predict/predict-frontend:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-aspnet-3.1:latest	registry1		
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-agent:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-agent	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-agent-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-agent-ubi	development
+registry1.dso.mil/ironbank/opensource/maven/maven-openjdk-21:latest	registry1	dsop/opensource/maven/maven-openjdk-21	development
+registry1.dso.mil/ironbank/neuvector/neuvector/manager:latest	registry1		
+registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-csi:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tomcat10-openjdk17:latest	registry1	dsop/opensource/apache/tomcat10-openjdk17	development
+registry1.dso.mil/ironbank/opensource/grafana/tempo-query:latest	registry1	dsop/opensource/grafana/tempo-query	development
+registry1.dso.mil/ironbank/twistlock/console/console:latest	registry1	dsop/twistlock/console/console	development
+registry1.dso.mil/ironbank/opensource/mattermost/mattermost-operator:latest	registry1	dsop/opensource/mattermost/mattermost-operator	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/gatekeeper:latest	registry1		
+registry1.dso.mil/ironbank/opensource/openpolicyagent/gatekeeper:latest	registry1	dsop/opensource/openpolicyagent/gatekeeper	development
+registry1.dso.mil/ironbank/elastic/eck-operator/eck-operator:latest	registry1	dsop/elastic/eck-operator/eck-operator	development
+registry1.dso.mil/ironbank/opensource/elastic/eck-operator:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/velero-plugin-for-microsoft-azure:latest	registry1		
+registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-microsoft-azure:latest	registry1	dsop/opensource/velero/velero-plugin-for-microsoft-azure	development
+registry1.dso.mil/ironbank/opensource/jaegertracing/all-in-one:latest	registry1	dsop/opensource/jaegertracing/all-in-one	development
+registry1.dso.mil/ironbank/opensource/kyverno/kyvernocli:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/snmp_exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/prometheus/snmp_exporter:latest	registry1	dsop/opensource/prometheus/snmp_exporter	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/p1-keycloak-plugin:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/p1-keycloak-plugin:latest	registry1	dsop/big-bang/p1-keycloak-plugin	development
+registry1.dso.mil/ironbank/opensource/gdal/gdal:latest	registry1		
+registry1.dso.mil/ironbank/opensource/maven/maven-openjdk-25:latest	registry1	dsop/opensource/maven/maven-openjdk-25	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8-slim:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8:latest	registry1		
+registry1.dso.mil/ironbank/opensource/redis/redis8-slim:latest	registry1	dsop/opensource/redis/redis8-slim	development
+registry1.dso.mil/ironbank/opensource/redis/redis8:latest	registry1	dsop/opensource/redis/redis8	development
+registry1.dso.mil/ironbank/grafana/grafana-enterprise-logs:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/sig-storage/csi-provisioner:latest	registry1	dsop/opensource/kubernetes-sigs/sig-storage/csi-provisioner	development
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-operator:latest	registry1	dsop/opensource/jaegertracing/jaeger-operator	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-appdb-database:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-appdb-database	development
+registry1.dso.mil/ironbank/opensource/apache/tomcat11:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/trivy-adapter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/goharbor/trivy-adapter:latest	registry1	dsop/opensource/goharbor/trivy-adapter	development
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-runtime-6.0:latest	registry1		
+registry1.dso.mil/ironbank/shadowsedge/shadowllama/ollama:latest	registry1		
+registry1.dso.mil/ironbank/opensource/ollama/ollama:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-mailroom:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/plugins/artifactory:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/artifactory/artifactory:latest	registry1	dsop/jfrog/artifactory/artifactory	development
+registry1.dso.mil/ironbank/jfrog/artifactory/artifactory-oss:latest	registry1	dsop/jfrog/artifactory/artifactory-oss	development
+registry1.dso.mil/ironbank/big-bang/devops-tester:latest	registry1	dsop/big-bang/devops-tester	development
+registry1.dso.mil/ironbank/opensource/adl-initiative/cmi5-player:latest	registry1		
+registry1.dso.mil/ironbank/adl-initiative/catapult/cmi5-player:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/platform/persistence:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/enterprise-logs-provisioner:latest	registry1		
+registry1.dso.mil/ironbank/ironbank/opensource/grafana/enterprise-logs-provisioner:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-pages:latest	registry1		
+registry1.dso.mil/ironbank/bitnami/kafka-exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/metallb/speaker:latest	registry1	dsop/opensource/metallb/speaker	development
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python37:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/alpine-certificates:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/aws-ebs-csi-driver:latest	registry1	dsop/opensource/kubernetes-sigs/aws-ebs-csi-driver	development
+registry1.dso.mil/ironbank/opensource/mongodb/mongodb_7.x:latest	registry1	dsop/opensource/mongodb/mongodb_7.x	development
+registry1.dso.mil/ironbank/grafana/grafana-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/opensource/eclipse/rdf4j-workbench:latest	registry1	dsop/opensource/eclipse/rdf4j-workbench	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/rollout-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/grafana/rollout-operator:latest	registry1	dsop/opensource/grafana/rollout-operator	development
+registry1.dso.mil/ironbank/opensource/cassproject/cass:latest	registry1		
+registry1.dso.mil/ironbank/opensource/maven/maven-openjdk-17:latest	registry1	dsop/opensource/maven/maven-openjdk-17	development
+registry1.dso.mil/ironbank/opensource/apache/nifi-registry:latest	registry1	dsop/opensource/apache/nifi-registry	development
+registry1.dso.mil/ironbank/opensource/adl-initiative/elrr/elrr-external-services:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defectdojo/defectdojo-nginx:latest	registry1	dsop/opensource/defectdojo/defectdojo-nginx	development
+registry1.dso.mil/ironbank/opensource/maptiler/maptiler:latest	registry1		
+registry1.dso.mil/ironbank/opensource/python-gitlab/python-gitlab:latest	registry1	dsop/opensource/python-gitlab/python-gitlab	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/registry-adapter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/neuvector/registry-adapter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/openpolicyagent/opa:latest	registry1	dsop/opensource/openpolicyagent/opa	development
+registry1.dso.mil/ironbank/opensource/apache/tomcat-openjdk11:latest	registry1	dsop/opensource/apache/tomcat-openjdk11	development
+registry1.dso.mil/ironbank/opensource/aws/amazon-eks-pod-identity-webhook:latest	registry1	dsop/opensource/aws/amazon-eks-pod-identity-webhook	development
+registry1.dso.mil/ironbank/canonical/ubuntu-pro-cis-fips-stig:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/confluence-data-center/confluence-node:latest	registry1		
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-ops-manager:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-ops-manager	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-ops-manager-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-ops-manager-ubi	development
+registry1.dso.mil/ironbank/opensource/apache/couchdb_3:latest	registry1	dsop/opensource/apache/couchdb_3	development
+registry1.dso.mil/ironbank/big-bang/sonarqube-10:latest	registry1	dsop/big-bang/sonarqube-10	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-ops-manager:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-ops-manager	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-ops-manager-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-ops-manager-ubi	development
+registry1.dso.mil/ironbank/opensource/apache/tika:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/kafka-native:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/kafka-native:latest	registry1	dsop/opensource/apache/kafka-native	development
+registry1.dso.mil/ironbank/atlassian/jira-data-center/jira-node-lts:latest	registry1		
+registry1.dso.mil/ironbank/opensource/metrostar/singleuser:latest	registry1	dsop/opensource/metrostar/singleuser	development
+registry1.dso.mil/ironbank/opensource/kubernetes/autoscaler:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/autoscaler:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jupyterlab:latest	registry1	dsop/aiml/jupyter/jupyterlab	development
+registry1.dso.mil/ironbank/opensource/jupyter/jupyterlab:latest	registry1	dsop/opensource/jupyter/jupyterlab	development
+registry1.dso.mil/ironbank/opensource/apache/tomcat9-openjdk17:latest	registry1	dsop/opensource/apache/tomcat9-openjdk17	development
+registry1.dso.mil/ironbank/opensource/calico/pod2daemon-flexvol:latest	registry1	dsop/opensource/calico/pod2daemon-flexvol	development
+registry1.dso.mil/ironbank/opensource/kyverno/policy-reporter-kyverno-plugin:latest	registry1		
+registry1.dso.mil/ironbank/nirmata/policy-reporter/policy-reporter-kyverno-plugin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/maven/maven-openjdk-11:latest	registry1	dsop/opensource/maven/maven-openjdk-11	development
+registry1.dso.mil/ironbank/opensource/triton-inference-server/server:latest	registry1		
+registry1.dso.mil/ironbank/fluxcd/image-automation-controller:latest	registry1	dsop/fluxcd/image-automation-controller	development
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/unzip:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/alpine-curl:latest	registry1	dsop/frontiertechnology/cortex/alpine-curl	development
+registry1.dso.mil/ironbank/bitnami/postgres/postgresql11:latest	registry1		
+registry1.dso.mil/ironbank/opensource/postgres/postgresql11:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/istio/ztunnel:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio/ztunnel:latest	registry1		
+registry1.dso.mil/ironbank/bigbang/cluster-auditor/opa-exporter:latest	registry1		
+registry1.dso.mil/ironbank/grafana/grafana/enterprise-metrics:latest	registry1		
+registry1.dso.mil/ironbank/opensource/grafana/enterprise-metrics:latest	registry1	dsop/opensource/grafana/enterprise-metrics	development
+registry1.dso.mil/ironbank/opensource/elestio/languagetool:latest	registry1	dsop/opensource/elestio/languagetool	development
+registry1.dso.mil/ironbank/anchore/engine/engine:latest	registry1		
+registry1.dso.mil/ironbank/opensource/nvidia/cuda:latest	registry1	dsop/opensource/nvidia/cuda	development
+registry1.dso.mil/ironbank/directus/directus:latest	registry1	dsop/directus/directus	development
+registry1.dso.mil/ironbank/confluentinc/cp-base-new:latest	registry1		
+registry1.dso.mil/ironbank/f18-navy-boeing/osee/osee-postgres:latest	registry1	dsop/f18-navy-boeing/osee/osee-postgres	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-operator:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-operator	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-operator-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-operator-ubi	development
+registry1.dso.mil/ironbank/opensource/haproxy/haproxy22:latest	registry1		
+registry1.dso.mil/ironbank/galvanize/galvanize/forge:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/router:latest	registry1	dsop/jfrog/jfrog-xray/router	development
+registry1.dso.mil/ironbank/opensource/sbms/spacefana:latest	registry1		
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-database:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-database	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-init-database-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-init-database-ubi	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-database:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-database	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-database-ubi:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-database-ubi	development
+registry1.dso.mil/ironbank/cypress/included:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pgadmin4:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/sonarqube-9:latest	registry1	dsop/big-bang/sonarqube-9	development
+registry1.dso.mil/ironbank/opensource/metrostar/tip-dependencies:latest	registry1	dsop/opensource/metrostar/tip-dependencies	development
+registry1.dso.mil/ironbank/virtualitics/platform/lmserver:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-frontend:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-backoffice:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tomcat9-openjdk8:latest	registry1	dsop/opensource/apache/tomcat9-openjdk8	development
+registry1.dso.mil/ironbank/anchore/k8s-inventory:latest	registry1		
+registry1.dso.mil/ironbank/opensource/sbms/spacecockpit:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-messaging:latest	registry1		
+registry1.dso.mil/ironbank/galvanize/galvanize/javascript-code-evaluator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/trufflehog/trufflehog3:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-mft-chunkservice:latest	registry1		
+registry1.dso.mil/ironbank/opensource/longhornio/csi-snapshotter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/sig-storage/csi-snapshotter:latest	registry1	dsop/opensource/kubernetes-sigs/sig-storage/csi-snapshotter	development
+registry1.dso.mil/ironbank/ibv/collaboard/cb-copytile:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tomcat8-openjdk8:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-imageresizer:latest	registry1		
+registry1.dso.mil/ironbank/opensource/longhornio/csi-attacher:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/sig-storage/csi-attacher:latest	registry1	dsop/opensource/kubernetes-sigs/sig-storage/csi-attacher	development
+registry1.dso.mil/ironbank/ibv/collaboard/cb-mft-mergeservice:latest	registry1		
+registry1.dso.mil/ironbank/opensource/longhornio/csi-resizer:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/sig-storage/csi-resizer:latest	registry1	dsop/opensource/kubernetes-sigs/sig-storage/csi-resizer	development
+registry1.dso.mil/ironbank/ibv/collaboard/cb-mft-web:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-proxy:latest	registry1		
+registry1.dso.mil/ironbank/security-compass/sd-elements/mod_wsgi:latest	registry1	dsop/security-compass/sd-elements/mod_wsgi	development
+registry1.dso.mil/ironbank/ibv/collaboard/cb-api:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-licensing:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/kube-scheduler:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.21/kube-scheduler:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectversionrestoration:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectimportfallback:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectversioncreation:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-onlineuserinspector:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-licensingsubscriptionpayment:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-auth:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-upgradefallback:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectimporthistory:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/kube-controller-manager:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.21/kube-controller-manager:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectexportfallback:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-corsanywhere:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-mft-cleanerservice:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-copiedtilescleaner:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-copyprojectfallback:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-onlineuserinspectorfallback:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-tileinspector:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectimport:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-copytilehistory:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-copyprojecthistory:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectupgrader:latest	registry1		
+registry1.dso.mil/ironbank/holocron/holocron-dashboard:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/odin/python-sqlite:latest	registry1		
+registry1.dso.mil/ironbank/galvanize/galvanize/java-code-evaluator:latest	registry1		
+registry1.dso.mil/ironbank/holocron/collector-gitlab-scm:latest	registry1		
+registry1.dso.mil/ironbank/diat/aap-mongo:latest	registry1		
+registry1.dso.mil/ironbank/holocron/hygieia/holocron-api:latest	registry1		
+registry1.dso.mil/ironbank/holocron/collector-gitlab-workflow:latest	registry1		
+registry1.dso.mil/ironbank/holocron/collector-sonarqube-project-analysis:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectactivityrestoration:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/kube-apiserver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.21/kube-apiserver:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-publicapi:latest	registry1		
+registry1.dso.mil/ironbank/holocron/collector-jira-workflow:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tomcat-openjdk8:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-mft-storageoperationsservice:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/readiness-checker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kyverno/kyverno/readiness-checker:latest	registry1	dsop/opensource/kyverno/kyverno/readiness-checker	development
+registry1.dso.mil/ironbank/microsoft/microsoft/microsoft-sql-server-2019:latest	registry1		
+registry1.dso.mil/ironbank/microsoft/microsoft/microsoft-sql-server-2019-rhel8:latest	registry1		
+registry1.dso.mil/ironbank/opensource/microsoft-sql-server-2019:latest	registry1		
+registry1.dso.mil/ironbank/elastic/beats/filebeat:latest	registry1	dsop/elastic/beats/filebeat	development
+registry1.dso.mil/ironbank/afdco/malcolm/filebeat:latest	registry1	dsop/afdco/malcolm/filebeat	development
+registry1.dso.mil/ironbank/marquee/logstash/logstash-jdbc-postgres:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-sdk5:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-query:latest	registry1	dsop/opensource/jaegertracing/jaeger-query	development
+registry1.dso.mil/ironbank/opensource/apache/camel-k:latest	registry1		
+registry1.dso.mil/ironbank/opensource/spark-operator/spark-py:latest	registry1	dsop/opensource/spark-operator/spark-py	development
+registry1.dso.mil/ironbank/opensource/defenseunicorns/pepr/controller:latest	registry1	dsop/opensource/defenseunicorns/pepr/controller	development
+registry1.dso.mil/ironbank/kubecost/frontend:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-server:latest	registry1	dsop/jfrog/jfrog-xray/xray-server	development
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-persist:latest	registry1	dsop/jfrog/jfrog-xray/xray-persist	development
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-analysis:latest	registry1	dsop/jfrog/jfrog-xray/xray-analysis	development
+registry1.dso.mil/ironbank/jfrog/xray-analysis:latest	registry1		
+registry1.dso.mil/ironbank/suse/bci/bci-base:latest	registry1		
+registry1.dso.mil/ironbank/pivotal/rabbitmq/rabbitmq38-management:latest	registry1		
+registry1.dso.mil/ironbank/opensource/benthos:latest	registry1		
+registry1.dso.mil/ironbank/opensource/nvidia/gpu-operator:latest	registry1	dsop/opensource/nvidia/gpu-operator	development
+registry1.dso.mil/ironbank/opensource/solr/solr-8:latest	registry1		
+registry1.dso.mil/ironbank/google/distroless13/cc:latest	registry1	dsop/google/distroless13/cc	development
+registry1.dso.mil/ironbank/google/distroless12/cc:latest	registry1	dsop/google/distroless12/cc	development
+registry1.dso.mil/ironbank/google/distroless/cc:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/kafka-bridge:latest	registry1	dsop/opensource/apache/kafka-bridge	development
+registry1.dso.mil/ironbank/opensource/milvusdb/milvus-gpu:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/subspace-planning/base-image:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/weapon-one/base-image:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/project-blue/base-image:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/courseware-editor/base-image:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/courseware/base-image:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/beast-core/base-image:latest	registry1		
+registry1.dso.mil/ironbank/ironbank-pipelines/oscap-podman:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/guacamole/guacamole-server:latest	registry1	dsop/opensource/apache/guacamole/guacamole-server	development
+registry1.dso.mil/ironbank/opensource/apache/tika-tesseract:latest	registry1		
+registry1.dso.mil/ironbank/opensource/canastawiki/canasta:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-collector:latest	registry1	dsop/opensource/jaegertracing/jaeger-collector	development
+registry1.dso.mil/ironbank/opensource/apache/guacamole/guacamole-client:latest	registry1	dsop/opensource/apache/guacamole/guacamole-client	development
+registry1.dso.mil/ironbank/opensource/microsoft-sql-server-2022:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-observability:latest	registry1	dsop/jfrog/jfrog-xray/xray-observability	development
+registry1.dso.mil/ironbank/opensource/prometheus-adapter/prometheus-adapter:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-eda:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/apache-ant110-openjdk-11:latest	registry1	dsop/opensource/apache/apache-ant110-openjdk-11	development
+registry1.dso.mil/ironbank/opensource/docker/registry-v2:latest	registry1	dsop/opensource/docker/registry-v2	development
+registry1.dso.mil/ironbank/opensource/php-apache/php-apache-extended:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/karpenter-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/aws/karpenter/controller:latest	registry1	dsop/opensource/aws/karpenter/controller	development
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-es-index-cleaner:latest	registry1	dsop/opensource/jaegertracing/jaeger-es-index-cleaner	development
+registry1.dso.mil/ironbank/opensource/nvidia/k8s-device-plugin:latest	registry1	dsop/opensource/nvidia/k8s-device-plugin	development
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/sig-storage/snapshot-controller:latest	registry1	dsop/opensource/kubernetes-sigs/sig-storage/snapshot-controller	development
+registry1.dso.mil/ironbank/crunchy-data/postgres/postgis:latest	registry1		
+registry1.dso.mil/ironbank/opensource/strimzi/operator:latest	registry1	dsop/opensource/strimzi/operator	development
+registry1.dso.mil/ironbank/opensource/triton-inference-server/tritonserver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/nvidia/gpu-operator-validator:latest	registry1	dsop/opensource/nvidia/gpu-operator-validator	development
+registry1.dso.mil/ironbank/opensource/apache/hop:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/hop/hop-web:latest	registry1		
+registry1.dso.mil/ironbank/sonatype/nexus-iq-server/nexus-iq-server:latest	registry1	dsop/sonatype/nexus-iq-server/nexus-iq-server	development
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-agent:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-ruby:latest	registry1		
+registry1.dso.mil/ironbank/opensource/ffmpeg:latest	registry1	dsop/opensource/ffmpeg	development
+registry1.dso.mil/ironbank/rocketchat/rocketchat:latest	registry1	dsop/rocketchat/rocketchat	development
+registry1.dso.mil/ironbank/mageai/mageai:latest	registry1		
+registry1.dso.mil/ironbank/opensource/nvidia/dcgm-exporter:latest	registry1	dsop/opensource/nvidia/dcgm-exporter	development
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk11:latest	registry1	dsop/opensource/gradle/gradle-jdk11	development
+registry1.dso.mil/ironbank/virtualitics/predict/predict-project-afgsc:latest	registry1		
+registry1.dso.mil/ironbank/hashicorp/vault-enterprise-fips:latest	registry1		
+registry1.dso.mil/ironbank/kong/kong/kongee:latest	registry1	dsop/kong/kong/kongee	development
+registry1.dso.mil/ironbank/cluster-auditor/opa-collector:latest	registry1		
+registry1.dso.mil/ironbank/opensource/owasp-zap/owasp-zap-stable:latest	registry1		
+registry1.dso.mil/ironbank/opensource/yetanalytics/sql-lrs:latest	registry1		
+registry1.dso.mil/ironbank/elastic/beats/heartbeat:latest	registry1	dsop/elastic/beats/heartbeat	development
+registry1.dso.mil/ironbank/gitlab/gitlab/gitlab-rails:latest	registry1		
+registry1.dso.mil/ironbank/opensource/redis/redis5:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-enterprise-control-center:latest	registry1		
+registry1.dso.mil/ironbank/parabol/parabol:latest	registry1	dsop/parabol/parabol	development
+registry1.dso.mil/ironbank/opensource/kubernetes/autoscaler/recommender:latest	registry1	dsop/opensource/kubernetes/autoscaler/recommender	development
+registry1.dso.mil/ironbank/microfocus/fortify/sca:latest	registry1	dsop/microfocus/fortify/sca	development
+registry1.dso.mil/ironbank/confluentinc/cp-schema-registry:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/autoscaler/updater:latest	registry1	dsop/opensource/kubernetes/autoscaler/updater	development
+registry1.dso.mil/ironbank/canonical/chiselled/dotnet-deps:latest	registry1		
+registry1.dso.mil/ironbank/ironbank-pipelines/rootless-podman:latest	registry1		
+registry1.dso.mil/ironbank/opensource/falcosecurity/falcosidekick-ui:latest	registry1	dsop/opensource/falcosecurity/falcosidekick-ui	development
+registry1.dso.mil/ironbank/opensource/argoproj/argocli:latest	registry1	dsop/opensource/argoproj/argocli	development
+registry1.dso.mil/ironbank/opensource/tektoncd/controller:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/coverity/coverity-analysis:latest	registry1	dsop/synopsys/coverity/coverity-analysis	development
+registry1.dso.mil/ironbank/opensource/calico/cni:latest	registry1	dsop/opensource/calico/cni	development
+registry1.dso.mil/ironbank/mathworks/matlab/matlab-with-desktop:latest	registry1	dsop/mathworks/matlab/matlab-with-desktop	development
+registry1.dso.mil/ironbank/opensource/haproxy/haproxy24:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/triggers/webhook:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/webhook:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/webhook:latest	registry1		
+registry1.dso.mil/ironbank/opensource/aws/karpenter/webhook:latest	registry1	dsop/opensource/aws/karpenter/webhook	development
+registry1.dso.mil/ironbank/opensource/kubernetes/kubeadm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.21/kubeadm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/maven/maven-openjdk-8:latest	registry1		
+registry1.dso.mil/ironbank/coder/coder-enterprise/coder-service-2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/uds/uds-identity-config:latest	registry1	dsop/opensource/defenseunicorns/uds/uds-identity-config	development
+registry1.dso.mil/ironbank/opensource/goharbor/notary-signer:latest	registry1		
+registry1.dso.mil/ironbank/opensource/python/python-pipenv/pipenv-python37-310:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/jira-node-813:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gruntwork-io/terragrunt:latest	registry1	dsop/opensource/gruntwork-io/terragrunt	development
+registry1.dso.mil/ironbank/opensource/php-apache/php-apache:latest	registry1	dsop/opensource/php-apache/php-apache	development
+registry1.dso.mil/ironbank/opensource/opentofu:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectexporthistory:latest	registry1		
+registry1.dso.mil/ironbank/ibv/collaboard/cb-projectexport:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab-runner/ubi-fips-base:latest	registry1	dsop/gitlab/gitlab-runner/ubi-fips-base	development
+registry1.dso.mil/ironbank/opensource/stig-manager/stig-manager:latest	registry1	dsop/opensource/stig-manager/stig-manager	development
+registry1.dso.mil/ironbank/opensource/stig-manager:latest	registry1		
+registry1.dso.mil/ironbank/opensource/goharbor/notary-server:latest	registry1		
+registry1.dso.mil/ironbank/opensource/postgres/postgresql96:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-server-connect:latest	registry1		
+registry1.dso.mil/ironbank/opensource/minio/console:latest	registry1		
+registry1.dso.mil/ironbank/opensource/fluentd/fluentd-kubernetes-daemonset:latest	registry1	dsop/opensource/fluentd/fluentd-kubernetes-daemonset	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/trust-manager:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jetstack/trust-manager:latest	registry1		
+registry1.dso.mil/ironbank/elastic/beats/metricbeat:latest	registry1	dsop/elastic/beats/metricbeat	development
+registry1.dso.mil/ironbank/aiml/jupyter/jupyterlab-gpu:latest	registry1	dsop/aiml/jupyter/jupyterlab-gpu	development
+registry1.dso.mil/ironbank/opensource/jupyter/jupyterlab-gpu:latest	registry1	dsop/opensource/jupyter/jupyterlab-gpu	development
+registry1.dso.mil/ironbank/opensource/yetanalytics/lrs-pipe:latest	registry1		
+registry1.dso.mil/ironbank/appgate/sdp-dnsmasq:latest	registry1	dsop/appgate/sdp-dnsmasq	development
+registry1.dso.mil/ironbank/opensource/envoy_proxy/envoy-distroless:latest	registry1	dsop/opensource/envoy_proxy/envoy-distroless	development
+registry1.dso.mil/ironbank/appgate/sdp-headless-driver:latest	registry1	dsop/appgate/sdp-headless-driver	development
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk8:latest	registry1	dsop/opensource/gradle/gradle-jdk8	development
+registry1.dso.mil/ironbank/opensource/apache/tomcat10-openjdk21:latest	registry1	dsop/opensource/apache/tomcat10-openjdk21	development
+registry1.dso.mil/ironbank/opensource/jupyterhub/k8s-image-awaiter:latest	registry1		
+registry1.dso.mil/ironbank/mitekanalytics/coordinator:latest	registry1	dsop/mitekanalytics/coordinator	development
+registry1.dso.mil/ironbank/hashicorp/vault-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/hashicorp/secure-secrets-management/vault-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.7/proxyv2-1.7:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.8/operator:latest	registry1		
+registry1.dso.mil/ironbank/security-compass/sd-elements/reporting:latest	registry1	dsop/security-compass/sd-elements/reporting	development
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-policyenforcer:latest	registry1	dsop/jfrog/jfrog-xray/xray-policyenforcer	development
+registry1.dso.mil/ironbank/opensource/mariadb/mariadb105:latest	registry1		
+registry1.dso.mil/ironbank/opensource/trufflehog/trufflehog:latest	registry1		
+registry1.dso.mil/ironbank/opensource/goharbor/harbor-db:latest	registry1	dsop/opensource/goharbor/harbor-db	development
+registry1.dso.mil/ironbank/confluentinc/confluent-init-container:latest	registry1		
+registry1.dso.mil/ironbank/mitekanalytics/worker:latest	registry1	dsop/mitekanalytics/worker	development
+registry1.dso.mil/ironbank/aiml/airflow/airflow-scheduler:latest	registry1		
+registry1.dso.mil/ironbank/bitnami/airflow-scheduler:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-runtime5:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-ksqldb-server:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/bitbucket-data-center/bitbucket-node-lts:latest	registry1		
+registry1.dso.mil/ironbank/aiml/airflow/airflow-worker:latest	registry1		
+registry1.dso.mil/ironbank/bitnami/airflow-worker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/aws-load-balancer-controller:latest	registry1	dsop/opensource/kubernetes-sigs/aws-load-balancer-controller	development
+registry1.dso.mil/ironbank/opensource/envoy_proxy/community/gateway:latest	registry1	dsop/opensource/envoy_proxy/community/gateway	development
+registry1.dso.mil/ironbank/opensource/external-secrets/kubernetes-external-secrets:latest	registry1		
+registry1.dso.mil/ironbank/opensource/godaddy/kubernetes-external-secrets:latest	registry1		
+registry1.dso.mil/ironbank/elastic/apm-server/apm-server:latest	registry1	dsop/elastic/apm-server/apm-server	development
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-kubernetes:latest	registry1		
+registry1.dso.mil/ironbank/bigbang/fluentd-aggregator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/zeek/zeek:latest	registry1	dsop/opensource/zeek/zeek	development
+registry1.dso.mil/ironbank/afdco/malcolm/zeek:latest	registry1	dsop/afdco/malcolm/zeek	development
+registry1.dso.mil/ironbank/opensource/goharbor/chartmuseum:latest	registry1		
+registry1.dso.mil/ironbank/opensource/chartmuseum/chartmuseum:latest	registry1	dsop/opensource/chartmuseum/chartmuseum	development
+registry1.dso.mil/ironbank/opensource/vale/vale:latest	registry1	dsop/opensource/vale/vale	development
+registry1.dso.mil/ironbank/opensource/triton-inference-server/cts-triton:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/cloud-provider-aws:latest	registry1	dsop/opensource/kubernetes/cloud-provider-aws	development
+registry1.dso.mil/ironbank/confluentinc/cp-enterprise-replicator:latest	registry1		
+registry1.dso.mil/ironbank/cypress/browsers-nodejs14-edge:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-runtime-2.1:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gitlab-triage/gitlab-triage:latest	registry1	dsop/opensource/gitlab-triage/gitlab-triage	development
+registry1.dso.mil/ironbank/opensource/tektoncd/entrypoint:latest	registry1		
+registry1.dso.mil/ironbank/opensource/elasticdump/elasticsearch-dump:latest	registry1	dsop/opensource/elasticdump/elasticsearch-dump	development
+registry1.dso.mil/ironbank/diat/aap-python:latest	registry1		
+registry1.dso.mil/ironbank/security-compass/sd-elements/postgres-bespoke:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/nop:latest	registry1		
+registry1.dso.mil/ironbank/mitre/saf/heimdall-lite:latest	registry1		
+registry1.dso.mil/ironbank/pivotal/rabbitmq/rabbitmq38:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cfs-expansionworker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pgvector/pgvector17:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-cfssl:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-cfssl:latest	registry1	dsop/blackduck/blackduck/blackduck-cfssl	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-logstash:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-logstash:latest	registry1	dsop/blackduck/blackduck/blackduck-logstash	development
+registry1.dso.mil/ironbank/opensource/adl-initiative/elrr/elrr-aggregator:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-webapp:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-webapp:latest	registry1	dsop/blackduck/blackduck/blackduck-webapp	development
+registry1.dso.mil/ironbank/opensource/blind-oracle/cortex-tenant:latest	registry1	dsop/opensource/blind-oracle/cortex-tenant	development
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube9-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-scan:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-scan:latest	registry1	dsop/blackduck/blackduck/blackduck-scan	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-nginx:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-nginx:latest	registry1	dsop/blackduck/blackduck/blackduck-nginx	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-jobrunner:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-jobrunner:latest	registry1	dsop/blackduck/blackduck/blackduck-jobrunner	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-client:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-matchengine:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-matchengine:latest	registry1	dsop/blackduck/blackduck/blackduck-matchengine	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-orchestration:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-orchestration:latest	registry1	dsop/blackduck/blackduck/blackduck-orchestration	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-documentation:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-documentation:latest	registry1	dsop/blackduck/blackduck/blackduck-documentation	development
+registry1.dso.mil/ironbank/opensource/istio-1.8/proxyv2-1.8:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-authentication:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-authentication:latest	registry1	dsop/blackduck/blackduck/blackduck-authentication	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-registration:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-registration:latest	registry1	dsop/blackduck/blackduck/blackduck-registration	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-postgres:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-redis:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-redis:latest	registry1	dsop/blackduck/blackduck/blackduck-redis	development
+registry1.dso.mil/ironbank/opensource/tektoncd/dashboard:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-webui:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-portal:latest	registry1		
+registry1.dso.mil/ironbank/crunchy-data/postgres-operator:latest	registry1	dsop/crunchy-data/postgres-operator	development
+registry1.dso.mil/ironbank/opensource/zalando/postgres-operator:latest	registry1	dsop/opensource/zalando/postgres-operator	development
+registry1.dso.mil/ironbank/opensource/gimlet-io/capacitor:latest	registry1	dsop/opensource/gimlet-io/capacitor	development
+registry1.dso.mil/ironbank/mitre/saf/heimdall2:latest	registry1		
+registry1.dso.mil/ironbank/ortussolutions/commandbox:latest	registry1	dsop/ortussolutions/commandbox	development
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-upload-cache:latest	registry1		
+registry1.dso.mil/ironbank/elastic/beats/packetbeat:latest	registry1	dsop/elastic/beats/packetbeat	development
+registry1.dso.mil/ironbank/atlassian/jira-data-center/jira-lts-10.3:latest	registry1	dsop/atlassian/jira-data-center/jira-lts-10.3	development
+registry1.dso.mil/ironbank/big-bang/dind-alpine:latest	registry1	dsop/big-bang/dind-alpine	development
+registry1.dso.mil/ironbank/opensource/kubevirt/virt-handler:latest	registry1	dsop/opensource/kubevirt/virt-handler	development
+registry1.dso.mil/ironbank/opensource/dependency-track/api:latest	registry1	dsop/opensource/dependency-track/api	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cfs-currentvalueworker:latest	registry1		
+registry1.dso.mil/ironbank/appgate/sdp-k8s-injector:latest	registry1	dsop/appgate/sdp-k8s-injector	development
+registry1.dso.mil/ironbank/ironbank-pipelines/shellcheck:latest	registry1		
+registry1.dso.mil/ironbank/opensource/shellcheck/shellcheck:latest	registry1	dsop/opensource/shellcheck/shellcheck	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-actionworker:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-api:latest	registry1		
+registry1.dso.mil/ironbank/opensource/postgres/postgresql-15/postgis15:latest	registry1	dsop/opensource/postgres/postgresql-15/postgis15	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cfs-recurringmetadataworker:latest	registry1		
+registry1.dso.mil/ironbank/redhat/go/go-toolset-ubi9:latest	registry1	dsop/redhat/go/go-toolset-ubi9	development
+registry1.dso.mil/ironbank/redhat/go/go-toolset:latest	registry1	dsop/redhat/go/go-toolset	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-recurringagedruleworker:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-rulematchworker:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-recurringexpiredruleworker:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/core/core-mm:latest	registry1	dsop/cloudbees/core/core-mm	development
+registry1.dso.mil/ironbank/elastic/ent-search/ent-search:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-ruleworker:latest	registry1		
+registry1.dso.mil/ironbank/coder/coder-enterprise/coder-service:latest	registry1		
+registry1.dso.mil/ironbank/coder-enterprise/coder-enterprise/coder-service:latest	registry1		
+registry1.dso.mil/ironbank/opensource/adl-initiative/elrr/elrr-services:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/utilities:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tflint/tflint:latest	registry1	dsop/opensource/tflint/tflint	development
+registry1.dso.mil/ironbank/atlassian/confluence-data-center/confluence-lts-9.2:latest	registry1	dsop/atlassian/confluence-data-center/confluence-lts-9.2	development
+registry1.dso.mil/ironbank/opensource/ansible/ansible-operator:latest	registry1	dsop/opensource/ansible/ansible-operator	development
+registry1.dso.mil/ironbank/cloudbees/core/agent:latest	registry1	dsop/cloudbees/core/agent	development
+registry1.dso.mil/ironbank/kubeflow/argoproj/workflow-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/argoproj/workflow-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache-pulsar/pulsar-all:latest	registry1	dsop/opensource/apache-pulsar/pulsar-all	development
+registry1.dso.mil/ironbank/confluentinc/cp-base-java:latest	registry1		
+registry1.dso.mil/ironbank/opensource/helm/chart-testing:latest	registry1	dsop/opensource/helm/chart-testing	development
+registry1.dso.mil/ironbank/aiml/r/shiny:latest	registry1		
+registry1.dso.mil/ironbank/opensource/r/shiny:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/function-go-templating:latest	registry1		
+registry1.dso.mil/ironbank/sabelsystems/open-webui:latest	registry1	dsop/sabelsystems/open-webui	development
+registry1.dso.mil/ironbank/opensource/open-webui/open-webui:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/fisheye-crucible:latest	registry1	dsop/atlassian/fisheye-crucible	development
+registry1.dso.mil/ironbank/atlassian/fisheye-crucible-alpine:latest	registry1	dsop/atlassian/fisheye-crucible-alpine	development
+registry1.dso.mil/ironbank/opensource/sqlite/sqlite:latest	registry1	dsop/opensource/sqlite/sqlite	development
+registry1.dso.mil/ironbank/opensource/kubernetes-e2e-test/dnsutils:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gohugo/hugo-extended:latest	registry1	dsop/opensource/gohugo/hugo-extended	development
+registry1.dso.mil/ironbank/tpc/tak/generate-ts-ca:latest	registry1	dsop/tpc/tak/generate-ts-ca	development
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/cert-manager-acmesolver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jetstack/cert-manager-acmesolver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/adl-initiative/elrr/elrr-data-sync:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kube-scheduler-1.19:latest	registry1		
+registry1.dso.mil/ironbank/opensource/k8ssandra/cass-management-api:latest	registry1	dsop/opensource/k8ssandra/cass-management-api	development
+registry1.dso.mil/ironbank/opensource/cockroachdb/cockroachdb:latest	registry1		
+registry1.dso.mil/ironbank/invicti/acunetix/wvs:latest	registry1	dsop/invicti/acunetix/wvs	development
+registry1.dso.mil/ironbank/opensource/owasp-zap/owasp-zap:latest	registry1	dsop/opensource/owasp-zap/owasp-zap	development
+registry1.dso.mil/ironbank/opensource/deuxfleurs-org/garage:latest	registry1	dsop/opensource/deuxfleurs-org/garage	development
+registry1.dso.mil/ironbank/opensource/k6/k6:latest	registry1	dsop/opensource/k6/k6	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-exchangewebservices:latest	registry1		
+registry1.dso.mil/ironbank/hashicorp/boundary:latest	registry1		
+registry1.dso.mil/ironbank/opensource/dependency-track/frontend:latest	registry1	dsop/opensource/dependency-track/frontend	development
+registry1.dso.mil/ironbank/opensource/trafiklabs/traefik/traefik-auth-forward:latest	registry1		
+registry1.dso.mil/ironbank/opensource/cilium/tetragon:latest	registry1	dsop/opensource/cilium/tetragon	development
+registry1.dso.mil/ironbank/cloudbees/core/core-oc:latest	registry1	dsop/cloudbees/core/core-oc	development
+registry1.dso.mil/ironbank/radiantone/fid:latest	registry1		
+registry1.dso.mil/ironbank/opensource/k8ssandra/system-logger:latest	registry1	dsop/opensource/k8ssandra/system-logger	development
+registry1.dso.mil/ironbank/opensource/synadia/nats-box:latest	registry1	dsop/opensource/synadia/nats-box	development
+registry1.dso.mil/ironbank/radiusmethod/socketzero/receiver:latest	registry1	dsop/radiusmethod/socketzero/receiver	development
+registry1.dso.mil/ironbank/opensource/intuit/karate:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/ingress-nginx-controller:latest	registry1	dsop/afrl-dcgs/stream/ingress-nginx-controller	development
+registry1.dso.mil/ironbank/synopsys/codedx/codedx-docker-tomcat-base:latest	registry1	dsop/synopsys/codedx/codedx-docker-tomcat-base	development
+registry1.dso.mil/ironbank/blackduck/codedx/codedx-docker-tomcat-base:latest	registry1	dsop/blackduck/codedx/codedx-docker-tomcat-base	development
+registry1.dso.mil/ironbank/opensource/zalando/logical-backup:latest	registry1	dsop/opensource/zalando/logical-backup	development
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/function-patch-and-transform:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-resourcedirectoryworker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/fluentd/fluentd-elasticsearch:latest	registry1	dsop/opensource/fluentd/fluentd-elasticsearch	development
+registry1.dso.mil/ironbank/kubecost/kubecost-modeling:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/cassandra-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-keycloak:latest	registry1		
+registry1.dso.mil/ironbank/opensource/r/r-studio:latest	registry1		
+registry1.dso.mil/ironbank/kubecost/kubecost-network-costs:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jre11:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-sharepoint:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kube-scheduler-1.20:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-teams:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-loganalytics-watcher:latest	registry1		
+registry1.dso.mil/ironbank/opensource/falcosecurity/falco-exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/vllm/vllm-openai:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort/aggregator-exe:latest	registry1		
+registry1.dso.mil/ironbank/gitlab/gitlab/git-base:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort/rf-scan-exe:latest	registry1		
+registry1.dso.mil/ironbank/opensource/goharbor/harbor-log:latest	registry1	dsop/opensource/goharbor/harbor-log	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-networkwatcher:latest	registry1		
+registry1.dso.mil/ironbank/opensource/openpolicyagent/conftest:latest	registry1	dsop/opensource/openpolicyagent/conftest	development
+registry1.dso.mil/ironbank/opensource/quay/clair:latest	registry1	dsop/opensource/quay/clair	development
+registry1.dso.mil/ironbank/opensource/tektoncd/triggers/controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/virt-operator:latest	registry1	dsop/opensource/kubevirt/virt-operator	development
+registry1.dso.mil/ironbank/rapidfort/rfpubsub-exe:latest	registry1		
+registry1.dso.mil/ironbank/opensource/k8ssandra/medusa:latest	registry1	dsop/opensource/k8ssandra/medusa	development
+registry1.dso.mil/ironbank/rapidfort/frontrow:latest	registry1		
+registry1.dso.mil/ironbank/contrast-security/contrast/contrast:latest	registry1		
+registry1.dso.mil/ironbank/kubecost/cluster-controller:latest	registry1	dsop/kubecost/cluster-controller	development
+registry1.dso.mil/ironbank/rapidfort/iso-master-exe:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-resourcedirectoryapi:latest	registry1		
+registry1.dso.mil/ironbank/opensource/lovasoa/wbo:latest	registry1	dsop/opensource/lovasoa/wbo	development
+registry1.dso.mil/ironbank/cybersoft-operating-corp/vstk:latest	registry1	dsop/cybersoft-operating-corp/vstk	development
+registry1.dso.mil/ironbank/via-science/tac/bigchaindb:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk21:latest	registry1	dsop/opensource/gradle/gradle-jdk21	development
+registry1.dso.mil/ironbank/afrl-dcgs/stream/ebs-csi-driver/volume-modifier-for-k8s:latest	registry1	dsop/afrl-dcgs/stream/ebs-csi-driver/volume-modifier-for-k8s	development
+registry1.dso.mil/ironbank/opensource/istio-1.7/install-cni-1.7:latest	registry1		
+registry1.dso.mil/ironbank/kong/kong/kongkic:latest	registry1	dsop/kong/kong/kongkic	development
+registry1.dso.mil/ironbank/rapidfort/vulns-db:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/packages/cfs-checkovinput:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/triggers/eventlistenersink:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cfs-graphnotificationworker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/haproxy/haproxy32:latest	registry1	dsop/opensource/haproxy/haproxy32	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-2xauthservice:latest	registry1		
+registry1.dso.mil/ironbank/opensource/vector-im/element-web:latest	registry1	dsop/opensource/vector-im/element-web	development
+registry1.dso.mil/ironbank/opensource/molecule/molecule:latest	registry1	dsop/opensource/molecule/molecule	development
+registry1.dso.mil/ironbank/opensource/tektoncd/triggers/interceptors:latest	registry1		
+registry1.dso.mil/ironbank/valley-tech-systems/selenium-python:latest	registry1	dsop/valley-tech-systems/selenium-python	development
+registry1.dso.mil/ironbank/opensource/openpolicyagent/opa-envoy-plugin:latest	registry1	dsop/opensource/openpolicyagent/opa-envoy-plugin	development
+registry1.dso.mil/ironbank/cypress/base-nodejs14:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-family-aws:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/virt-api:latest	registry1	dsop/opensource/kubevirt/virt-api	development
+registry1.dso.mil/ironbank/opensource/kubevirt/virt-controller:latest	registry1	dsop/opensource/kubevirt/virt-controller	development
+registry1.dso.mil/ironbank/opensource/openpolicyagent/kube-mgmt:latest	registry1	dsop/opensource/openpolicyagent/kube-mgmt	development
+bitnamilegacy/php-fpm:latest	hub		
+bitnamisecure/php-fpm:latest	hub		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-powershell-input:latest	registry1		
+registry1.dso.mil/ironbank/ivx/yet-another-cloudwatch-exporter:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-aadauthwatcher:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/argoproj/argoexec:latest	registry1		
+registry1.dso.mil/ironbank/opensource/argoproj/argoexec:latest	registry1		
+registry1.dso.mil/ironbank/crunchy-data/crunchy-pgbackrest:latest	registry1	dsop/crunchy-data/crunchy-pgbackrest	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-urlwatcher:latest	registry1		
+registry1.dso.mil/ironbank/security-compass/sd-elements/openssl:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jre8:latest	registry1	dsop/opensource/gradle/gradle-jre8	development
+registry1.dso.mil/ironbank/opensource/harness/plugins/s3:latest	registry1		
+registry1.dso.mil/ironbank/aws/aws-controllers-k8s/s3:latest	registry1		
+registry1.dso.mil/ironbank/aws/aws-controllers-k8s/apigatewayv2:latest	registry1		
+registry1.dso.mil/ironbank/appgate/sdp-operator:latest	registry1	dsop/appgate/sdp-operator	development
+registry1.dso.mil/ironbank/dabealu/zookeeper-exporter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jupyterhub/k8s-secret-sync:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-storage:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-storage:latest	registry1	dsop/blackduck/blackduck/blackduck-storage	development
+registry1.dso.mil/ironbank/opensource/percona/mongodb-operator:latest	registry1	dsop/opensource/percona/mongodb-operator	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-awswatcher:latest	registry1		
+registry1.dso.mil/ironbank/opensource/k8ssandra/cassandra-reaper:latest	registry1	dsop/opensource/k8ssandra/cassandra-reaper	development
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-es-rollover:latest	registry1	dsop/opensource/jaegertracing/jaeger-es-rollover	development
+registry1.dso.mil/ironbank/cloudbees/cbflow/cbflow-repository:latest	registry1	dsop/cloudbees/cbflow/cbflow-repository	development
+registry1.dso.mil/ironbank/opensource/jetstack/cert-manager-package-debian:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/cert-manager-package-debian:latest	registry1		
+registry1.dso.mil/ironbank/opensource/aquasec/tfsec:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tfsec/tfsec:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-elasticwatcher:latest	registry1		
+registry1.dso.mil/ironbank/opensource/odoo/odoo-enterprise:latest	registry1	dsop/opensource/odoo/odoo-enterprise	development
+registry1.dso.mil/ironbank/aws/aws-controllers-k8s/elasticache:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-acaswatcher:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-skypewatcher:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mysqld_exporter:latest	registry1		
+registry1.dso.mil/ironbank/afdco/prometheus/mysqld_exporter:latest	registry1	dsop/afdco/prometheus/mysqld_exporter	development
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-apiserver:latest	registry1	dsop/opensource/kubevirt/cdi-apiserver	development
+registry1.dso.mil/ironbank/opensource/getporter/porter-agent:latest	registry1	dsop/opensource/getporter/porter-agent	development
+registry1.dso.mil/ironbank/regscale/regscale:latest	registry1	dsop/regscale/regscale	development
+registry1.dso.mil/ironbank/opensource/tektoncd/kubeconfigwriter:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/cbflow/cbflow-server:latest	registry1	dsop/cloudbees/cbflow/cbflow-server	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-sqlwatcher:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/cbflow/cbflow-web:latest	registry1	dsop/cloudbees/cbflow/cbflow-web	development
+registry1.dso.mil/ironbank/kong/kong/kongmesh:latest	registry1	dsop/kong/kong/kongmesh	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-logrhythmwatcher:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-recurringgraphworker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/grpc/grpc-python:latest	registry1		
+registry1.dso.mil/ironbank/dla/helm/helm-fips:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/cbflow/cbflow-dois:latest	registry1	dsop/cloudbees/cbflow/cbflow-dois	development
+registry1.dso.mil/ironbank/valley-tech-systems/boringtun:latest	registry1	dsop/valley-tech-systems/boringtun	development
+registry1.dso.mil/ironbank/opensource/apache/tomee-openjdk8:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/cbflow/cbflow-agent:latest	registry1	dsop/cloudbees/cbflow/cbflow-agent	development
+registry1.dso.mil/ironbank/opensource/mattermost/mattermost-lts:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/appserver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/simis-cms:latest	registry1	dsop/opensource/simis-cms	development
+registry1.dso.mil/ironbank/opensource/polygon/polygon-edge:latest	registry1		
+registry1.dso.mil/ironbank/kong/kong/kuma:latest	registry1	dsop/kong/kong/kuma	development
+bitnamilegacy/apache-exporter:latest	hub		
+bitnamisecure/apache-exporter:latest	hub		
+registry1.dso.mil/ironbank/cypress/browsers-nodejs14-chrome:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/mediaserver:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/envoyproxy/gateway:latest	registry1	dsop/soacloud/envoyproxy/gateway	development
+registry1.dso.mil/ironbank/opensource/loft-sh/vcluster:latest	registry1	dsop/opensource/loft-sh/vcluster	development
+registry1.dso.mil/ironbank/synopsys/seeker/seeker-postgres:latest	registry1	dsop/synopsys/seeker/seeker-postgres	development
+registry1.dso.mil/ironbank/blackduck/seeker/seeker-postgres:latest	registry1	dsop/blackduck/seeker/seeker-postgres	development
+registry1.dso.mil/ironbank/opensource/kubernetes/kubernetesui/dashboard:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/star/star:latest	registry1	dsop/cloudfit/star/star	development
+registry1.dso.mil/ironbank/opensource/tile38/tile38:latest	registry1	dsop/opensource/tile38/tile38	development
+registry1.dso.mil/ironbank/opensource/percona/percona-backup-mongodb:latest	registry1	dsop/opensource/percona/percona-backup-mongodb	development
+registry1.dso.mil/ironbank/opensource/cilium/tetragon-operator:latest	registry1	dsop/opensource/cilium/tetragon-operator	development
+registry1.dso.mil/ironbank/tpc/tak/tak-server-db:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tchiotludo/akhq:latest	registry1	dsop/opensource/tchiotludo/akhq	development
+registry1.dso.mil/ironbank/synopsys/codedx/codedx-docker-tomcat:latest	registry1	dsop/synopsys/codedx/codedx-docker-tomcat	development
+registry1.dso.mil/ironbank/blackduck/codedx/codedx-docker-tomcat:latest	registry1	dsop/blackduck/codedx/codedx-docker-tomcat	development
+registry1.dso.mil/ironbank/synopsys/seeker/seeker-server:latest	registry1	dsop/synopsys/seeker/seeker-server	development
+registry1.dso.mil/ironbank/blackduck/seeker/seeker-server:latest	registry1	dsop/blackduck/seeker/seeker-server	development
+registry1.dso.mil/ironbank/f18-navy-boeing/osee/osee-hsql:latest	registry1	dsop/f18-navy-boeing/osee/osee-hsql	development
+registry1.dso.mil/ironbank/opensource/haproxy/haproxy20:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/rae/rae-ui:latest	registry1	dsop/frontiertechnology/rae/rae-ui	development
+registry1.dso.mil/ironbank/pivotal/rabbitmq/rabbitmq310:latest	registry1		
+registry1.dso.mil/ironbank/pingfederate:latest	registry1		
+registry1.dso.mil/ironbank/cypress/browsers-node18:latest	registry1		
+registry1.dso.mil/ironbank/spec/innoslate:latest	registry1	dsop/spec/innoslate	development
+registry1.dso.mil/ironbank/opensource/k8ssandra/reaper-operator:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-smtp-output:latest	registry1		
+registry1.dso.mil/ironbank/opensource/qemu/qemu:latest	registry1	dsop/opensource/qemu/qemu	development
+registry1.dso.mil/ironbank/opensource/matrix-org/dendrite:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/webserver:latest	registry1		
+registry1.dso.mil/ironbank/netwrix/changetracker/webserver:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/seeker/seeker-sensor:latest	registry1	dsop/synopsys/seeker/seeker-sensor	development
+registry1.dso.mil/ironbank/blackduck/seeker/seeker-sensor:latest	registry1	dsop/blackduck/seeker/seeker-sensor	development
+registry1.dso.mil/ironbank/synopsys/seeker/seeker-nginx:latest	registry1	dsop/synopsys/seeker/seeker-nginx	development
+registry1.dso.mil/ironbank/sentar/codevalor/db:latest	registry1	dsop/sentar/codevalor/db	development
+registry1.dso.mil/ironbank/opensource/robot-framework/robot-framework:latest	registry1	dsop/opensource/robot-framework/robot-framework	development
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/stylepack:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/aiml-notebook:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-iam:latest	registry1		
+registry1.dso.mil/ironbank/skyhighsecurity/gam/gamapi/gamapi:latest	registry1	dsop/skyhighsecurity/gam/gamapi/gamapi	development
+registry1.dso.mil/ironbank/opensource/harness/helm-init-container:latest	registry1		
+registry1.dso.mil/ironbank/cintel-inc/webapps/django-prod:latest	registry1	dsop/cintel-inc/webapps/django-prod	development
+registry1.dso.mil/ironbank/opensource/apache/apache-ant19-openjdk-11:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/platform-service:latest	registry1		
+registry1.dso.mil/ironbank/opensource/matrix-org/synapse:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/bamboo-data-center/bamboo-server:latest	registry1		
+registry1.dso.mil/ironbank/cintel-inc/webapps/sftp:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-s3:latest	registry1		
+registry1.dso.mil/ironbank/ortussolutions/commandbox-adobe2018:latest	registry1	dsop/ortussolutions/commandbox-adobe2018	development
+registry1.dso.mil/ironbank/spark-operator/spark-operator:latest	registry1		
+registry1.dso.mil/ironbank/pingds:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-cloner:latest	registry1	dsop/opensource/kubevirt/cdi-cloner	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/application-api:latest	registry1	dsop/frontiertechnology/cortex/application-api	development
+registry1.dso.mil/ironbank/opensensorhub/socom-osh-node:latest	registry1	dsop/opensensorhub/socom-osh-node	development
+registry1.dso.mil/ironbank/frontiertechnology/rae/rae-api:latest	registry1	dsop/frontiertechnology/rae/rae-api	development
+registry1.dso.mil/ironbank/microfocus/idol/content:latest	registry1		
+registry1.dso.mil/ironbank/pingidm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/plugins/delegate:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/web-ui:latest	registry1	dsop/frontiertechnology/cortex/web-ui	development
+registry1.dso.mil/ironbank/frontiertechnology/nextgen-wargaming/web-ui:latest	registry1	dsop/frontiertechnology/nextgen-wargaming/web-ui	development
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-sast-controller:latest	registry1	dsop/microfocus/fortify/scancentral-sast-controller	development
+registry1.dso.mil/ironbank/ironbank-pipelines/ib-oscap-debian:latest	registry1		
+registry1.dso.mil/ironbank/windriver/vxbuilder/vxbuilder-22.03:latest	registry1		
+registry1.dso.mil/ironbank/redhat/dotnet-core/dotnetcore-runtime-7.0-ubi8-slim:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/retention:latest	registry1	dsop/frontiertechnology/cortex/retention	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/taskexecutor:latest	registry1	dsop/frontiertechnology/cortex/taskexecutor	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/ingest-api:latest	registry1	dsop/frontiertechnology/cortex/ingest-api	development
+registry1.dso.mil/ironbank/loft-sh/vcluster-pro:latest	registry1	dsop/loft-sh/vcluster-pro	development
+registry1.dso.mil/ironbank/aperio-global/russel/database:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/imagedigestexporter:latest	registry1		
+bitnamilegacy/mcp-mongodb:latest	hub		
+bitnamisecure/mcp-mongodb:latest	hub		
+registry1.dso.mil/ironbank/lastwall/idcommand:latest	registry1	dsop/lastwall/idcommand	development
+registry1.dso.mil/ironbank/cloudfit/cfs/packages/cfs-azurealertsinput:latest	registry1		
+registry1.dso.mil/ironbank/ortussolutions/commandbox-lucee5:latest	registry1	dsop/ortussolutions/commandbox-lucee5	development
+registry1.dso.mil/ironbank/opensource/mattermost/rtcd:latest	registry1	dsop/opensource/mattermost/rtcd	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/orchestration-api:latest	registry1	dsop/frontiertechnology/cortex/orchestration-api	development
+registry1.dso.mil/ironbank/opensource/harness/et-receiver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-uploadproxy:latest	registry1		
+registry1.dso.mil/ironbank/sentar/missionvalor/missionvalor-syslog-receiver:latest	registry1	dsop/sentar/missionvalor/missionvalor-syslog-receiver	development
+registry1.dso.mil/ironbank/opensource/mattermost/mattermost-push-proxy:latest	registry1	dsop/opensource/mattermost/mattermost-push-proxy	development
+registry1.dso.mil/ironbank/valicyber/agent-ubi:latest	registry1		
+registry1.dso.mil/ironbank/opensource/amundsen/frontend:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-controller:latest	registry1		
+registry1.dso.mil/ironbank/via/wallet/via-wallet-frontend:latest	registry1		
+registry1.dso.mil/ironbank/opensource/amundsen/metadata:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk17-python37:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/insights-api:latest	registry1	dsop/frontiertechnology/cortex/insights-api	development
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/amundsen/search:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/search:latest	registry1		
+registry1.dso.mil/ironbank/pingplatform-login-ui:latest	registry1		
+registry1.dso.mil/ironbank/opensource/calico/csi:latest	registry1	dsop/opensource/calico/csi	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/utility-sidecar:latest	registry1	dsop/frontiertechnology/cortex/utility-sidecar	development
+registry1.dso.mil/ironbank/grammatech/codesonar/codesonar-hub:latest	registry1		
+registry1.dso.mil/ironbank/codesecure/codesonar/codesonar-hub:latest	registry1	dsop/codesecure/codesonar/codesonar-hub	development
+registry1.dso.mil/ironbank/pingplatform-admin-ui:latest	registry1		
+registry1.dso.mil/ironbank/opensource/python/python-pipenv/pipenv-python36-39:latest	registry1		
+registry1.dso.mil/ironbank/pingplatform-enduser-ui:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/calico:latest	registry1	dsop/rancher-federal/rke2/calico	development
+registry1.dso.mil/ironbank/opensource/opennms/horizon:latest	registry1	dsop/opensource/opennms/horizon	development
+registry1.dso.mil/ironbank/opensource/stig-manager/rc:latest	registry1	dsop/opensource/stig-manager/rc	development
+registry1.dso.mil/ironbank/rapidfort/fileupload:latest	registry1		
+bitnamilegacy/nginx-exporter:latest	hub		
+bitnamisecure/nginx-exporter:latest	hub		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-community:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/virusscan:latest	registry1		
+registry1.dso.mil/ironbank/opensource/calico/node-driver-registrar:latest	registry1		
+registry1.dso.mil/ironbank/raven-solutions/experience-manager-processor:latest	registry1	dsop/raven-solutions/experience-manager-processor	development
+registry1.dso.mil/ironbank/jpweber/cole:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jenkins/trmc-jenkins:latest	registry1	dsop/opensource/jenkins/trmc-jenkins	development
+registry1.dso.mil/ironbank/kubeflow/application-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/lakefs:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-gitlab:latest	registry1		
+registry1.dso.mil/ironbank/vivsoft/enbuild/backend:latest	registry1	dsop/vivsoft/enbuild/backend	development
+registry1.dso.mil/ironbank/parasoft/parasoft/cpptest/cpptest-standard:latest	registry1		
+registry1.dso.mil/ironbank/raven-solutions/experience-manager-website:latest	registry1	dsop/raven-solutions/experience-manager-website	development
+registry1.dso.mil/ironbank/indrasoft/vauban/vauban:latest	registry1		
+registry1.dso.mil/ironbank/indrasoft/vauban:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache-flink:latest	registry1	dsop/opensource/apache-flink	development
+registry1.dso.mil/ironbank/opensource/adhoc/apache-flink:latest	registry1		
+registry1.dso.mil/ironbank/loft-sh/vcluster-platform:latest	registry1	dsop/loft-sh/vcluster-platform	development
+registry1.dso.mil/ironbank/raven-solutions/experience-manager-admin:latest	registry1	dsop/raven-solutions/experience-manager-admin	development
+registry1.dso.mil/ironbank/opensource/openpolicyagent/opa-telemetry:latest	registry1		
+registry1.dso.mil/ironbank/opensource/synadia/nack:latest	registry1	dsop/opensource/synadia/nack	development
+registry1.dso.mil/ironbank/jetstack/cert-manager/cert-manager-webhook-011:latest	registry1		
+registry1.dso.mil/ironbank/jetstack/cert-manager/cert-manager-controller-011:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/git-sync:latest	registry1	dsop/opensource/kubernetes/git-sync	development
+bitnamilegacy/php-fpm-min:latest	hub		
+bitnamisecure/php-fpm-min:latest	hub		
+registry1.dso.mil/ironbank/opensource/element-hq/lk-jwt-service:latest	registry1		
+registry1.dso.mil/ironbank/jetstack/cert-manager/cert-manager-cainjector-011:latest	registry1		
+registry1.dso.mil/ironbank/pingam:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tensorflow/tensorflow-2.5.1:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tektoncd/triggers/binding-eval:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-sigs/aws-encryption-provider:latest	registry1	dsop/opensource/kubernetes-sigs/aws-encryption-provider	development
+registry1.dso.mil/ironbank/indrasoft/vauban/vauban-insider-threat:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/ai/webapp-front-end-v1:latest	registry1	dsop/cloudfit/ai/webapp-front-end-v1	development
+registry1.dso.mil/ironbank/pingldif-importer:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/aggregatedapis:latest	registry1	dsop/veeam/kasten/aggregatedapis	development
+registry1.dso.mil/ironbank/veeam/kasten/metering:latest	registry1	dsop/veeam/kasten/metering	development
+registry1.dso.mil/ironbank/hashicorp/waypoint:latest	registry1		
+registry1.dso.mil/ironbank/technergetics/anubis-schema-registry:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/bloblifecyclemanager:latest	registry1	dsop/veeam/kasten/bloblifecyclemanager	development
+registry1.dso.mil/ironbank/security-compass/sd-elements/trend-reporting:latest	registry1	dsop/security-compass/sd-elements/trend-reporting	development
+registry1.dso.mil/ironbank/opensource/harness/plugins/cache:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/cache:latest	registry1		
+bitnamilegacy/valkey-sentinel:latest	hub		
+bitnamisecure/valkey-sentinel:latest	hub		
+registry1.dso.mil/ironbank/pingdirectory:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/vbrintegrationapi:latest	registry1	dsop/veeam/kasten/vbrintegrationapi	development
+registry1.dso.mil/ironbank/pingaccess:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/crypto:latest	registry1	dsop/veeam/kasten/crypto	development
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/crypto:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/kanister:latest	registry1	dsop/veeam/kasten/kanister	development
+registry1.dso.mil/ironbank/opensource/pdftotext/pdftotext:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/uds/runtime:latest	registry1		
+registry1.dso.mil/ironbank/nvidia/cuda/runtime:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/executor:latest	registry1	dsop/veeam/kasten/executor	development
+registry1.dso.mil/ironbank/opensource/antiword/antiword:latest	registry1		
+registry1.dso.mil/ironbank/diat/aap-rstudio:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/state:latest	registry1	dsop/veeam/kasten/state	development
+registry1.dso.mil/ironbank/sentar/missionvalor/restapi:latest	registry1		
+registry1.dso.mil/ironbank/sentar/codevalor/restapi:latest	registry1	dsop/sentar/codevalor/restapi	development
+registry1.dso.mil/ironbank/ausdod/code-marketplace:latest	registry1		
+registry1.dso.mil/ironbank/kubernetes-sigs/application:latest	registry1		
+registry1.dso.mil/ironbank/opensource/calico/apiserver:latest	registry1	dsop/opensource/calico/apiserver	development
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/apiserver:latest	registry1		
+registry1.dso.mil/ironbank/checkmarx/cxlite/cxlite:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-eks:latest	registry1		
+registry1.dso.mil/ironbank/pivotal/rabbitmq/rabbitmq39:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/jobs:latest	registry1	dsop/veeam/kasten/jobs	development
+registry1.dso.mil/ironbank/veeam/kasten/auth:latest	registry1	dsop/veeam/kasten/auth	development
+registry1.dso.mil/ironbank/opensource/harness/accesscontrol-service:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/controllermanager:latest	registry1	dsop/veeam/kasten/controllermanager	development
+registry1.dso.mil/ironbank/veeam/kasten/logging:latest	registry1	dsop/veeam/kasten/logging	development
+registry1.dso.mil/ironbank/veeam/kasten/events:latest	registry1	dsop/veeam/kasten/events	development
+registry1.dso.mil/ironbank/veeam/kasten/datamover:latest	registry1	dsop/veeam/kasten/datamover	development
+registry1.dso.mil/ironbank/enterprisedb/edb-pg4k-operator:latest	registry1	dsop/enterprisedb/edb-pg4k-operator	development
+registry1.dso.mil/ironbank/rancher-federal/rke2/flannel:latest	registry1	dsop/rancher-federal/rke2/flannel	development
+registry1.dso.mil/ironbank/opensource/grafana/kepler:latest	registry1		
+registry1.dso.mil/ironbank/pingamster:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/repositories:latest	registry1	dsop/veeam/kasten/repositories	development
+registry1.dso.mil/ironbank/veeam/kasten/frontend:latest	registry1	dsop/veeam/kasten/frontend	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kubectl-1.20:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/manager:latest	registry1		
+registry1.dso.mil/ironbank/illumio/flowlink:latest	registry1		
+registry1.dso.mil/ironbank/opensource/haproxy/haproxy18:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/auth-admin/admin-ui:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/k8s-metrics-server:latest	registry1	dsop/rancher-federal/rke2/k8s-metrics-server	development
+registry1.dso.mil/ironbank/opensource/weaveworks/weave-npc:latest	registry1		
+registry1.dso.mil/ironbank/mitekanalytics/frontend:latest	registry1	dsop/mitekanalytics/frontend	development
+registry1.dso.mil/ironbank/frontiertechnology/auth-admin/sts-identity:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/ai/enrichment-services-v1:latest	registry1	dsop/cloudfit/ai/enrichment-services-v1	development
+registry1.dso.mil/ironbank/cloudfit/ai/azure-function-container-v1:latest	registry1	dsop/cloudfit/ai/azure-function-container-v1	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/authentication-api:latest	registry1		
+registry1.dso.mil/ironbank/pingdelegator:latest	registry1		
+registry1.dso.mil/ironbank/raven-solutions/mission-control:latest	registry1	dsop/raven-solutions/mission-control	development
+registry1.dso.mil/ironbank/opensource/harness/ng-manager:latest	registry1		
+registry1.dso.mil/ironbank/pingdatasync:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/metric-sidecar:latest	registry1	dsop/veeam/kasten/metric-sidecar	development
+registry1.dso.mil/ironbank/frontiertechnology/auth-admin/admin-api:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/template-service:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-enterprise-prometheus:latest	registry1		
+registry1.dso.mil/ironbank/opensource/calico/dikastes:latest	registry1		
+registry1.dso.mil/ironbank/pingauthorizepap:latest	registry1		
+registry1.dso.mil/ironbank/opensource/surrealdb/surrealdb:latest	registry1	dsop/opensource/surrealdb/surrealdb	development
+registry1.dso.mil/ironbank/opensource/k8ssandra/medusa-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/weaveworks/weavenet:latest	registry1		
+registry1.dso.mil/ironbank/aperio-global/russel/documentation-generation:latest	registry1	dsop/aperio-global/russel/documentation-generation	development
+registry1.dso.mil/ironbank/raven-solutions/mission-control-processor:latest	registry1	dsop/raven-solutions/mission-control-processor	development
+registry1.dso.mil/ironbank/opensource/renovate/poetry:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/view:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/jira-data-center/jira-node-lts/jira-lts-alpine:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/log-service:latest	registry1		
+registry1.dso.mil/ironbank/cintel-inc/webapps/django-dev:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/dih:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pg_featureserv/pg_featureserv:latest	registry1		
+registry1.dso.mil/ironbank/checkmarx/cxlite/cxengine:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kratos/difi/difi_validator:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-dl:latest	registry1		
+registry1.dso.mil/ironbank/opensource/projectsigstore/trillian_log_server:latest	registry1		
+registry1.dso.mil/ironbank/aperio-global/russel/web:latest	registry1	dsop/aperio-global/russel/web	development
+registry1.dso.mil/ironbank/opensource/harness/sto-core:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kubectl-1.18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kube-proxy-1.18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/ti-service:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/cache-deployer:latest	registry1		
+registry1.dso.mil/ironbank/lockheed-martin/kubeflow/cache-deployer:latest	registry1		
+registry1.dso.mil/ironbank/citrix/citrix-ipam-controller:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/community:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/ng-auth-ui:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/dah:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kube-scheduler-1.18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/error-tracking:latest	registry1		
+registry1.dso.mil/ironbank/opensource/sigstore/db-server:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/le-nextgen:latest	registry1		
+registry1.dso.mil/ironbank/opensource/rtems-5.1/rtems-5.1:latest	registry1		
+registry1.dso.mil/ironbank/meroxa/conduit/one:latest	registry1	dsop/meroxa/conduit/one	development
+registry1.dso.mil/ironbank/opensource/pg_tileserv/pg_tileserv:latest	registry1		
+bitnamilegacy/node-min:latest	hub		
+bitnamisecure/node-min:latest	hub		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kubeadm-1.18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/gateway:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/plugins/gcs:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/eductionserver:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kube-apiserver-1.18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.7/operator-1.7:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/agentstore:latest	registry1		
+registry1.dso.mil/ironbank/niwc/avaa/tileserver-gl-lite:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.18/kube-controller-manager-1.18:latest	registry1		
+registry1.dso.mil/ironbank/jhu-apl/vortex/system-controller:latest	registry1		
+bitnamilegacy/python-min:latest	hub		
+bitnamisecure/python-min:latest	hub		
+registry1.dso.mil/ironbank/bluestaq/bluestaq-accmgmt-front/bluestaq-accmgmt-front:latest	registry1		
+registry1.dso.mil/ironbank/bluestaq/bluestaq-dataadmin/bluestaq-dataadmin:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/category:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/hardened-dns-node-cache:latest	registry1	dsop/rancher-federal/rke2/hardened-dns-node-cache	development
+registry1.dso.mil/ironbank/citrix/citrix-xds-adaptor:latest	registry1		
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python-cuda-tensorflow:latest	registry1	dsop/nextgen-federal/mistk/mistk-python-cuda-tensorflow	development
+registry1.dso.mil/ironbank/opensource/unity/unity:latest	registry1		
+registry1.dso.mil/ironbank/bluestaq/bluestaq-udl-admin/bluestaq-udl-admin:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/bamboo-data-center/bamboo-server-lts:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-fluentd:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/mirrored-ingress-nginx-kube-webhook-certgen:latest	registry1	dsop/rancher-federal/rke2/mirrored-ingress-nginx-kube-webhook-certgen	development
+registry1.dso.mil/ironbank/opensource/harness/drone-git:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubebench/kubebench-operator-v1alpha2:latest	registry1		
+registry1.dso.mil/ironbank/cypress/base-nodejs12:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubebench/workflow-agent-bc682c1:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/et-collector:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/workspace-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-shell-services/workspace-service:latest	registry1	dsop/beast-code/bcas/beast-core-shell-services/workspace-service	development
+registry1.dso.mil/ironbank/beast-code/editors/services/workspace-service:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-postgres-upgrader:latest	registry1		
+registry1.dso.mil/ironbank/falkonry-inc/http-forwarder:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/qms:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/mmap_app:latest	registry1		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/flux-kustomize-controller:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/notebook-controller/notebook-controller-aa1683688ae2:latest	registry1		
+registry1.dso.mil/ironbank/bluestaq/bluestaq-storefront/bluestaq-storefront:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurm-bridge-scheduler:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurm-bridge-admission:latest	registry1		
+registry1.dso.mil/ironbank/opensource/imageswap:latest	registry1		
+registry1.dso.mil/ironbank/maplarge/maplarge:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tinkerpop/gremlin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/access-management:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurm-bridge-controllers:latest	registry1		
+registry1.dso.mil/ironbank/arangodb/arangodb-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/admission-webhook:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/metadata-envoy:latest	registry1		
+bitnamilegacy/ruby-min:latest	hub		
+bitnamisecure/ruby-min:latest	hub		
+registry1.dso.mil/ironbank/opensource/metrostar/conda-store:latest	registry1	dsop/opensource/metrostar/conda-store	development
+registry1.dso.mil/ironbank/opensource/apache/jmxtrans:latest	registry1		
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python-cuda-jax:latest	registry1	dsop/nextgen-federal/mistk/mistk-python-cuda-jax	development
+registry1.dso.mil/ironbank/budibase/apps:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/notebook-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kiam/kiam:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/katib-db-manager:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.7/pilot-1.7:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubevirt/cdi-uploadserver:latest	registry1		
+registry1.dso.mil/ironbank/citrix/citrix-k8s-node-controller:latest	registry1		
+registry1.dso.mil/ironbank/pytorch-operator/pytorch-operator:latest	registry1		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/flux-source-controller:latest	registry1		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/flux-helm-controller:latest	registry1		
+registry1.dso.mil/ironbank/chainguard-dev/wolfi/flux-notification-controller:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/tfoperator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/katib-ui:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/rke2-cloud-provider:latest	registry1	dsop/rancher-federal/rke2/rke2-cloud-provider	development
+registry1.dso.mil/ironbank/beast-code/document-viewer-plugin:latest	registry1		
+registry1.dso.mil/ironbank/budibase/worker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/vespaengine/vespa:latest	registry1	dsop/opensource/vespaengine/vespa	development
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-developer:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/hardened-cluster-autoscaler:latest	registry1	dsop/rancher-federal/rke2/hardened-cluster-autoscaler	development
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-sast-sensor:latest	registry1	dsop/microfocus/fortify/scancentral-sast-sensor	development
+registry1.dso.mil/ironbank/gradle/develocity/object-storage:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/object-storage:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/crowd-data-center:latest	registry1	dsop/atlassian/crowd-data-center	development
+registry1.dso.mil/ironbank/atlassian/crowd-data-center-alpine:latest	registry1	dsop/atlassian/crowd-data-center-alpine	development
+registry1.dso.mil/ironbank/opensource/kubeflow/profile-controller:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/mediaserver-playlistserver:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/monitoring-loki:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/monitoring-loki:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/monitoring-promtail:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/monitoring-promtail:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/mpi-operator:latest	registry1		
+registry1.dso.mil/ironbank/via/dovm/fdw_postgresql:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/config-initializer:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/config-initializer:latest	registry1		
+registry1.dso.mil/ironbank/taqtile/manifest/manifest-api-production:latest	registry1	dsop/taqtile/manifest/manifest-api-production	development
+registry1.dso.mil/ironbank/security-compass/sd-elements/cam:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/enterprise-operator:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/enterprise-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/debezium:latest	registry1		
+registry1.dso.mil/ironbank/finassist/finassist-api:latest	registry1	dsop/finassist/finassist-api	development
+registry1.dso.mil/ironbank/opensource/kubeflow/katib-controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/adl-initiative/elrr/elrr-portal:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kubectl-1.17:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/idol/mediaserver-speech:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/test-distribution-broker:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/test-distribution-broker:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/proxy:latest	registry1		
+registry1.dso.mil/ironbank/pingiga:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-rds:latest	registry1		
+registry1.dso.mil/ironbank/opensource/penpot/penpot-backend:latest	registry1	dsop/opensource/penpot/penpot-backend	development
+registry1.dso.mil/ironbank/gradle/develocity/object-storage-config-initializer:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/object-storage-config-initializer:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/enterprise-app:latest	registry1		
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/enterprise-app:latest	registry1		
+bitnamilegacy/aspnet-core:latest	hub		
+bitnamisecure/aspnet-core:latest	hub		
+registry1.dso.mil/ironbank/rancher-federal/rke2/mirrored-sig-storage-snapshot-controller:latest	registry1	dsop/rancher-federal/rke2/mirrored-sig-storage-snapshot-controller	development
+registry1.dso.mil/ironbank/rancher-federal/rke2/mirrored-sig-storage-snapshot-validation-webhook:latest	registry1	dsop/rancher-federal/rke2/mirrored-sig-storage-snapshot-validation-webhook	development
+registry1.dso.mil/ironbank/united-platform/ossf/scorecard:latest	registry1	dsop/united-platform/ossf/scorecard	development
+registry1.dso.mil/ironbank/microfocus/fortify/lim:latest	registry1	dsop/microfocus/fortify/lim	development
+registry1.dso.mil/ironbank/jhu-apl/vortex/job-controller:latest	registry1		
+registry1.dso.mil/ironbank/elastic/beats/journalbeat:latest	registry1		
+registry1.dso.mil/ironbank/opensource/tensorflow/tensorflow-2.2.0:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.6/istioctl-1.6:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.6/mixer-1.6:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.6/operator-1.6:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/dast-scanner:latest	registry1	dsop/microfocus/fortify/dast-scanner	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kubeadm-1.19:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.6/pilot-1.6:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/fortify-2fa:latest	registry1	dsop/microfocus/fortify/fortify-2fa	development
+registry1.dso.mil/ironbank/opensource/kubescape/http-request:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/http-request:latest	registry1	dsop/dla/kubescape/http-request	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kube-apiserver-1.20:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/oscal-controller:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/decoder:latest	registry1		
+registry1.dso.mil/ironbank/montuno/dosecast/dosecastwebapp:latest	registry1		
+registry1.dso.mil/ironbank/taqtile/manifest/manifest-web-production:latest	registry1	dsop/taqtile/manifest/manifest-web-production	development
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-dast-config:latest	registry1	dsop/microfocus/fortify/scancentral-dast-config	development
+registry1.dso.mil/ironbank/opensource/istio-1.7/istioctl-1.7:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-core-job-engine:latest	registry1	dsop/softwarfare/swis-core-job-engine	development
+registry1.dso.mil/ironbank/opensource/istio-1.7/mixer-1.7:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/tensorboards-web-app:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kube-controller-manager-1.20:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-biothenticate:latest	registry1	dsop/softwarfare/swis-biothenticate	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kube-proxy-1.20:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/wise:latest	registry1	dsop/microfocus/fortify/wise	development
+registry1.dso.mil/ironbank/pivotal/rabbitmq/rabbitmq39-management:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-core:latest	registry1	dsop/softwarfare/swis-core	development
+registry1.dso.mil/ironbank/contrast-security/ardy/ardy:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kube-proxy-1.19:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kubectl-1.19:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kube-controller-manager-1.17:latest	registry1		
+registry1.dso.mil/ironbank/valicyber/agent-zookeeper:latest	registry1		
+registry1.dso.mil/ironbank/networktocode/nautobot/nautobot:latest	registry1	dsop/networktocode/nautobot/nautobot	development
+registry1.dso.mil/ironbank/opensource/kubernetes/kubernetesui/metrics-scraper:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-tyk-gateway:latest	registry1	dsop/softwarfare/swis-tyk-gateway	development
+registry1.dso.mil/ironbank/veeam/kasten/emissary:latest	registry1		
+registry1.dso.mil/ironbank/vivsoft/enbuild/enbuild-mq:latest	registry1	dsop/vivsoft/enbuild/enbuild-mq	development
+registry1.dso.mil/ironbank/hpe/mldm/pachd:latest	registry1	dsop/hpe/mldm/pachd	development
+registry1.dso.mil/ironbank/dla/kubernetes/kubectl-fips:latest	registry1	dsop/dla/kubernetes/kubectl-fips	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.20/kubeadm-1.20:latest	registry1		
+registry1.dso.mil/ironbank/cymantix/ruthi/ruthi-full:latest	registry1	dsop/cymantix/ruthi/ruthi-full	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kube-apiserver-1.19:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/cert-manager-approver-policy:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jetstack/cert-manager-approver-policy:latest	registry1		
+registry1.dso.mil/ironbank/parasoft/cpptest-professional:latest	registry1		
+registry1.dso.mil/ironbank/jhu-apl/vortex/router:latest	registry1		
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/btfl-soup:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/jupyter-web-app:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kserve/models-web-app:latest	registry1		
+registry1.dso.mil/ironbank/opensource/harness/timescaledb:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubescape/host-scanner:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/packet-forwarder-decoder:latest	registry1		
+registry1.dso.mil/ironbank/opensource/postgres/postgresql-16/postgis16:latest	registry1	dsop/opensource/postgres/postgresql-16/postgis16	development
+registry1.dso.mil/ironbank/rancher-federal/rke2/klipper-helm-1.20.8:latest	registry1	dsop/rancher-federal/rke2/klipper-helm-1.20.8	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kubeadm-1.17:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.19/kube-controller-manager-1.19:latest	registry1		
+registry1.dso.mil/ironbank/opensource/gradle/gradle-jdk25:latest	registry1	dsop/opensource/gradle/gradle-jdk25	development
+registry1.dso.mil/ironbank/opensource/istio-1.6/install-cni-1.6:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/api:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.6/proxyv2-1.6:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/ingestor:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/podinfo:latest	registry1		
+registry1.dso.mil/ironbank/opensource/bigbang/podinfo:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-api-clients-service:latest	registry1	dsop/keysight/eggplant/dai-api-clients-service	development
+registry1.dso.mil/ironbank/opensource/googletest/googletest:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/pipelineloop-controller:latest	registry1		
+bitnamilegacy/java-min:latest	hub		
+bitnamisecure/java-min:latest	hub		
+registry1.dso.mil/ironbank/microfocus/fortify/fortify-fast:latest	registry1	dsop/microfocus/fortify/fortify-fast	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-ui:latest	registry1	dsop/keysight/eggplant/dai-ui	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-ai-ui:latest	registry1	dsop/keysight/eggplant/dai-ai-ui	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-docs:latest	registry1	dsop/keysight/eggplant/dai-docs	development
+registry1.dso.mil/ironbank/soacloud/ddf-solr:latest	registry1	dsop/soacloud/ddf-solr	development
+registry1.dso.mil/ironbank/crypticvector/cherrybomb/manager:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-services/platform-router-service:latest	registry1	dsop/beast-code/bcas/beast-core-host-services/platform-router-service	development
+registry1.dso.mil/ironbank/beast-code/platform-router-service:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-ai-engine:latest	registry1	dsop/keysight/eggplant/dai-ai-engine	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-rabbitmq-auth-service:latest	registry1		
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/taxii2:latest	registry1		
+registry1.dso.mil/ironbank/vivsoft/enbuild/enbuild-user:latest	registry1	dsop/vivsoft/enbuild/enbuild-user	development
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-dast-api:latest	registry1	dsop/microfocus/fortify/scancentral-dast-api	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-access-control-service:latest	registry1	dsop/keysight/eggplant/dai-access-control-service	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-execution-service:latest	registry1	dsop/keysight/eggplant/dai-execution-service	development
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kube-apiserver-1.17:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-api-composer:latest	registry1	dsop/keysight/eggplant/dai-api-composer	development
+registry1.dso.mil/ironbank/opensource/kubeflow/volumes-web-app:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld45-map-viewer:latest	registry1		
+registry1.dso.mil/ironbank/opensource/hygieia/api:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kube-proxy-1.17:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-modeler-service:latest	registry1	dsop/keysight/eggplant/dai-modeler-service	development
+registry1.dso.mil/ironbank/unstructured-api/unstructured-api:latest	registry1		
+registry1.dso.mil/ironbank/valicyber/agent-nginx:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/guac:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/common/ambassador:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-web-ui:latest	registry1	dsop/softwarfare/swis-web-ui	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-teamsmetrics-input:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes-1.17/kube-scheduler-1.17:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/predict/predict-project-afnwc:latest	registry1		
+registry1.dso.mil/ironbank/hpe/mldm/kube-event-tail:latest	registry1	dsop/hpe/mldm/kube-event-tail	development
+bitnamilegacy/aspnet-min:latest	hub		
+bitnamisecure/aspnet-min:latest	hub		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/kops/kops-controller:latest	registry1	dsop/afrl-dcgs/stream/kops/kops-controller	development
+registry1.dso.mil/ironbank/asksage/sage/asksage-server:latest	registry1		
+registry1.dso.mil/ironbank/crypticvector/cherrybomb/linux-agent:latest	registry1		
+registry1.dso.mil/ironbank/unified-platform/spark/spark-k8s:latest	registry1		
+registry1.dso.mil/ironbank/united-platform/spark/spark-k8s:latest	registry1		
+registry1.dso.mil/ironbank/crypticvector/cherrybomb/k8s-agent:latest	registry1		
+registry1.dso.mil/ironbank/mitre/saf/saf:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/mxnet/mxnet-operator-v1beta1:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubescape/node-agent:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/node-agent:latest	registry1	dsop/dla/kubescape/node-agent	development
+registry1.dso.mil/ironbank/opensource/istio-1.5/proxyv2-1.5:latest	registry1		
+registry1.dso.mil/ironbank/phylum/api:latest	registry1	dsop/phylum/api	development
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-hybridmailflow-input:latest	registry1		
+registry1.dso.mil/ironbank/aperio-global/russel/unstructured-data-processing:latest	registry1		
+registry1.dso.mil/ironbank/rti/connext/connextexample:latest	registry1		
+registry1.dso.mil/ironbank/valicyber/agent-openjdk17:latest	registry1		
+registry1.dso.mil/ironbank/indrasoft/vauban/vauban-data-mediator:latest	registry1		
+registry1.dso.mil/ironbank/indrasoft/vauban-data-mediator:latest	registry1		
+registry1.dso.mil/ironbank/jhu-apl/vortex/jupyter:latest	registry1		
+registry1.dso.mil/ironbank/huron-digital-pathology/lagotto-search:latest	registry1		
+registry1.dso.mil/ironbank/hashicorp/application-orchestration-run-layer/nomad-enterprise:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/odin/odin_app:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow/visualization-server:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/kops/dns-controller:latest	registry1	dsop/afrl-dcgs/stream/kops/dns-controller	development
+registry1.dso.mil/ironbank/opensource/chroma:latest	registry1		
+registry1.dso.mil/ironbank/opensource/chromadb/chroma:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pgvector/pgvector16:latest	registry1		
+registry1.dso.mil/ironbank/huron-digital-pathology/lagotto-dffp:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubescape/storage:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/storage:latest	registry1	dsop/dla/kubescape/storage	development
+registry1.dso.mil/ironbank/kinetica/pathfinder/flightplan_decoder:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubescape/synchronizer:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/synchronizer:latest	registry1	dsop/dla/kubescape/synchronizer	development
+registry1.dso.mil/ironbank/beast-code/system-viewer-plugin:latest	registry1		
+registry1.dso.mil/ironbank/huron-digital-pathology/lagotto-controller:latest	registry1		
+registry1.dso.mil/ironbank/secure-ee/pawnshop:latest	registry1	dsop/secure-ee/pawnshop	development
+registry1.dso.mil/ironbank/opensource/mozilla/deepspeech:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/kops/kube-apiserver-healthcheck:latest	registry1	dsop/afrl-dcgs/stream/kops/kube-apiserver-healthcheck	development
+registry1.dso.mil/ironbank/kasm/workspaces/rdp-gateway:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/rdp-https-gateway:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/jfrog-xray/xray-sbom:latest	registry1	dsop/jfrog/jfrog-xray/xray-sbom	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-server:latest	registry1	dsop/mongodb/mongodb-enterprise/mongodb-enterprise-server	development
+registry1.dso.mil/ironbank/aperio-global/russel/api:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/kops/kops-utils-cp:latest	registry1	dsop/afrl-dcgs/stream/kops/kops-utils-cp	development
+registry1.dso.mil/ironbank/opensource/coreos/k8s-prometheus-adapter:latest	registry1		
+registry1.dso.mil/ironbank/phylum/ui:latest	registry1	dsop/phylum/ui	development
+registry1.dso.mil/ironbank/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-licensing:latest	registry1	dsop/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-licensing	development
+registry1.dso.mil/ironbank/opensource/kubescape/operator:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/operator:latest	registry1	dsop/dla/kubescape/operator	development
+registry1.dso.mil/ironbank/afdco/malcolm/base-debian-python:latest	registry1	dsop/afdco/malcolm/base-debian-python	development
+registry1.dso.mil/ironbank/veracity/lrs:latest	registry1	dsop/veracity/lrs	development
+registry1.dso.mil/ironbank/asksage/sage/asksage-prompt:latest	registry1		
+registry1.dso.mil/ironbank/huron-digital-pathology/lagotto-data-gateway:latest	registry1		
+registry1.dso.mil/ironbank/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-backend:latest	registry1	dsop/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-backend	development
+registry1.dso.mil/ironbank/opensource/kubescape/kubevuln:latest	registry1		
+registry1.dso.mil/ironbank/dla/kubescape/kubevuln:latest	registry1	dsop/dla/kubescape/kubevuln	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex/scheduler-service:latest	registry1	dsop/frontiertechnology/cortex/scheduler-service	development
+registry1.dso.mil/ironbank/asksage/sage/asksage-user:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-keycloak-server:latest	registry1	dsop/keysight/eggplant/dai-keycloak-server	development
+registry1.dso.mil/ironbank/rocketchat/account-service:latest	registry1	dsop/rocketchat/account-service	development
+registry1.dso.mil/ironbank/confluentinc/cp-flink-kubernetes-operator:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-asset-manager:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-notifications-service:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-dast-fortifyconnect:latest	registry1	dsop/microfocus/fortify/scancentral-dast-fortifyconnect	development
+registry1.dso.mil/ironbank/gradle/develocity/metrics-support:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pipeline-operations/eicar:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/scheduler:latest	registry1	dsop/frontiertechnology/cortex/scheduler	development
+registry1.dso.mil/ironbank/dla/kubescape/gateway:latest	registry1	dsop/dla/kubescape/gateway	development
+registry1.dso.mil/ironbank/huron-digital-pathology/lagotto-indexing:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-bug-hunting:latest	registry1	dsop/keysight/eggplant/dai-bug-hunting	development
+registry1.dso.mil/ironbank/phylum/locksmith:latest	registry1	dsop/phylum/locksmith	development
+registry1.dso.mil/ironbank/beast-code/bcore-shell-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcore-shell-host:latest	registry1		
+registry1.dso.mil/ironbank/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-scheduler:latest	registry1	dsop/heartlandstg/cybersecure-dashboard/cybersecure-dashboard-scheduler	development
+registry1.dso.mil/ironbank/beast-code/details-pane-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-shell-plugins/details-pane-plugin:latest	registry1	dsop/beast-code/bcas/beast-core-shell-plugins/details-pane-plugin	development
+registry1.dso.mil/ironbank/rancher-federal/rke2/defaultbackend-amd64:latest	registry1	dsop/rancher-federal/rke2/defaultbackend-amd64	development
+registry1.dso.mil/ironbank/beast-code/search-v6-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/beast-core/search-v6-plugin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/hive/hive-metastore:latest	registry1	dsop/opensource/hive/hive-metastore	development
+registry1.dso.mil/ironbank/dla/kubescape/kollector:latest	registry1	dsop/dla/kubescape/kollector	development
+registry1.dso.mil/ironbank/valicyber/agent-mongodb:latest	registry1		
+registry1.dso.mil/ironbank/opensource/penpot/penpot-exporter:latest	registry1	dsop/opensource/penpot/penpot-exporter	development
+registry1.dso.mil/ironbank/keysight/eggplant/dai-sut-service:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/sig-storage_smbplugin:latest	registry1	dsop/soacloud/sig-storage_smbplugin	development
+registry1.dso.mil/ironbank/nswccrane/c-pat/c-pat:latest	registry1	dsop/nswccrane/c-pat/c-pat	development
+registry1.dso.mil/ironbank/veeam/kasten/gateway:latest	registry1	dsop/veeam/kasten/gateway	development
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-datacenter-search:latest	registry1		
+registry1.dso.mil/ironbank/opensource/dbeaver/cloudbeaver:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-datacenter-app:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/etcdadm/etcd-manager-slim:latest	registry1	dsop/afrl-dcgs/stream/etcdadm/etcd-manager-slim	development
+registry1.dso.mil/ironbank/opensource/google/govulncheck:latest	registry1	dsop/opensource/google/govulncheck	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-sharepoint:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/confluence-data-center/confluence-lts-alpine:latest	registry1	dsop/atlassian/confluence-data-center/confluence-lts-alpine	development
+registry1.dso.mil/ironbank/opensource/swaggerapi/swaggerui-nginx:latest	registry1		
+registry1.dso.mil/ironbank/bdp/rda/converter:latest	registry1		
+registry1.dso.mil/ironbank/contrast-security/ardy-data/ardy-data:latest	registry1		
+registry1.dso.mil/ironbank/opensource/hygieia/hygieia-scm-gitlab-collector:latest	registry1		
+registry1.dso.mil/ironbank/confluent/kafka-connect/cp-server-connect-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jupyter_gpu_codeserver_proxy:latest	registry1		
+registry1.dso.mil/ironbank/opensource/309theddge/dask-gateway-controller:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/artemiscloud-activemq-artemis-operator:latest	registry1		
+registry1.dso.mil/ironbank/soalcloud/artemiscloud-activemq-artemis-operator:latest	registry1		
+registry1.dso.mil/ironbank/rocketchat/presence-service:latest	registry1	dsop/rocketchat/presence-service	development
+registry1.dso.mil/ironbank/opensource/kubernetes/kubernetesui/dashboard-auth:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubernetes/kubernetesui/dashboard-web:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/envoyproxy/ratelimit:latest	registry1	dsop/soacloud/envoyproxy/ratelimit	development
+registry1.dso.mil/ironbank/afrl/python-ft:latest	registry1	dsop/afrl/python-ft	development
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python36:latest	registry1		
+registry1.dso.mil/ironbank/elastic/elastic-maps-service/elastic-maps-server:latest	registry1		
+registry1.dso.mil/ironbank/meroxa/conduit_platform/cdp:latest	registry1	dsop/meroxa/conduit_platform/cdp	development
+registry1.dso.mil/ironbank/opensource/kubernetes/kubernetesui/dashboard-api:latest	registry1		
+registry1.dso.mil/ironbank/cisco/nso:latest	registry1		
+registry1.dso.mil/ironbank/opensource/technergetics/anubis-gateway:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/ocpconsoleplugin:latest	registry1	dsop/veeam/kasten/ocpconsoleplugin	development
+registry1.dso.mil/ironbank/opensource/rapid7/metasploit:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-schema-registry-operator:latest	registry1		
+registry1.dso.mil/ironbank/aiml/python/python-r-ai:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-server-operator:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/platform/websockets:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/kube-rbac-proxy-0.4.0:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-zookeeper-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/309theddge/dask-gateway-worker:latest	registry1		
+registry1.dso.mil/ironbank/afdco/kibana-fips:latest	registry1		
+registry1.dso.mil/ironbank/mitre/saf/vulcan:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/artemiscloud_activemq-artemis-broker-kubernetes:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/kinetica7.1:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/bamboo-data-center/bamboo-lts-alpine:latest	registry1	dsop/atlassian/bamboo-data-center/bamboo-lts-alpine	development
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-ops-manager-appdb:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/skupper-config-sync:latest	registry1		
+registry1.dso.mil/ironbank/afdco/elasticsearch-fips:latest	registry1		
+registry1.dso.mil/ironbank/confluent/ksqldb-server/cp-ksqldb-server-5.5.x:latest	registry1		
+bitnamilegacy/libgcc:latest	hub		
+bitnamisecure/libgcc:latest	hub		
+registry1.dso.mil/ironbank/hpe/mldm/notebooks-user:latest	registry1		
+registry1.dso.mil/ironbank/sabelsystems/vllm:latest	registry1	dsop/sabelsystems/vllm	development
+registry1.dso.mil/ironbank/opensource/mysql/mysql-5.6:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-server-connect-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/cppcheck/cppcheck:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mariadb/mariadb104:latest	registry1		
+registry1.dso.mil/ironbank/afrl-dcgs/stream/skupper-router:latest	registry1		
+registry1.dso.mil/ironbank/stackrox/stackrox/main-rhel:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-sonarqube:latest	registry1		
+registry1.dso.mil/ironbank/rocketchat/authorization-service:latest	registry1	dsop/rocketchat/authorization-service	development
+registry1.dso.mil/ironbank/opensource/309theddge/dask-gateway-api:latest	registry1		
+registry1.dso.mil/ironbank/opensource/309th/dask-gateway-api:latest	registry1		
+registry1.dso.mil/ironbank/rocketchat/ddp-streamer-service:latest	registry1	dsop/rocketchat/ddp-streamer-service	development
+registry1.dso.mil/ironbank/confluentinc/cp-init-container-operator:latest	registry1		
+registry1.dso.mil/ironbank/afdco/misp/misp-core:latest	registry1	dsop/afdco/misp/misp-core	development
+registry1.dso.mil/ironbank/afdco/misp-core:latest	registry1		
+registry1.dso.mil/ironbank/rocketchat/stream-hub-service:latest	registry1	dsop/rocketchat/stream-hub-service	development
+registry1.dso.mil/ironbank/adl-ousd/ecc-openlxp/ecc-openlxp-xms:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-ksqldb-server-operator:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/admission-webhook/cert-manager-ingress-shim:latest	registry1		
+registry1.dso.mil/ironbank/soacloud/keip_route-webhook:latest	registry1		
+registry1.dso.mil/ironbank/confluent/zookeeper/cp-zookeeper-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-enterprise-replicator-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/istioctl-1.5:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-teams:latest	registry1		
+registry1.dso.mil/ironbank/opensource/projectsigstore/trillian_log_signer:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-operator-service-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/bitbucket-data-center/bitbucket-lts-alpine:latest	registry1	dsop/atlassian/bitbucket-data-center/bitbucket-lts-alpine	development
+registry1.dso.mil/ironbank/adl-ousd/ecc-openlxp/ecc-openlxp-xis:latest	registry1		
+registry1.dso.mil/ironbank/opensource/prometheus/cloudwatch-exporter:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-cmf:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/dashboards:latest	registry1	dsop/afdco/malcolm/dashboards	development
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-terraform:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/sidecar_injector-1.5:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/install-cni-1.5:latest	registry1		
+registry1.dso.mil/ironbank/adl-ousd/ecc-openlxp/ecc-openlxp-xms-ui:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/stat-median:latest	registry1	dsop/frontiertechnology/cortex-functions/stat-median	development
+registry1.dso.mil/ironbank/opensource/arize-ai/phoenix:latest	registry1	dsop/opensource/arize-ai/phoenix	development
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-init-container-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/stat-min:latest	registry1	dsop/frontiertechnology/cortex-functions/stat-min	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/stat-sum:latest	registry1	dsop/frontiertechnology/cortex-functions/stat-sum	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/stat-max:latest	registry1	dsop/frontiertechnology/cortex-functions/stat-max	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/convert-csv:latest	registry1	dsop/frontiertechnology/cortex-functions/convert-csv	development
+registry1.dso.mil/ironbank/opensource/kubescape/node-agent/klamav:latest	registry1		
+registry1.dso.mil/ironbank/adl-ousd/ecc-openlxp/ecc-openlxp-xss:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-sast-db-migration:latest	registry1	dsop/microfocus/fortify/scancentral-sast-db-migration	development
+registry1.dso.mil/ironbank/opensource/istio-1.5/operator-1.5:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/profile-controller/profile-controller-v20190619-v0-219-gbd3daa8c-dirty-1ced0e:latest	registry1		
+registry1.dso.mil/ironbank/opensource/minio/mcs:latest	registry1		
+registry1.dso.mil/ironbank/afdco/misp/misp-modules:latest	registry1	dsop/afdco/misp/misp-modules	development
+registry1.dso.mil/ironbank/afdco/misp-modules:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/citadel-1.5:latest	registry1		
+registry1.dso.mil/ironbank/liferay/dxp:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/pilot-1.5:latest	registry1		
+registry1.dso.mil/ironbank/opensource/istio-1.5/node-agent-k8s-1.5:latest	registry1		
+registry1.dso.mil/ironbank/sysdig/sysdig-secure/cloud-connector:latest	registry1		
+registry1.dso.mil/ironbank/opensource/nabsul/kcert:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/math-binary-op:latest	registry1	dsop/frontiertechnology/cortex-functions/math-binary-op	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/statistical-variance:latest	registry1	dsop/frontiertechnology/cortex-functions/statistical-variance	development
+registry1.dso.mil/ironbank/keysight/eggplant/fusion-engine:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/fusion-engine-ubi8:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-enterprise-control-center-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/dataset-writer:latest	registry1	dsop/frontiertechnology/cortex-functions/dataset-writer	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/stat-mean:latest	registry1	dsop/frontiertechnology/cortex-functions/stat-mean	development
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-enterprise-replicator-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/api2sql_router:latest	registry1		
+registry1.dso.mil/ironbank/jhu-apl/vortex/ui:latest	registry1		
+registry1.dso.mil/ironbank/bdp/rda/shinyserver:latest	registry1		
+registry1.dso.mil/ironbank/afdco/filebeat-fips:latest	registry1		
+registry1.dso.mil/ironbank/avocado/orchestrator/avocado-db:latest	registry1	dsop/avocado/orchestrator/avocado-db	development
+registry1.dso.mil/ironbank/opensource/kubescape/helm-release-upgrader:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-conductor/conductor-ui:latest	registry1	dsop/frontiertechnology/cortex-conductor/conductor-ui	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-openfaas/faas-netes:latest	registry1	dsop/frontiertechnology/cortex-openfaas/faas-netes	development
+registry1.dso.mil/ironbank/opensource/penpot/penpot-frontend:latest	registry1	dsop/opensource/penpot/penpot-frontend	development
+registry1.dso.mil/ironbank/spearhp/spearhp-auth:latest	registry1		
+registry1.dso.mil/ironbank/gladstone/afta/webapp:latest	registry1	dsop/gladstone/afta/webapp	development
+registry1.dso.mil/ironbank/ironbank-pipelines/ib-oscap-suse:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/monitoring-mimir:latest	registry1		
+registry1.dso.mil/ironbank/cypress/browsers-nodejs12-chrome:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-openfaas/gateway:latest	registry1	dsop/frontiertechnology/cortex-openfaas/gateway	development
+registry1.dso.mil/ironbank/beast-code/space-force/sld-event-details-pane-plugin:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/monitoring-alloy:latest	registry1		
+registry1.dso.mil/ironbank/spearhp/spearhp-api:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-openfaas/queue-worker:latest	registry1	dsop/frontiertechnology/cortex-openfaas/queue-worker	development
+registry1.dso.mil/ironbank/beast-code/space-force/sld-events-plugin:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort/documentation:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/lara/lara-api:latest	registry1	dsop/opensource/defenseunicorns/lara/lara-api	development
+registry1.dso.mil/ironbank/sysdig/sysdig-secure/cloud-scanning:latest	registry1		
+registry1.dso.mil/ironbank/opensource/metrostar/dask-gateway:latest	registry1	dsop/opensource/metrostar/dask-gateway	development
+registry1.dso.mil/ironbank/opensource/metrostar/dask-gateway-server:latest	registry1	dsop/opensource/metrostar/dask-gateway-server	development
+registry1.dso.mil/ironbank/opensource/dask-gateway/dask-gateway:latest	registry1		
+registry1.dso.mil/ironbank/confluent/schema-registry/cp-schema-registry-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld-bcdata-service:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/ai/weaviate-v1:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/agent:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/sidecar-injector:latest	registry1	dsop/frontiertechnology/cortex/sidecar-injector	development
+registry1.dso.mil/ironbank/frontiertechnology/cortex-conductor/conductor-server:latest	registry1	dsop/frontiertechnology/cortex-conductor/conductor-server	development
+registry1.dso.mil/ironbank/spearhp/frontend:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/cameo-plugin:latest	registry1		
+registry1.dso.mil/ironbank/afdco/edr-agent-store:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort/rfx:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube9-community:latest	registry1		
+registry1.dso.mil/ironbank/suse/bci/bci-micro:latest	registry1		
+registry1.dso.mil/ironbank/enterprisedb/edb-postgres-advanced-16:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-pangae:latest	registry1	dsop/softwarfare/swis-pangae	development
+registry1.dso.mil/ironbank/llnl/rose/rose-bat:latest	registry1		
+registry1.dso.mil/ironbank/stackrox/stackrox/collector-rhel:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/bdba/bdba-frontend:latest	registry1	dsop/synopsys/bdba/bdba-frontend	development
+registry1.dso.mil/ironbank/blackduck/bdba/bdba-frontend:latest	registry1	dsop/blackduck/bdba/bdba-frontend	development
+registry1.dso.mil/ironbank/opensource/julia/julia-base:latest	registry1		
+registry1.dso.mil/ironbank/opensource/doxygen/doxygen:latest	registry1		
+registry1.dso.mil/ironbank/deque-systems-inc/axe-linter:latest	registry1	dsop/deque-systems-inc/axe-linter	development
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-server-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/convert-excel:latest	registry1	dsop/frontiertechnology/cortex-functions/convert-excel	development
+registry1.dso.mil/ironbank/synopsys/bdba/bdba-worker:latest	registry1	dsop/synopsys/bdba/bdba-worker	development
+registry1.dso.mil/ironbank/blackduck/bdba/bdba-worker:latest	registry1	dsop/blackduck/bdba/bdba-worker	development
+registry1.dso.mil/ironbank/opensource/joern/joern:latest	registry1		
+registry1.dso.mil/ironbank/rancher-federal/rke2/mirrored-jettech-kube-webhook-certgen:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-services/auth-oidc-service:latest	registry1	dsop/beast-code/bcas/beast-core-host-services/auth-oidc-service	development
+registry1.dso.mil/ironbank/beast-code/auth-oidc-service:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/odin/odin_backend:latest	registry1		
+registry1.dso.mil/ironbank/stackrox/stackrox/scanner-db-rhel:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/enforcer-5.0:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/console-5.0:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/gateway-5.0:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/tsb/bridge-migration:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-pangae-job-engine:latest	registry1	dsop/softwarfare/swis-pangae-job-engine	development
+registry1.dso.mil/ironbank/aqua-security/enterprise/scanner-5.0:latest	registry1		
+registry1.dso.mil/ironbank/confluent/control-center/cp-enterprise-control-center-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/visualizer-system-designation:latest	registry1		
+registry1.dso.mil/ironbank/opensource/swaggerapi/swaggerui:latest	registry1		
+registry1.dso.mil/ironbank/enterprisedb/edb-postgres-advanced-17:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/api2sql_function:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-zookeeper-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/microsoft/dotnet-core/runtime-21:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-ksqldb-server-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pgvector/pgvector14:latest	registry1		
+registry1.dso.mil/ironbank/microsoft/dotnet-core/runtime-31:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/scanner-5.3:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-server-connect-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mariadb/mariadb103:latest	registry1		
+registry1.dso.mil/ironbank/confluent/confluent-component-operator/cp-schema-registry-operator-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/lara/lara-ui:latest	registry1	dsop/opensource/defenseunicorns/lara/lara-ui	development
+registry1.dso.mil/ironbank/aqua-security/enterprise/enforcer-5.3:latest	registry1		
+registry1.dso.mil/ironbank/confluent/replicator-executable/cp-enterprise-replicator-executable-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mariadb/mariadb102:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube9-developer:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/gateway-5.3:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm-operator:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/search-service:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/console-5.3:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-prometheus:latest	registry1		
+registry1.dso.mil/ironbank/aiml/r/rstudio:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/trust-pkg-debian-bookworm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jetstack/trust-pkg-debian-bookworm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mattermost/mattermost-8.1:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-flink-sql:latest	registry1		
+registry1.dso.mil/ironbank/avocado/orchestrator/avocado-web:latest	registry1	dsop/avocado/orchestrator/avocado-web	development
+registry1.dso.mil/ironbank/opensource/sigstore/createtree:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/couchdb_2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-ssm:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pgvector/pgvector15:latest	registry1		
+registry1.dso.mil/ironbank/collaborationai/crowd-vector/ingress:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/workflowstatus-service:latest	registry1	dsop/frontiertechnology/cortex/workflowstatus-service	development
+registry1.dso.mil/ironbank/afdco/opencti/platform:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex/webhook-api:latest	registry1	dsop/frontiertechnology/cortex/webhook-api	development
+registry1.dso.mil/ironbank/confluent/kafka/cp-kafka-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm-operator-webhook:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/imds2remis/imds2remis_frontend:latest	registry1		
+registry1.dso.mil/ironbank/parasoft/datarepo:latest	registry1		
+registry1.dso.mil/ironbank/softwarfare/swis-redis:latest	registry1	dsop/softwarfare/swis-redis	development
+registry1.dso.mil/ironbank/afdco/elastic-agent-fips:latest	registry1		
+registry1.dso.mil/ironbank/voyager-search/voyager-server:latest	registry1		
+registry1.dso.mil/ironbank/opensource/open-webui/pipelines:latest	registry1		
+registry1.dso.mil/ironbank/falkonry-inc/saker:latest	registry1		
+registry1.dso.mil/ironbank/afdco/mariadb/mariadb-operator:latest	registry1	dsop/afdco/mariadb/mariadb-operator	development
+registry1.dso.mil/ironbank/nextgen-federal/mistk/mistk-python37-cuda11:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-mitre:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-nlp:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-cv:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube9-datacenter-app:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/file-upload:latest	registry1	dsop/afdco/malcolm/file-upload	development
+registry1.dso.mil/ironbank/opensource/sigstore/createdb:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-network:latest	registry1		
+registry1.dso.mil/ironbank/edgeops/edge-controller:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/edge-controller:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/api:latest	registry1	dsop/afdco/malcolm/api	development
+registry1.dso.mil/ironbank/hpe/mldm/haberdashery:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/common/ambassador-0.37.0:latest	registry1		
+registry1.dso.mil/ironbank/usn-arms/coturn:latest	registry1	dsop/usn-arms/coturn	development
+registry1.dso.mil/ironbank/afdco/opencti/connector-elastic-security-intel:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/netbox:latest	registry1	dsop/afdco/malcolm/netbox	development
+registry1.dso.mil/ironbank/beast-code/nnl-api/nnl-api-plugin:latest	registry1	dsop/beast-code/nnl-api/nnl-api-plugin	development
+registry1.dso.mil/ironbank/encoreanalytics/empower/app-ms:latest	registry1	dsop/encoreanalytics/empower/app-ms	development
+registry1.dso.mil/ironbank/afdco/opencti/connector-export-file-txt:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-opentofu:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/workspace-editor-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-shell-services/workspace-editor-service:latest	registry1	dsop/beast-code/bcas/beast-core-shell-services/workspace-editor-service	development
+registry1.dso.mil/ironbank/beast-code/editors/services/workspace-editor-service:latest	registry1		
+registry1.dso.mil/ironbank/aiml/jupyter/jlab-geospatial:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/mpi-operator-0.1.0:latest	registry1		
+registry1.dso.mil/ironbank/defenseunicorns/uds/ui:latest	registry1	dsop/defenseunicorns/uds/ui	development
+registry1.dso.mil/ironbank/opensource/defenseunicorns/uds/ui:latest	registry1		
+registry1.dso.mil/ironbank/encoreanalytics/empower/app-pg:latest	registry1	dsop/encoreanalytics/empower/app-pg	development
+registry1.dso.mil/ironbank/kubeflow/katib/metrics-collector-393ed3258d61:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/ai-sidekick/llm-server:latest	registry1	dsop/frontiertechnology/ai-sidekick/llm-server	development
+registry1.dso.mil/ironbank/cloudbees/core/core-oc-fips:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/docs/profile-controller-v20190228-v0.4.0:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/core/agent-fips:latest	registry1		
+registry1.dso.mil/ironbank/cloudbees/core/core-mm-fips:latest	registry1		
+registry1.dso.mil/ironbank/octo/ddf:latest	registry1	dsop/octo/ddf	development
+registry1.dso.mil/ironbank/tetrate/tsb/bridge-reconcile:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/sklearnserver_rest-0.2:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/logger-0.2.2:latest	registry1		
+registry1.dso.mil/ironbank/jhu-apl/vortex/nfs:latest	registry1		
+registry1.dso.mil/ironbank/vortex/nfs:latest	registry1		
+registry1.dso.mil/ironbank/veeam/kasten/frsession:latest	registry1	dsop/veeam/kasten/frsession	development
+registry1.dso.mil/ironbank/opensource/seldonio/xgboostserver_grpc-0.2:latest	registry1		
+registry1.dso.mil/ironbank/finassist/finassist-web:latest	registry1	dsop/finassist/finassist-web	development
+registry1.dso.mil/ironbank/kubeflow/katib/studyjob-controller-31a3e1534c1f:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/mlflowserver_rest-0.2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/denoland/deno:latest	registry1	dsop/opensource/denoland/deno	development
+registry1.dso.mil/ironbank/kinetica/pathfinder/websocket:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/suricata:latest	registry1	dsop/afdco/malcolm/suricata	development
+registry1.dso.mil/ironbank/opensource/seldonio/sklearnserver_grpc-0.2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/tfserving-proxy_grpc-0.7:latest	registry1		
+registry1.dso.mil/ironbank/gns/iperf/iperf3-server:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/dirinit:latest	registry1	dsop/afdco/malcolm/dirinit	development
+registry1.dso.mil/ironbank/opensource/seldonio/tfserving-proxy_rest-0.7:latest	registry1		
+registry1.dso.mil/ironbank/confluent/rest-proxy/cp-kafka-rest-5.5.x:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/controller-0.2.2:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/suggestion-grid-f254b775a9b1:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/console-6.0:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/gateway-6.0:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/katib-manager-rest-d06d5f7f7a7f:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-opencti:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-export-file-stix:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/pcap-monitor:latest	registry1	dsop/afdco/malcolm/pcap-monitor	development
+registry1.dso.mil/ironbank/kubeflow/admission-webhook/cert-manager-ingress-shim-v0.2.4:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/suggestion-random-898462ec4f1a:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-misp:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/scanner-6.0:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/scheduledworkflow-0.2.5:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/nextgen-wargaming/analytics-api:latest	registry1	dsop/frontiertechnology/nextgen-wargaming/analytics-api	development
+registry1.dso.mil/ironbank/kubeflow/common/gatekeeper-0.5.0:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/pfdatamanager:latest	registry1	dsop/kinetica/pathfinder/pfdatamanager	development
+registry1.dso.mil/ironbank/opensource/seldonio/mlflowserver_grpc-0.2:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/admission-webhook/admission-webhook-82f41fd8878e:latest	registry1		
+registry1.dso.mil/ironbank/coder/coder-enterprise/envbuilder:latest	registry1		
+registry1.dso.mil/ironbank/coder-enterprise/coder-enterprise/envbuilder:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/enterprise/enforcer-6.0:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-dast-utilityservice:latest	registry1	dsop/microfocus/fortify/scancentral-dast-utilityservice	development
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/tf2openapi-0.2.2:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-import-document:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/common/ingress-setup-91db78e53a3b:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/tsb/tsboperator-server:latest	registry1		
+registry1.dso.mil/ironbank/vertaaiofficial/modeldb/backend-proxy-kubeflow:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/tsb/iam-jwt:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-export-file-csv:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/common/statsd-0.37.0:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/jupyterwebapp/jupyter-web-app-1.0.0:latest	registry1		
+registry1.dso.mil/ironbank/opensource/louketo/louketo-proxy:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/suggestion-nasrl-57c6abf76193:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/katib-dbmanager-v0.8.0:latest	registry1		
+registry1.dso.mil/ironbank/af-ncpt/winlogbeat:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/metadata/metadata-v0.1.11:latest	registry1		
+registry1.dso.mil/ironbank/afdco/opencti/connector-import-file-yara:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/katib-ui-v0.8.0:latest	registry1		
+registry1.dso.mil/ironbank/aws/aws-controllers-k8s/sns:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-elasticwatcher:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/htadmin:latest	registry1	dsop/afdco/malcolm/htadmin	development
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-sqlwatcher:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/envoy-metadata-grpc-34a6b3339934:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/model-initializer:latest	registry1		
+registry1.dso.mil/ironbank/microfocus/fortify/scancentral-dast-scannerservice:latest	registry1	dsop/microfocus/fortify/scancentral-dast-scannerservice	development
+registry1.dso.mil/ironbank/dla/azurelinux/core:latest	registry1	dsop/dla/azurelinux/core	development
+registry1.dso.mil/ironbank/defenseunicorns/uds/uds-registry:latest	registry1	dsop/defenseunicorns/uds/uds-registry	development
+registry1.dso.mil/ironbank/afdco/opencti/connector-import-file-stix:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/persistenceagent-0.2.5:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/sklearnserver-0.2.2:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/tsb/spm-server:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/viewer-controller-0.2.5:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-actionworker:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/argoproj/argoui:latest	registry1		
+registry1.dso.mil/ironbank/tetrate/tsb/iam-server:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-realtimeruleworker:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/katib-frontend-170bd2c7c8f1:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/tracker:latest	registry1	dsop/kinetica/pathfinder/tracker	development
+registry1.dso.mil/ironbank/edgeops/edge-orchestrator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/hygieia/hygieia-feature-jira-collector:latest	registry1		
+registry1.dso.mil/ironbank/metacontroller/kubeflow-1.0.2/metacontroller-v0.3.0:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/katib/tfevent-metrics-collector-9b78c58da448:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-sqlpacketwriter:latest	registry1		
+registry1.dso.mil/ironbank/afdco/django:latest	registry1		
+registry1.dso.mil/ironbank/opensource/mbtest/mountebank:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-istio:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/frontend-0.2.5:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurmctld:latest	registry1	dsop/opensource/slinkyproject/slurm/slurmctld	development
+registry1.dso.mil/ironbank/afdco/docker/dind-rootless:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/weather-kinetica:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-recurringprotocolworker:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/weather-ingestor:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cloudfit/cloudfit-cfs-rulematchaggregateworker:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/autoscaler-hpa:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/queue:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/cmak:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/activator:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/nextgen-wargaming/map-server:latest	registry1	dsop/frontiertechnology/nextgen-wargaming/map-server	development
+registry1.dso.mil/ironbank/opensource/plotly/dash:latest	registry1		
+registry1.dso.mil/ironbank/opensource/github/codeql:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/component-editor-details-pane-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/component-processor:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/plugins/component-processor:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/aggregator-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-services/aggregator-service:latest	registry1	dsop/beast-code/bcas/beast-core-host-services/aggregator-service	development
+registry1.dso.mil/ironbank/beast-code/editors/services/aggregator-service:latest	registry1		
+registry1.dso.mil/ironbank/encoreanalytics/empower/app-all:latest	registry1	dsop/encoreanalytics/empower/app-all	development
+registry1.dso.mil/ironbank/beast-code/configinator-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/plugins/configinator-plugin:latest	registry1		
+registry1.dso.mil/ironbank/knative/0.11.1/controller:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache-pulsar/pulsar-manager:latest	registry1		
+registry1.dso.mil/ironbank/kcs/corestack/compliance:latest	registry1	dsop/kcs/corestack/compliance	development
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurmrestd:latest	registry1	dsop/opensource/slinkyproject/slurm/slurmrestd	development
+registry1.dso.mil/ironbank/microfocus/fortify/fcli:latest	registry1	dsop/microfocus/fortify/fcli	development
+registry1.dso.mil/ironbank/afrl-dcgs/stream/rxplicate:latest	registry1		
+registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-ops-manager-init-appdb:latest	registry1		
+registry1.dso.mil/ironbank/datahub/datahub-mce-consumer:latest	registry1	dsop/datahub/datahub-mce-consumer	development
+registry1.dso.mil/ironbank/opensource/datahub/datahub-mce-consumer:latest	registry1	dsop/opensource/datahub/datahub-mce-consumer	development
+registry1.dso.mil/ironbank/kubeflow/oidc-authservice-6ac9400:latest	registry1		
+registry1.dso.mil/ironbank/datahub/datahub-mae-consumer:latest	registry1	dsop/datahub/datahub-mae-consumer	development
+registry1.dso.mil/ironbank/opensource/datahub/datahub-mae-consumer:latest	registry1	dsop/opensource/datahub/datahub-mae-consumer	development
+registry1.dso.mil/ironbank/opensource/defenseunicorns/sami/sami-api:latest	registry1	dsop/opensource/defenseunicorns/sami/sami-api	development
+registry1.dso.mil/ironbank/microsoft/azure/mission-landing-zone:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/sackd:latest	registry1		
+registry1.dso.mil/ironbank/parabol/text-embeddings-inference:latest	registry1	dsop/parabol/text-embeddings-inference	development
+registry1.dso.mil/ironbank/af-ncpt/elastalert:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/reveal:latest	registry1		
+registry1.dso.mil/ironbank/edgeops/lighthouse:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/lighthouse:latest	registry1		
+registry1.dso.mil/ironbank/afdco/kafka/kafka-ui:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/common/kflogin-ui-v0.5.0:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/pcap-capture:latest	registry1	dsop/afdco/malcolm/pcap-capture	development
+registry1.dso.mil/ironbank/opensource/sbommage:latest	registry1		
+registry1.dso.mil/ironbank/opensource/slinkyproject/slurm/slurmdbd:latest	registry1	dsop/opensource/slinkyproject/slurm/slurmdbd	development
+registry1.dso.mil/ironbank/beast-code/document-details-pane-sub-plugin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/odoo/python-base:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/sami/sami-ui:latest	registry1	dsop/opensource/defenseunicorns/sami/sami-ui	development
+registry1.dso.mil/ironbank/lockheed-martin/replicator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-executor-ubi8:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/confluent-observer-container:latest	registry1		
+registry1.dso.mil/ironbank/sysdig/sysdig-secure/cloud-scanning-0.7.9:latest	registry1		
+registry1.dso.mil/ironbank/sysdig/sysdig-secure/admission-controller-3.2.0:latest	registry1		
+registry1.dso.mil/ironbank/kcs/corestack/external-api:latest	registry1	dsop/kcs/corestack/external-api	development
+registry1.dso.mil/ironbank/afdco/malcolm/file-monitor:latest	registry1		
+registry1.dso.mil/ironbank/mitre/mantis/tactical-network-mcp:latest	registry1	dsop/mitre/mantis/tactical-network-mcp	development
+registry1.dso.mil/ironbank/beast-code/space-force/sld-event-plugins:latest	registry1	dsop/beast-code/space-force/sld-event-plugins	development
+registry1.dso.mil/ironbank/pluralsh/plural/agentk:latest	registry1	dsop/pluralsh/plural/agentk	development
+registry1.dso.mil/ironbank/parasoft/dtp:latest	registry1		
+registry1.dso.mil/ironbank/ironbank-pipelines/ib-oscap-redhat:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/tensorflow-notebook/tensorflow-1.15.2-notebook-cpu-1.0.0:latest	registry1		
+registry1.dso.mil/ironbank/citrix/citrix-k8s-ingress-controller:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/pathfinder:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-transform-report:latest	registry1	dsop/frontiertechnology/cortex-functions/amp-transform-report	development
+registry1.dso.mil/ironbank/afdco/spilo-17:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/strelka-frontend:latest	registry1	dsop/afdco/malcolm/strelka-frontend	development
+registry1.dso.mil/ironbank/solo-io/gloo-mesh-envoy:latest	registry1		
+registry1.dso.mil/ironbank/afdco/malcolm/dashboards-helper:latest	registry1	dsop/afdco/malcolm/dashboards-helper	development
+registry1.dso.mil/ironbank/afrl-dcgs/stream/wrangler-image-provider:latest	registry1		
+cgr.dev/chainguard/laravel:latest	other		
+bitnamisecure/laravel:latest	hub		
+registry1.dso.mil/ironbank/afdco/malcolm/strelka-backend:latest	registry1	dsop/afdco/malcolm/strelka-backend	development
+registry1.dso.mil/ironbank/kinetica/pathfinder/parent-tracker-convert:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/coreos/dex-v2.10.0:latest	registry1		
+registry1.dso.mil/ironbank/coder/coder-enterprise/dashboard:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/jaegertracing/all-in-one-1.9:latest	registry1		
+registry1.dso.mil/ironbank/opensource/livekit/livekit-server:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/kiali/kiali-v0.16:latest	registry1		
+registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-integration:latest	registry1		
+registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-integration:latest	registry1	dsop/blackduck/blackduck/blackduck-integration	development
+registry1.dso.mil/ironbank/progress/marklogicserver/marklogicserver12:latest	registry1		
+registry1.dso.mil/ironbank/c3i/atlas/spire-agent:latest	registry1	dsop/c3i/atlas/spire-agent	development
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-1.0.1/zookeeper-3.4.8:latest	registry1		
+registry1.dso.mil/ironbank/dtcenter/metviewer:latest	registry1	dsop/dtcenter/metviewer	development
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-plugins/platform-selector-plugin:latest	registry1	dsop/beast-code/bcas/beast-core-host-plugins/platform-selector-plugin	development
+registry1.dso.mil/ironbank/beast-code/platform-selector-plugin:latest	registry1		
+registry1.dso.mil/ironbank/afdco/wikijs/wiki:latest	registry1	dsop/afdco/wikijs/wiki	development
+registry1.dso.mil/ironbank/afdco/wiki:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/grafana/grafana-6.0.2:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-1.0.1/kubectl-proxy-1.0.1:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-1.0.1/seldon-request-logger-1.0.1:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-clickhouse-server:latest	registry1		
+registry1.dso.mil/ironbank/datahub/datahub-executor:latest	registry1	dsop/datahub/datahub-executor	development
+registry1.dso.mil/ironbank/opensource/datahub/datahub-executor:latest	registry1		
+registry1.dso.mil/ironbank/opensource/michaelf34/infinity:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld-weather-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/document-processor-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/plugins/document-processor-plugin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/prometheus/prometheus-v2.3.1:latest	registry1		
+registry1.dso.mil/ironbank/kubeflow/metadata/metadata-frontend-0.1.8:latest	registry1		
+registry1.dso.mil/ironbank/sabelsystems/tika-full-extras:latest	registry1	dsop/sabelsystems/tika-full-extras	development
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-1.0.1/kafka-0.11.0.0:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld-weather-details-pane-plugin:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/dataset-cleanser:latest	registry1	dsop/frontiertechnology/cortex-functions/dataset-cleanser	development
+registry1.dso.mil/ironbank/enterprisedb/edb-postgres-advanced-18:latest	registry1		
+registry1.dso.mil/ironbank/opensource/jaegertracing/jaegor-ingester:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-parse-resupplies-transfers:latest	registry1	dsop/frontiertechnology/cortex-functions/amp-parse-resupplies-transfers	development
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-1.0.1/engine-1.0.1:latest	registry1		
+registry1.dso.mil/ironbank/united-platform/pinot:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/compliance-dashboard-collector:latest	registry1		
+registry1.dso.mil/ironbank/sentar/missionvalor/missionvalor-syslog-notify:latest	registry1		
+registry1.dso.mil/ironbank/ml-pipeline/kubeflow-1.0.2-versioned/visualization-server-0.2.5:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/aqua-security/console:latest	registry1		
+registry1.dso.mil/ironbank/aqua-security/aqua-security/gateway:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/component-editor-details-pane:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/services/component-editor-details-pane:latest	registry1		
+registry1.dso.mil/ironbank/virtualitics/imds2remis/imds2remis_backend:latest	registry1		
+registry1.dso.mil/ironbank/vertaaiofficial/modeldb/artifact-store-2.0.8.1:latest	registry1		
+registry1.dso.mil/ironbank/netwrix/changetracker/gen7hubservice:latest	registry1		
+registry1.dso.mil/ironbank/progress/marklogicserver/marklogicserver11:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/compliance-dashboard-app:latest	registry1		
+registry1.dso.mil/ironbank/netwrix/changetracker/maintenance-app:latest	registry1		
+registry1.dso.mil/ironbank/netwrix/changetracker/hubworker-allpurpose:latest	registry1		
+registry1.dso.mil/ironbank/kinetica/pathfinder/childtracker-converter:latest	registry1		
+registry1.dso.mil/ironbank/opensource/apache/tinkerpop/gremlin-neo4j:latest	registry1		
+registry1.dso.mil/ironbank/netwrix/changetracker/hubworker-reportprocessor:latest	registry1		
+registry1.dso.mil/ironbank/splunk/splunk/splunk:latest	registry1		
+registry1.dso.mil/ironbank/opensource/viaductoss/ksops:latest	registry1	dsop/opensource/viaductoss/ksops	development
+registry1.dso.mil/ironbank/kubeflow/kfserving-0.2.2/pytorch-0.2.2:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld-weather-plugins:latest	registry1		
+registry1.dso.mil/ironbank/cloudfit/cfs/cfs-clickhouse-keeper:latest	registry1		
+registry1.dso.mil/ironbank/regscale/regscale-mssql-db:latest	registry1		
+registry1.dso.mil/ironbank/afrco/threagile:latest	registry1	dsop/afrco/threagile	development
+registry1.dso.mil/ironbank/afdco/malcolm/dashboard-helper:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/proxmox-provider:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/leapfrogai/api:latest	registry1		
+registry1.dso.mil/ironbank/aiml/rstudio/rstudio-geospatial:latest	registry1		
+registry1.dso.mil/ironbank/opensource/seldonio/seldon-core-python-wrapper-with-cuda:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/keycloak-provisioner:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-bug-hunting-service:latest	registry1		
+registry1.dso.mil/ironbank/frontiertechnology/wopr/helios-api:latest	registry1	dsop/frontiertechnology/wopr/helios-api	development
+registry1.dso.mil/ironbank/frontiertechnology/wopr/helios-ui:latest	registry1	dsop/frontiertechnology/wopr/helios-ui	development
+registry1.dso.mil/ironbank/bdp/rda/ingest-base:latest	registry1		
+registry1.dso.mil/ironbank/hashicorp/turbog:latest	registry1		
+registry1.dso.mil/ironbank/datahub/datahub-integrations-service:latest	registry1	dsop/datahub/datahub-integrations-service	development
+registry1.dso.mil/ironbank/aflcmc-tads/authproxy:latest	registry1	dsop/aflcmc-tads/authproxy	development
+registry1.dso.mil/ironbank/afdco/n8n/n8n-base:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/services/component-editor-service:latest	registry1		
+registry1.dso.mil/ironbank/sustainment/dmh/agents.python-api-linux-1.0:latest	registry1	dsop/sustainment/dmh/agents.python-api-linux-1.0	development
+registry1.dso.mil/ironbank/beast-code/editors/services/component-search-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/services/dynamic-workspace-geometry-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/space-force/sld-map-viewer:latest	registry1	dsop/beast-code/space-force/sld-map-viewer	development
+registry1.dso.mil/ironbank/asksage/sage/asksage-vectors:latest	registry1		
+registry1.dso.mil/ironbank/istio-ecosystem/authservice-go:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/services/document-search-service:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/editors/services/atlas-service:latest	registry1		
+registry1.dso.mil/ironbank/domino/nucleus:latest	registry1		
+registry1.dso.mil/ironbank/forge/ember:latest	registry1		
+registry1.dso.mil/ironbank/crypticvector/cherrybomb/gaiadocker/iproute2:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-plugins/authn-plugin:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/authn-plugin:latest	registry1		
+registry1.dso.mil/ironbank/opensource/kiwix/kiwix-serve:latest	registry1	dsop/opensource/kiwix/kiwix-serve	development
+registry1.dso.mil/ironbank/beast-code/input-controller-plugin:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/confluence-data-center/confluence-8.5.19:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube-mcp:latest	registry1		
+registry1.dso.mil/ironbank/adl-ousd/ecc-openlxp/ecc-openlxp-xia-xis:latest	registry1		
+registry1.dso.mil/ironbank/opensource/abahmed/kwatch:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/geometry-selector-plugin:latest	registry1		
+registry1.dso.mil/ironbank/dla/thebritegroup/driftwatch/frontend:latest	registry1	dsop/dla/thebritegroup/driftwatch/frontend	development
+registry1.dso.mil/ironbank/afdco/otkb/otkb:latest	registry1	dsop/afdco/otkb/otkb	development
+registry1.dso.mil/ironbank/progress/marklogicserver/marklogicserver:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/cameo-details-pane-plugin:latest	registry1		
+registry1.dso.mil/ironbank/afdco/misp:latest	registry1		
+registry1.dso.mil/ironbank/opensource/longhornio/longhorn-ui:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/proxy:latest	registry1		
+registry1.dso.mil/ironbank/atlassian/jira-data-center/9.12.19:latest	registry1		
+registry1.dso.mil/ironbank/kasm/workspaces/kasm-guac:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-acm:latest	registry1		
+registry1.dso.mil/ironbank/enterprisedb/cloud-native-postgresql:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-cmf-2.1.x:latest	registry1		
+registry1.dso.mil/ironbank/beast-code/teamcenter-file-transfer-service:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-elasticache:latest	registry1		
+registry1.dso.mil/ironbank/opensource/minio/console-v0.6.8:latest	registry1		
+registry1.dso.mil/ironbank/mitekan/mitekan-worker:latest	registry1		
+registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-ec2:latest	registry1		
+registry1.dso.mil/ironbank/pingdataconsole:latest	registry1		
+registry1.dso.mil/ironbank/mitekan/mitekan-coordinator:latest	registry1		
+registry1.dso.mil/ironbank/collabora-code/collabora-code:latest	registry1		
+registry1.dso.mil/ironbank/opensource/ccj2-a3im/posaidon/datahub:latest	registry1		
+registry1.dso.mil/ironbank/opensource/eslint/eslint:latest	registry1		
+registry1.dso.mil/ironbank/opensource/clamav/clamav-rest:latest	registry1		
+registry1.dso.mil/ironbank/dla/thebritegroup/driftwatch/backend:latest	registry1	dsop/dla/thebritegroup/driftwatch/backend	development
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core/beast-core-host:latest	registry1		
+registry1.dso.mil/ironbank/pluralsh/plural/deployment-controller:latest	registry1	dsop/pluralsh/plural/deployment-controller	development
+registry1.dso.mil/ironbank/jfrog/jfbus:latest	registry1	dsop/jfrog/jfbus	development
+registry1.dso.mil/ironbank/opensource/jkroepke/access-log-exporter:latest	registry1	dsop/opensource/jkroepke/access-log-exporter	development
+registry1.dso.mil/ironbank/ibv/collaboard/copytile:latest	registry1		
+registry1.dso.mil/ironbank/pluralsh/plural/oci-auth:latest	registry1	dsop/pluralsh/plural/oci-auth	development
+registry1.dso.mil/ironbank/beast-code/bcas/beast-core-host-plugins/beast-core-shell-plugin:latest	registry1		
+registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/valkey-operator:latest	registry1		
+registry1.dso.mil/ironbank/opensource/valkey-io/valkey-operator:latest	registry1	dsop/opensource/valkey-io/valkey-operator	development
+registry1.dso.mil/ironbank/sonarsource/sonarqube-agent-orchestrator:latest	registry1		
+registry1.dso.mil/ironbank/jfrog/jfmelt:latest	registry1	dsop/jfrog/jfmelt	development
+registry1.dso.mil/ironbank/jfrog/frontend/frontend:latest	registry1		
+registry1.dso.mil/ironbank/opensource/pytorch/pytorch-cuda:latest	registry1		
+registry1.dso.mil/ironbank/opensource/defenseunicorns/leapfrogai/ui:latest	registry1		
+registry1.dso.mil/ironbank/pluralsh/plural/cloud-query:latest	registry1	dsop/pluralsh/plural/cloud-query	development
+registry1.dso.mil/ironbank/pluralsh/plural/datastore-controller:latest	registry1	dsop/pluralsh/plural/datastore-controller	development
+registry1.dso.mil/ironbank/sonarsource/sonarqube-remediation-agent:latest	registry1		
+registry1.dso.mil/ironbank/pluralsh/plural/sentinel-harness:latest	registry1	dsop/pluralsh/plural/sentinel-harness	development
+registry1.dso.mil/ironbank/pluralsh/plural/registry-nginx:latest	registry1	dsop/pluralsh/plural/registry-nginx	development
+registry1.dso.mil/ironbank/beast-code/proof-of-concepts/reality-capture-plugin:latest	registry1	dsop/beast-code/proof-of-concepts/reality-capture-plugin	development
+registry1.dso.mil/ironbank/licensespring/floating-server:latest	registry1	dsop/licensespring/floating-server	development
+registry1.dso.mil/ironbank/pluralsh/plural/agent-harness:latest	registry1	dsop/pluralsh/plural/agent-harness	development
+registry1.dso.mil/ironbank/gradle/gradle-enterprise/proxy:latest	registry1		
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/dempcap:latest	registry1		
+registry1.dso.mil/ironbank/opensource/foo/bar:latest	registry1		
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/ippysocks:latest	registry1		
+registry1.dso.mil/ironbank/opensource/longhornio/csi-node-provisioner:latest	registry1		
+registry1.dso.mil/ironbank/keysight/eggplant/dai-versioned-asset-manager:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube-hunter-agent:latest	registry1		
+registry1.dso.mil/ironbank/gradle/develocity/monitoring-vmagent:latest	registry1		
+registry1.dso.mil/ironbank/big-bang/babu:latest	registry1		
+registry1.dso.mil/ironbank/sonarsource/sonarqube/2025/datacenter-search:latest	registry1		
+registry1.dso.mil/ironbank/pluralsh/plural/ai-proxy:latest	registry1	dsop/pluralsh/plural/ai-proxy	development
+registry1.dso.mil/ironbank/opensource/palo-alto-networks/demisto/tld:latest	registry1		
+registry1.dso.mil/ironbank/confluentinc/cp-cmf-2.2.x:latest	registry1		
+bitnamilegacy/acmesolver:latest	hub		
+bitnamilegacy/agentgateway:latest	hub		
+bitnamilegacy/appsmith:latest	hub		
+bitnamilegacy/argo-cd:latest	hub		
+bitnamilegacy/argo-rollouts:latest	hub		
+bitnamilegacy/argo-workflow-controller:latest	hub		
+bitnamilegacy/argo-workflow-exec:latest	hub		
+bitnamilegacy/blackbox-exporter:latest	hub		
+bitnamilegacy/cainjector:latest	hub		
+bitnamilegacy/cass-cassandra:latest	hub		
+bitnamilegacy/cass-system-logger:latest	hub		
+bitnamilegacy/cassandra-exporter:latest	hub		
+bitnamilegacy/ceph-csi-operator:latest	hub		
+bitnamilegacy/cert-manager:latest	hub		
+bitnamilegacy/chainloop-artifact-cas:latest	hub		
+bitnamilegacy/chainloop-control-plane:latest	hub		
+bitnamilegacy/chainsaw:latest	hub		
+bitnamilegacy/charts-syncer:latest	hub		
+bitnamilegacy/clickhouse-keeper:latest	hub		
+bitnamilegacy/clickhouse-operator:latest	hub		
+bitnamilegacy/clickhouse-operator-metrics-exporter:latest	hub		
+bitnamilegacy/cluster-autoscaler:latest	hub		
+bitnamilegacy/concourse:latest	hub		
+bitnamilegacy/consul-exporter:latest	hub		
+bitnamilegacy/contour:latest	hub		
+bitnamilegacy/cortex:latest	hub		
+bitnamilegacy/csi-addons-controller:latest	hub		
+bitnamilegacy/csi-external-attacher:latest	hub		
+bitnamilegacy/csi-external-provisioner:latest	hub		
+bitnamilegacy/csi-external-resizer:latest	hub		
+bitnamilegacy/csi-external-snapshot-metadata:latest	hub		
+bitnamilegacy/csi-external-snapshotter:latest	hub		
+bitnamilegacy/csi-k8s-sidecar:latest	hub		
+bitnamilegacy/deepspeed:latest	hub		
+bitnamilegacy/discourse:latest	hub		
+bitnamilegacy/dremio:latest	hub		
+bitnamilegacy/eclipse-temurin-min:latest	hub		
+bitnamilegacy/ejbca:latest	hub		
+bitnamilegacy/elastic-elastic:latest	hub		
+bitnamilegacy/elastic-apm-server:latest	hub		
+bitnamilegacy/elastic-cloud-on-k8s:latest	hub		
+bitnamilegacy/elastic-fleet-server:latest	hub		
+bitnamilegacy/elastic-kibana:latest	hub		
+bitnamilegacy/envoy-gateway:latest	hub		
+bitnamilegacy/envoy-ratelimit:latest	hub		
+bitnamilegacy/flux:latest	hub		
+bitnamilegacy/fluxcd-image-automation-controller:latest	hub		
+bitnamilegacy/fluxcd-image-reflector-controller:latest	hub		
+bitnamilegacy/fluxcd-kustomize-controller:latest	hub		
+bitnamilegacy/fluxcd-notification-controller:latest	hub		
+bitnamilegacy/fluxcd-source-controller:latest	hub		
+bitnamilegacy/fluxcd-source-watcher:latest	hub		
+cgr.dev/chainguard/gcc-glibc:latest	other		
+bitnamilegacy/gotrue:latest	hub		
+bitnamilegacy/grafana-alloy:latest	hub		
+bitnamilegacy/grafana-k6:latest	hub		
+bitnamilegacy/grafana-mimir:latest	hub		
+bitnamilegacy/grafana-operator:latest	hub		
+bitnamilegacy/grafana-pyroscope:latest	hub		
+bitnamilegacy/grafana-tempo:latest	hub		
+bitnamilegacy/grafana-tempo-query:latest	hub		
+bitnamilegacy/harbor-adapter-trivy:latest	hub		
+bitnamilegacy/hubble-relay:latest	hub		
+bitnamilegacy/hubble-ui:latest	hub		
+bitnamilegacy/hubble-ui-backend:latest	hub		
+bitnamilegacy/hyperledger-fabric-ca:latest	hub		
+bitnamilegacy/hyperledger-fabric-orderer:latest	hub		
+bitnamilegacy/istio-install-cni:latest	hub		
+bitnamilegacy/istio-istiod:latest	hub		
+bitnamilegacy/istio-ztunnel:latest	hub		
+bitnamilegacy/jaeger:latest	hub		
+bitnamilegacy/janusgraph:latest	hub		
+bitnamilegacy/jax:latest	hub		
+bitnamilegacy/jsonnet:latest	hub		
+bitnamilegacy/jupyter-base-notebook:latest	hub		
+bitnamilegacy/k8ssandra-client:latest	hub		
+bitnamilegacy/k8ssandra-medusa:latest	hub		
+bitnamilegacy/k8ssandra-operator:latest	hub		
+bitnamilegacy/k8ssandra-stargate:latest	hub		
+bitnamilegacy/kafbat-ui:latest	hub		
+bitnamilegacy/kong-ingress-controller:latest	hub		
+bitnamilegacy/kong-operator:latest	hub		
+bitnamilegacy/kserve-agent:latest	hub		
+bitnamilegacy/kserve-controller:latest	hub		
+bitnamilegacy/kserve-localmodel-controller:latest	hub		
+bitnamilegacy/kserve-localmodelnode-agent:latest	hub		
+bitnamilegacy/kserve-router:latest	hub		
+bitnamilegacy/kserve-storage-initializer:latest	hub		
+bitnamilegacy/kube-arangodb:latest	hub		
+bitnamilegacy/kubectl-argo-rollouts:latest	hub		
+bitnamilegacy/kuberay-operator:latest	hub		
+cgr.dev/chainguard/lean:latest	other		
+bitnamilegacy/mariadb-min:latest	hub		
+bitnamilegacy/mastodon:latest	hub		
+bitnamilegacy/mcp-clickhouse:latest	hub		
+bitnamilegacy/mcp-grafana:latest	hub		
+bitnamilegacy/mcp-redis:latest	hub		
+bitnamilegacy/metallb-speaker:latest	hub		
+bitnamilegacy/milvus:latest	hub		
+bitnamilegacy/multus-cni:latest	hub		
+bitnamilegacy/natscli:latest	hub		
+bitnamilegacy/nextcloud-notify-push:latest	hub		
+bitnamilegacy/nginx-gateway:latest	hub		
+bitnamilegacy/nginx-gateway-fabric:latest	hub		
+bitnamilegacy/notation:latest	hub		
+bitnamilegacy/openbao-csi-provider:latest	hub		
+bitnamilegacy/openbao-snapshot-agent:latest	hub		
+bitnamilegacy/openresty:latest	hub		
+bitnamilegacy/opensearch-k8s-operator:latest	hub		
+cgr.dev/chainguard/opentelemetry-collector-contrib:latest	other		
+bitnamilegacy/otel-autoinstrumentation-apache-httpd:latest	hub		
+bitnamilegacy/otel-autoinstrumentation-dotnet:latest	hub		
+bitnamilegacy/otel-autoinstrumentation-java:latest	hub		
+bitnamilegacy/otel-autoinstrumentation-nodejs:latest	hub		
+bitnamilegacy/otel-autoinstrumentation-python:latest	hub		
+bitnamilegacy/otel-opamp-bridge:latest	hub		
+bitnamilegacy/otel-operator:latest	hub		
+bitnamilegacy/otel-target-allocator:latest	hub		
+bitnamilegacy/parse:latest	hub		
+bitnamilegacy/parse-dashboard:latest	hub		
+bitnamilegacy/percona-mysql:latest	hub		
+bitnamilegacy/plugin-barman-cloud:latest	hub		
+bitnamilegacy/plugin-barman-cloud-sidecar:latest	hub		
+bitnamilegacy/postgrest:latest	hub		
+bitnamilegacy/powershell-min:latest	hub		
+bitnamilegacy/prometheus-rsocket-proxy:latest	hub		
+bitnamilegacy/proxysql:latest	hub		
+bitnamilegacy/pymilvus:latest	hub		
+bitnamilegacy/questdb:latest	hub		
+bitnamilegacy/rabbitmq-cluster-operator:latest	hub		
+bitnamilegacy/ray:latest	hub		
+bitnamilegacy/redis-insight:latest	hub		
+bitnamilegacy/rmq-messaging-topology-operator:latest	hub		
+bitnamilegacy/rook-ceph:latest	hub		
+bitnamilegacy/schema-registry:latest	hub		
+bitnamilegacy/scylladb:latest	hub		
+bitnamilegacy/sealed-secrets-controller:latest	hub		
+bitnamilegacy/sealed-secrets-kubeseal:latest	hub		
+bitnamilegacy/semantic-release:latest	hub		
+bitnamilegacy/strimzi-kafka:latest	hub		
+bitnamilegacy/strimzi-kafka-bridge:latest	hub		
+bitnamilegacy/strimzi-kafka-operator:latest	hub		
+bitnamilegacy/temporal-ui:latest	hub		
+bitnamilegacy/tensorflow-resnet:latest	hub		
+bitnamilegacy/tomcat-jdk-11:latest	hub		
+bitnamilegacy/tomcat-jdk-17:latest	hub		
+bitnamilegacy/velero-plugin-aws:latest	hub		
+bitnamilegacy/velero-plugin-azure:latest	hub		
+bitnamilegacy/velero-plugin-gcp:latest	hub		
+bitnamilegacy/velero-plugin-vsphere:latest	hub		
+bitnamilegacy/velero-plugin-vsphere-backup-driver:latest	hub		
+bitnamilegacy/versitygw:latest	hub		
+bitnamilegacy/victoriametrics-vmagent:latest	hub		
+bitnamilegacy/victoriametrics-vmalert:latest	hub		
+bitnamilegacy/victoriametrics-vmauth:latest	hub		
+bitnamilegacy/victoriametrics-vmbackup:latest	hub		
+bitnamilegacy/victoriametrics-vminsert:latest	hub		
+bitnamilegacy/victoriametrics-vmrestore:latest	hub		
+bitnamilegacy/victoriametrics-vmselect:latest	hub		
+bitnamilegacy/victoriametrics-vmstorage:latest	hub		
+bitnamilegacy/volsync:latest	hub		
+bitnamilegacy/whereabouts:latest	hub		
+bitnamilegacy/wiremock:latest	hub		
+bitnamilegacy/wordpress-nginx:latest	hub		
+bitnamilegacy/zipkin:latest	hub		
