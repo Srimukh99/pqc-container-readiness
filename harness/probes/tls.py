@@ -17,6 +17,9 @@ PROFILES: dict[str, str] = {
     # supports the hybrid without preferring it (cf. "Who Chooses Post-Quantum?", arXiv 2612.10319).
     "P6": "X25519MLKEM768",
 }
+# Opt-in only (never in a default run): does the server still accept TLS 1.2? A client held to 1.2 can never get
+# the hybrid, so this is where harvest-now-decrypt-later exposure lingers. Library default curves, no group list.
+OPTIONAL_PROFILES = {"T12": None}
 
 HYBRID_GROUPS = {0x11EC, 0x11EB, 0x11ED}  # X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
 MLKEM_GROUPS = {0x0200, 0x0201, 0x0202}   # pure MLKEM512, MLKEM768, MLKEM1024
@@ -106,7 +109,8 @@ def probe_command(host: str, port: int, profile: str, timeout_s: int, starttls: 
     """Argv run inside the probe container: start a capture, wait until it is live, handshake, dump fields.
     With starttls (a key of STARTTLS_DISSECTOR) the handshake runs inside that protocol; tshark is told to
     decode the port as that protocol, whose dissector hands off to TLS."""
-    groups = PROFILES[profile]
+    groups = PROFILES[profile] if profile in PROFILES else OPTIONAL_PROFILES[profile]
+    offer = f"-groups {shlex.quote(groups)} -tls1_3" if groups else "-tls1_2"
     st = f"-starttls {starttls} " if starttls else ""
     decode = f"-d tcp.port=={port},{STARTTLS_DISSECTOR[starttls]} " if starttls else f"-d tcp.port=={port},tls "
     fields = " ".join(f"-e {f}" for f in TSHARK_FIELDS)
@@ -115,7 +119,7 @@ def probe_command(host: str, port: int, profile: str, timeout_s: int, starttls: 
         f"ok=0; for i in $(seq 100); do grep -q 'Capturing on' /tmp/d.err 2>/dev/null && {{ ok=1; break; }}; sleep 0.1; done; "
         f"[ $ok = 1 ] || echo {CAPTURE_FAILED}; "
         f"timeout {timeout_s} openssl s_client -connect {shlex.quote(host)}:{port} "
-        f"{st}-groups {shlex.quote(groups)} -tls1_3 -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; "
+        f"{st}{offer} -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; "
         f"sleep 0.5; kill -INT $TP 2>/dev/null; "
         f"for i in $(seq 50); do kill -0 $TP 2>/dev/null || break; sleep 0.1; done; kill -9 $TP 2>/dev/null; "
         f"echo {CLIENT_BEGIN}; tail -c 1500 /tmp/o.txt; echo; echo {CLIENT_END}; "

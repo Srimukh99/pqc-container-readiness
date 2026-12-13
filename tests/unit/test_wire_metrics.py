@@ -50,3 +50,14 @@ def test_hello_retry_is_not_counted_as_server_hello():
     ]
     o = tls.parse_capture(_cap(rows), 443)
     assert o.hrr and o.server_hello_bytes == 1182
+
+
+def test_tls12_probe_is_opt_in_and_offers_only_tls12():
+    assert "T12" not in tls.PROFILES                 # never part of a default run
+    cmd = tls.probe_command("target", 443, "T12", 5)[2]
+    assert "-tls1_2" in cmd and "-tls1_3" not in cmd and "-groups" not in cmd
+
+
+def test_tls12_answer_is_recorded_from_client_log():
+    o = tls.parse_capture(_cap([["443", "2", "aa", "", "", "", "0.001", "80", ""]]), 443)
+    assert o.selected_group is None                  # TLS 1.2 ServerHello carries no key_share
