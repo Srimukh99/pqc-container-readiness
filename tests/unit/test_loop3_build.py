@@ -180,3 +180,18 @@ def test_freeze_uses_pinned_refs_and_lists_unavailable(tmp_path):
     assert [r["image"] for r in csv.DictReader(open(out))] == ["x/a:1.2@sha256:aa"]
     un = list(csv.DictReader(open(tmp_path / "c4-unavailable.csv")))
     assert [(r["image"], r["software"]) for r in un] == [("y/a:latest", "a")]
+
+
+def test_freeze_min_wave_skips_earlier_waves(tmp_path):
+    import csv
+    from corpus.loop3.build import COLUMNS, freeze
+    p = tmp_path / "d.csv"
+    with open(p, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS); w.writeheader()
+        for i, wave in enumerate([1, 2, 3]):
+            w.writerow({"product": f"p{i}", "images": f"x/p{i}", "sources": "S2", "memberships": "S2",
+                        "protocol_family": "other", "decision": "include", "reason": "application (other)",
+                        "rank": i + 1, "wave": wave})
+    out = tmp_path / "c.csv"
+    freeze(p, out, max_wave=5, min_wave=2)
+    assert [r["image"] for r in csv.DictReader(open(out))] == ["x/p1", "x/p2"]

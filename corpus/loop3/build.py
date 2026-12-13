@@ -219,7 +219,7 @@ def write_candidates(cands: list[Candidate], out: Path) -> None:
 
 
 def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_wave: int | None = None,
-           pinned: dict[str, str] | None = None) -> str:
+           pinned: dict[str, str] | None = None, min_wave: int = 1) -> str:
     """Refuse undecided rows; write included images (of waves 1..max_wave, or all) as run rows; return the
     SHA-256 of the written file."""
     with open(decided_csv, newline="") as f:
@@ -230,7 +230,7 @@ def freeze(decided_csv: Path, out_csv: Path, s8_terms: Path | None = None, max_w
             w = (r.get("wave") or "").strip()
             if not w:
                 raise ValueError(f"{r['product']}: included but has no wave (re-run candidates --rule-decide)")
-            if int(w) > max_wave:
+            if int(w) > max_wave or int(w) < min_wave:
                 r["decision"] = "later"
     blank = [r["product"] for r in rows if r["decision"] not in ("include", "exclude", "later")]
     if blank:
@@ -291,6 +291,7 @@ def main() -> None:
     fz.add_argument("out", type=Path)
     fz.add_argument("--s8-terms", type=Path, default=Path("corpus/loop3/S8-TERMS.csv"))
     fz.add_argument("--max-wave", type=int, default=None, help="freeze only waves 1..N")
+    fz.add_argument("--min-wave", type=int, default=1)
     fz.add_argument("--pinned", type=Path, default=None, help="image -> ref@digest CSV (resolve merge)")
     a = ap.parse_args()
     here = Path(__file__).parent
@@ -314,7 +315,7 @@ def main() -> None:
         pinned = None
         if a.pinned:
             pinned = {r["image"]: r["pinned"] for r in csv.DictReader(open(a.pinned, newline=""))}
-        print(freeze(a.decided, a.out, a.s8_terms, a.max_wave, pinned))
+        print(freeze(a.decided, a.out, a.s8_terms, a.max_wave, pinned, a.min_wave))
 
 
 if __name__ == "__main__":
