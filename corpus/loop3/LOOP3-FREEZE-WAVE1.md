@@ -30,3 +30,9 @@ Frozen and pushed **before any prediction or handshake** on these images. Later 
 ## Declared pilot
 
 Five wave-5 Iron Bank servers (`evidence/loop3-pilot/`) were measured to test the pipeline. They are not in wave 1 and are excluded from blind accuracy statistics.
+
+## Erratum (2026-12-13, found during measurement; the frozen files are unchanged)
+
+- **Helm charts in the run list:** three wave-1 entries from `bitnamicharts/` are Helm chart artifacts, not container images. Docker cannot run them. They are reported as "not a container image", count against coverage, and are excluded from all TLS statistics.
+- **Docker Hub pull limit:** between 03:36Z and about 04:07Z, Docker Hub pulls failed on the anonymous pull limit. The researcher then signed in to Docker Hub. Images whose only record is a pull-limit error are re-run once, under the same frozen run list and predictions. The failed attempts are kept in `results-wave1-c0-pull-errors.jsonl` for the record.
+- **Rule for future waves:** entries whose publisher namespace is `bitnamicharts` are excluded as non-images.

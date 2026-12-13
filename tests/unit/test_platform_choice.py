@@ -47,3 +47,10 @@ def test_pull_has_a_time_limit(monkeypatch):
     with pytest.raises(d.DockerError, match="pull timed out"):
         d.pull_if_missing("huge/image@sha256:x", "linux/arm64")
     assert seen["timeout"] == d.PULL_TIMEOUT_S
+
+
+def test_malformed_local_platform_is_ignored(monkeypatch):
+    _fake(monkeypatch, "/")            # e.g. a Helm chart artifact has no os/arch
+    assert rc.resolve_platform("x", "linux/arm64") == "linux/arm64"
+    _fake(monkeypatch, "linux/")
+    assert rc.resolve_platform("x", "linux/arm64") == "linux/arm64"

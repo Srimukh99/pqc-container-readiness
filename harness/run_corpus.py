@@ -68,7 +68,8 @@ def resolve_platform(image: str, preferred: str) -> str:
         d.pull_if_missing(image, "linux/amd64")
         return "linux/amd64"
     actual = d.local_platform(image)
-    return actual if actual and actual != preferred else preferred
+    ok = bool(actual) and all(actual.split("/", 1)) and "/" in actual   # "os/arch"; a chart artifact has neither
+    return actual if ok and actual != preferred else preferred
 
 
 def static_facts(image: str, platform: str):
