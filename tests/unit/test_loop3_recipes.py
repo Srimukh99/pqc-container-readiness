@@ -111,3 +111,13 @@ def test_vendor_product_names_map_to_base_server():
                  "nats-box", "grafana-k6", "cassandra-reaper", "mongodb-enterprise-operator", "keycloak-provisioner",
                  "blackduck-postgres-upgrader", "fluentd-elasticsearch", "zabbix-server-mysql", "etcd-manager"):
         assert base_server(tool) is None, tool
+
+
+def test_tls_terminating_proxies_have_recipes():
+    from corpus.loop3 import recipes as r
+    assert r.base_server("proxyv2-1.8") == "envoy" and r.base_server("istio-proxyv2") == "envoy"
+    assert r.base_server("ingress-nginx") == "ingress-nginx" and r.base_server("nginx-ingress") == "ingress-nginx"
+    assert r.base_server("oauth2-proxy") == "oauth2-proxy"
+    assert "envoy-tls.yaml" in r.UPSTREAM["envoy"]
+    assert "nginx-standalone.conf" in r.UPSTREAM["ingress-nginx"]
+    assert "--tls-cert-file=/certs/s.crt" in r.UPSTREAM["oauth2-proxy"]

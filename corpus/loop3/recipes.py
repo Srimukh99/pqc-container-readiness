@@ -92,6 +92,15 @@ UPSTREAM["gitea"] = (f"{C} -e GITEA__server__PROTOCOL=https -e GITEA__server__HT
 UPSTREAM["kong"] = (f"{C} -e KONG_DATABASE=off -e KONG_SSL_CERT=/certs/s.crt -e KONG_SSL_CERT_KEY=/certs/s.key "
                     "-e \"KONG_PROXY_LISTEN=0.0.0.0:8443 ssl\"")
 
+# TLS-terminating proxies: a web app behind one gets the proxy's key exchange, so the proxies are measured themselves.
+# Istio's proxyv2 starts pilot-agent, which needs a control plane: run its Envoy on a static config instead.
+UPSTREAM["envoy"] = (f"{C} --entrypoint /usr/local/bin/envoy -- -c /certs/envoy-tls.yaml")
+# Ingress controllers need a Kubernetes API: run the nginx binary they ship on a whole standalone config.
+UPSTREAM["ingress-nginx"] = (f"{C} --entrypoint nginx -- -c /certs/nginx-standalone.conf -g 'daemon off;'")
+UPSTREAM["oauth2-proxy"] = (f"{C} -- --https-address=0.0.0.0:8443 --http-address= --tls-cert-file=/certs/s.crt "
+                            "--tls-key-file=/certs/s.key --upstream=static://200 --email-domain=* --client-id=lab "
+                            "--client-secret=lab --cookie-secret=0123456789abcdef0123456789abcdef")
+
 # Bitnami images take documented environment variables (see each image's README on GitHub bitnami/containers).
 BITNAMI: dict[str, str] = {
     # The key must be 0600 and the cert mount is read-only: copy it first, then the image's own entrypoint and run script.
@@ -242,8 +251,16 @@ _NOT_SERVER = {"operator", "init", "agent", "plugin", "adapter", "exporter", "si
                "proxy", "bootstrap", "setup", "job", "test", "tests", "ui", "admin", "logs", "loader", "importer"}
 
 
+_PROXIES = {"proxyv2": "envoy", "istio-proxyv2": "envoy", "envoy": "envoy", "ingress-nginx": "ingress-nginx",
+            "nginx-ingress": "ingress-nginx", "oauth2-proxy": "oauth2-proxy"}
+
+
 def base_server(software: str) -> str | None:
     import re
+    stem = re.sub(r"[-_]?\d+(\.\d+)*x?$", "", software.lower())
+    for name in (software.lower(), stem):
+        if name in _PROXIES:
+            return _PROXIES[name]
     keys = set(UPSTREAM) | set(BITNAMI) | set(CHAINGUARD) | set(BINARY)
     raw = [t for t in re.split(r"[-_.]", software.lower()) if t]
     parts = [re.sub(r"\d+(\.\d+)*x?$", "", t) for t in raw]
