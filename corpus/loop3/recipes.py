@@ -19,7 +19,7 @@ C = "-v {CERTS}:/certs:ro"
 PW = "pqcr-lab-only"
 
 # Postgres refuses a world-readable key: copy it to a private file first (as the image's own user).
-_PG_KEY = "cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ \"$(id -u)\" != 0 ] || chown postgres /tmp/k; }"
+_PG_KEY = "cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ $(id -u) != 0 ] || chown postgres /tmp/k; }"
 
 UPSTREAM: dict[str, str] = {
     "postgres": f'{C} -e POSTGRES_PASSWORD={PW} --entrypoint sh -- -c "{_PG_KEY} && exec docker-entrypoint.sh '
@@ -31,7 +31,7 @@ UPSTREAM: dict[str, str] = {
              "--tls-key-file /certs/s.key --tls-auth-clients no",
     "valkey": f"{C} -- valkey-server --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt "
               "--tls-key-file /certs/s.key --tls-auth-clients no",
-    "mongo": f"{C} --memory 1g -- mongod --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem",
+    "mongo": f"{C} --memory 1g -- mongod --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem --tlsCAFile /certs/s.crt",
     "memcached": f"{C} -- memcached -Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key",
     "nginx": f"{C} -v {{CERTS}}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro",
     "httpd": f'{C} --entrypoint sh -- -c "echo Include /certs/httpd-tls.conf >> /usr/local/apache2/conf/httpd.conf'
@@ -40,14 +40,14 @@ UPSTREAM: dict[str, str] = {
     "tomcat": f"{C} --memory 1g -v {{CERTS}}/tomcat-server.xml:/usr/local/tomcat/conf/server.xml:ro",
     "tomee": f"{C} --memory 1g -v {{CERTS}}/tomcat-server.xml:/usr/local/tomee/conf/server.xml:ro",
     "rabbitmq": f"{C} --memory 1g -v {{CERTS}}/rabbitmq-tls.conf:/etc/rabbitmq/conf.d/90-tls.conf:ro",
-    "vault": f"{C} --cap-add IPC_LOCK -v {{CERTS}}/vault-tls.json:/vault/config/tls.json:ro -- server",
+    "vault": f"{C} --cap-add IPC_LOCK -e SKIP_SETCAP=true -v {{CERTS}}/vault-tls.json:/vault/config/tls.json:ro -- server",
     "consul": f"{C} -- agent -dev -client 0.0.0.0 -hcl 'tls {{ defaults {{ cert_file = \"/certs/s.crt\" "
-              "key_file = \"/certs/s.key\" } } ports { https = 8443 }'",
+              "key_file = \"/certs/s.key\" } } ports { https = 8443 grpc = -1 grpc_tls = 8503 }'",
     "keycloak": f"{C} --memory 1g -- start-dev --https-certificate-file=/certs/s.crt "
                 "--https-certificate-key-file=/certs/s.key",
     "grafana": f"{C} -e GF_SERVER_PROTOCOL=https -e GF_SERVER_CERT_FILE=/certs/s.crt -e GF_SERVER_CERT_KEY=/certs/s.key",
     "elasticsearch": f"{C} --memory 2g -e discovery.type=single-node -e ES_JAVA_OPTS=-Xmx512m -e ELASTIC_PASSWORD={PW}",
-    "zookeeper": f'{C} -e "ZOO_CFG_EXTRA=secureClientPort=8443 serverCnxnFactory='
+    "zookeeper": f'{C} -e ALLOW_ANONYMOUS_LOGIN=yes -e "ZOO_CFG_EXTRA=secureClientPort=8443 serverCnxnFactory='
                  'org.apache.zookeeper.server.NettyServerCnxnFactory ssl.keyStore.location=/certs/s.p12 '
                  'ssl.keyStore.password=changeit ssl.keyStore.type=PKCS12 ssl.trustStore.location=/certs/s.p12 '
                  'ssl.trustStore.password=changeit ssl.trustStore.type=PKCS12 ssl.clientAuth=none"',
@@ -66,7 +66,7 @@ UPSTREAM: dict[str, str] = {
              "jetty.sslContext.keyStorePassword=changeit jetty.sslContext.keyStoreType=PKCS12",
     "jenkins": f"{C} --memory 1g -- --httpsPort=8443 --httpsKeyStore=/certs/s.p12 --httpsKeyStorePassword=changeit",
     "etcd": f"{C} -- etcd --listen-client-urls https://0.0.0.0:2379 --advertise-client-urls https://target:2379 "
-            "--cert-file /certs/s.crt --key-file /certs/s.key",
+            "--cert-file /certs/s.crt --key-file /certs/s.key --data-dir /tmp/etcd",
     "minio": f'{C} --entrypoint sh -- -c "mkdir -p /tmp/m/certs && cp /certs/s.crt /tmp/m/certs/public.crt && '
              'cp /certs/s.key /tmp/m/certs/private.key && exec minio server /tmp/data --certs-dir /tmp/m/certs"',
     "mosquitto": f"{C} -v {{CERTS}}/mosquitto-tls.conf:/mosquitto/config/mosquitto.conf:ro",
@@ -85,8 +85,7 @@ for _p in ("wordpress", "nextcloud", "joomla", "drupal", "matomo", "phpmyadmin",
     UPSTREAM[_p] = _APACHE_DEBIAN
 UPSTREAM["cassandra"] = (f"{C} --memory 2g -e MAX_HEAP_SIZE=512M -e HEAP_NEWSIZE=128M --entrypoint sh -- -c "
                          "\"sed -i '/^client_encryption_options:/,/^[a-z]/{s/^  enabled: false/  enabled: true/; "
-                         "s#^  keystore: .*#  keystore: /certs/s.p12\\n  store_type: PKCS12#; "
-                         "s/^  keystore_password: .*/  keystore_password: changeit/}' /etc/cassandra/cassandra.yaml && "
+                         "/^  #* *keystore_password:/d; s#^  keystore: .*#  keystore: /certs/s.p12\\n  keystore_password: changeit\\n  store_type: PKCS12#}' /etc/cassandra/cassandra.yaml && "
                          "exec docker-entrypoint.sh cassandra -f\"")
 UPSTREAM["gitea"] = (f"{C} -e GITEA__server__PROTOCOL=https -e GITEA__server__HTTP_PORT=3443 "
                      "-e GITEA__server__CERT_FILE=/certs/s.crt -e GITEA__server__KEY_FILE=/certs/s.key")
@@ -95,16 +94,19 @@ UPSTREAM["kong"] = (f"{C} -e KONG_DATABASE=off -e KONG_SSL_CERT=/certs/s.crt -e 
 
 # Bitnami images take documented environment variables (see each image's README on GitHub bitnami/containers).
 BITNAMI: dict[str, str] = {
-    "postgres": f"{C} -e POSTGRESQL_PASSWORD={PW} -e POSTGRESQL_ENABLE_TLS=yes "
-                "-e POSTGRESQL_TLS_CERT_FILE=/certs/s.crt -e POSTGRESQL_TLS_KEY_FILE=/certs/s.key",
-    "redis": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e REDIS_TLS_ENABLED=yes -e REDIS_TLS_PORT_NUMBER=6379 -e REDIS_PORT_NUMBER=0 "
+    # The key must be 0600 and the cert mount is read-only: copy it first, then the image's own entrypoint and run script.
+    "postgres": f'{C} -e POSTGRESQL_PASSWORD={PW} -e POSTGRESQL_ENABLE_TLS=yes '
+                f'-e POSTGRESQL_TLS_CERT_FILE=/certs/s.crt -e POSTGRESQL_TLS_KEY_FILE=/tmp/k --entrypoint sh -- -c '
+                '"cp /certs/s.key /tmp/k && chmod 600 /tmp/k && exec /opt/bitnami/scripts/postgresql/entrypoint.sh '
+                '/opt/bitnami/scripts/postgresql/run.sh"',
+    "redis": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e REDIS_TLS_ENABLED=yes -e REDIS_TLS_PORT_NUMBER=6379 -e REDIS_TLS_PORT=6379 -e REDIS_PORT_NUMBER=0 "
              "-e REDIS_TLS_CERT_FILE=/certs/s.crt -e REDIS_TLS_KEY_FILE=/certs/s.key -e REDIS_TLS_CA_FILE=/certs/s.crt "
              "-e REDIS_TLS_AUTH_CLIENTS=no",
     "valkey": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e VALKEY_TLS_ENABLED=yes -e VALKEY_TLS_PORT_NUMBER=6379 -e VALKEY_PORT_NUMBER=0 "
               "-e VALKEY_TLS_CERT_FILE=/certs/s.crt -e VALKEY_TLS_KEY_FILE=/certs/s.key -e VALKEY_TLS_CA_FILE=/certs/s.crt "
               "-e VALKEY_TLS_AUTH_CLIENTS=no",
     "mongo": f'{C} --memory 1g -e ALLOW_EMPTY_PASSWORD=yes '
-             '-e "MONGODB_EXTRA_FLAGS=--tlsMode=requireTLS --tlsCertificateKeyFile=/certs/s.pem"',
+             '-e "MONGODB_EXTRA_FLAGS=--tlsMode=requireTLS --tlsCertificateKeyFile=/certs/s.pem --tlsCAFile=/certs/s.crt"',
     "mariadb": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e MARIADB_ENABLE_TLS=yes -e MARIADB_TLS_CERT_FILE=/certs/s.crt "
                "-e MARIADB_TLS_KEY_FILE=/certs/s.key -e MARIADB_TLS_CA_FILE=/certs/s.crt",
     "mysql": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e MYSQL_ENABLE_TLS=yes -e MYSQL_TLS_CERT_FILE=/certs/s.crt "
@@ -131,7 +133,7 @@ CHAINGUARD: dict[str, str] = {
     "nginx": UPSTREAM["nginx"],
     "postgres": UPSTREAM["postgres"],
     "mariadb": UPSTREAM["mariadb"],
-    "mongo": f"{C} --memory 1g -- --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem",
+    "mongo": f"{C} --memory 1g -- --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem --tlsCAFile /certs/s.crt",
     "memcached": f"{C} -- -Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key",
     "haproxy": UPSTREAM["haproxy"],
     "tomcat": UPSTREAM["tomcat"],
@@ -147,7 +149,7 @@ BINARY: dict[str, str] = {
     "redis": CHAINGUARD["redis"],
     "valkey": CHAINGUARD["valkey"],
     "etcd": f"{C} -- --listen-client-urls https://0.0.0.0:2379 --advertise-client-urls https://target:2379 "
-            "--cert-file /certs/s.crt --key-file /certs/s.key",
+            "--cert-file /certs/s.crt --key-file /certs/s.key --data-dir /tmp/etcd",
     "nats": f"{C} -v {{CERTS}}/nats-tls.conf:/tls.conf:ro -- -c /tls.conf",
     "keycloak": f"{C} --memory 1g -- start-dev --https-certificate-file=/certs/s.crt "
                 "--https-certificate-key-file=/certs/s.key",

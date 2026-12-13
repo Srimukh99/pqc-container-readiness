@@ -68,3 +68,32 @@ def test_second_round_recipes():
     for prod in ("wordpress", "nextcloud", "joomla", "drupal", "matomo", "phpmyadmin", "mediawiki"):
         assert "a2enmod ssl" in recipe(prod, "upstream")[0]
     assert "client_encryption_options" in recipe("cassandra", "upstream")[0]
+
+
+def test_every_shell_recipe_parses():
+    import shlex, subprocess
+    from corpus.loop3 import recipes as r
+    for table in (r.UPSTREAM, r.BITNAMI, r.CHAINGUARD, r.BINARY):
+        for name, raw in table.items():
+            a = shlex.split(raw.replace("{CERTS}", "/x"))
+            if "--entrypoint" in a and "-c" in a:
+                script = a[a.index("-c") + 1]
+                res = subprocess.run(["sh", "-n", "-c", script], capture_output=True, text=True)
+                assert res.returncode == 0, (name, script, res.stderr)
+
+
+def test_round3_fixes_from_validation_logs():
+    from corpus.loop3 import recipes as r
+    assert "POSTGRESQL_TLS_KEY_FILE=/tmp/k" in r.BITNAMI["postgres"]            # key must be 0600, mount is read-only
+    for t in (r.UPSTREAM, r.CHAINGUARD, r.BINARY):
+        assert "--tlsCAFile /certs/s.crt" in t["mongo"]                       # MongoDB SERVER-72839
+    assert "--tlsCAFile=/certs/s.crt" in r.BITNAMI["mongo"]
+    for t in (r.UPSTREAM, r.BINARY):
+        assert "--data-dir /tmp/etcd" in t["etcd"]                            # image user cannot write its cwd
+    assert "SKIP_SETCAP=true" in r.UPSTREAM["vault"]
+    assert "grpc_tls" in r.UPSTREAM["consul"]
+    assert "keystore_password: changeit" in r.UPSTREAM["cassandra"]
+    assert "REDIS_TLS_PORT=6379" in r.BITNAMI["redis"]                         # older libredis.sh name
+    assert "ALLOW_ANONYMOUS_LOGIN=yes" in r.UPSTREAM["zookeeper"]
+    for t in (r.UPSTREAM, r.BITNAMI, r.CHAINGUARD, r.BINARY):
+        assert not any("groups" in v.lower() or "curves" in v.lower() for v in t.values())
