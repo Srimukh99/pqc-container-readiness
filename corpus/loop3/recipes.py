@@ -167,7 +167,7 @@ BINARY: dict[str, str] = {
 }
 # Recipes made only of settings or mounted config files that the server itself reads: packaging does not matter.
 ANY_PACKAGING = {"grafana", "registry", "neo4j", "solr", "influxdb", "elasticsearch", "zookeeper",
-                 "gitea", "kong", "traefik"}
+                 "gitea", "kong", "traefik", "envoy", "ingress-nginx", "oauth2-proxy"}
 
 TABLES = {"upstream": UPSTREAM, "bitnami": BITNAMI, "chainguard": CHAINGUARD, "binary": BINARY}
 

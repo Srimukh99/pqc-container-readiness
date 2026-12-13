@@ -121,3 +121,9 @@ def test_tls_terminating_proxies_have_recipes():
     assert "envoy-tls.yaml" in r.UPSTREAM["envoy"]
     assert "nginx-standalone.conf" in r.UPSTREAM["ingress-nginx"]
     assert "--tls-cert-file=/certs/s.crt" in r.UPSTREAM["oauth2-proxy"]
+
+
+def test_proxy_recipes_apply_to_any_packaging():
+    from corpus.loop3.recipes import recipe
+    for sw in ("envoy", "ingress-nginx", "oauth2-proxy"):
+        assert recipe(sw, "other") and recipe(sw, "upstream")
