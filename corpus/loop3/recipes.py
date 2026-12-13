@@ -120,7 +120,26 @@ CHAINGUARD: dict[str, str] = {
     "tomcat": UPSTREAM["tomcat"],
 }
 
-TABLES = {"upstream": UPSTREAM, "bitnami": BITNAMI, "chainguard": CHAINGUARD}
+# The image's entrypoint (or, with no entrypoint, its command) is the server binary itself: pass flags only.
+# With no entrypoint, a full command line replaces the image's command, so the upstream recipe applies.
+BINARIES = {"mongod": "mongo", "etcd": "etcd", "nats-server": "nats", "memcached": "memcached",
+            "redis-server": "redis", "valkey-server": "valkey", "kc.sh": "keycloak", "rethinkdb": "rethinkdb"}
+BINARY: dict[str, str] = {
+    "mongo": CHAINGUARD["mongo"],
+    "memcached": CHAINGUARD["memcached"],
+    "redis": CHAINGUARD["redis"],
+    "valkey": CHAINGUARD["valkey"],
+    "etcd": f"{C} -- --listen-client-urls https://0.0.0.0:2379 --advertise-client-urls https://target:2379 "
+            "--cert-file /certs/s.crt --key-file /certs/s.key",
+    "nats": f"{C} -v {{CERTS}}/nats-tls.conf:/tls.conf:ro -- -c /tls.conf",
+    "keycloak": f"{C} --memory 1g -- start-dev --https-certificate-file=/certs/s.crt "
+                "--https-certificate-key-file=/certs/s.key",
+    "rethinkdb": f"{C} -- rethinkdb --bind all --http-tls-key /certs/s.key --http-tls-cert /certs/s.crt",
+}
+# Recipes made only of settings or mounted config files that the server itself reads: packaging does not matter.
+ANY_PACKAGING = {"grafana", "registry", "neo4j", "solr", "influxdb", "elasticsearch", "zookeeper"}
+
+TABLES = {"upstream": UPSTREAM, "bitnami": BITNAMI, "chainguard": CHAINGUARD, "binary": BINARY}
 
 
 def convention(image: str, stratum: str, config: dict | None) -> str:
@@ -129,6 +148,13 @@ def convention(image: str, stratum: str, config: dict | None) -> str:
         return "bitnami"
     if image.startswith("cgr.dev/") or stratum == "S4":
         return "chainguard"
+    first = ((config or {}).get("Entrypoint") or [None])[0]
+    if first and first.rsplit("/", 1)[-1] in BINARIES:
+        return "binary"
+    if not (config or {}).get("Entrypoint"):
+        cmd0 = ((config or {}).get("Cmd") or [None])[0]
+        if cmd0 and cmd0.rsplit("/", 1)[-1] in BINARIES:
+            return "upstream"   # the recipe's full command line replaces the image's command
     if stratum == "S1" or "docker-entrypoint.sh" in ep and "/opt/" not in ep:
         return "upstream"
     if config and not ep.strip():
@@ -138,6 +164,8 @@ def convention(image: str, stratum: str, config: dict | None) -> str:
 
 def recipe(software: str, conv: str) -> tuple[str, str] | None:
     args = TABLES.get(conv, {}).get(software)
+    if not args and software in ANY_PACKAGING:
+        args = UPSTREAM.get(software)
     return (args, COND) if args else None
 
 

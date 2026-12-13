@@ -49,3 +49,11 @@ def test_build_c2_rows_and_report(tmp_path):
     assert [(r["image"][:12], r["condition"]) for r in rows] == [("postgres:lat", "C2-tls"), ("registry1.ds", "C2-tls")]
     assert report == [{"image": "registry1.dso.mil/ironbank/y/odd:1@sha256:c", "software": "postgres",
                        "convention": "other", "reason": "no documented TLS recipe for this packaging"}]
+
+
+def test_binary_entrypoints_and_packaging_independent_recipes():
+    assert convention("registry1.dso.mil/ironbank/x/mongodb-server:1@sha256:a", "S8", {"Entrypoint": ["mongod"]}) == "binary"
+    assert convention("registry1.dso.mil/ironbank/x/etcd:1@sha256:a", "S8", {"Cmd": ["/usr/local/bin/etcd"]}) == "upstream"
+    assert "--tlsMode requireTLS" in recipe("mongo", "binary")[0] and "mongod" not in recipe("mongo", "binary")[0]
+    assert "--cert-file" in recipe("etcd", "binary")[0]
+    assert recipe("grafana", "other") is not None          # settings only: works for any packaging
