@@ -8,14 +8,15 @@ def _cap(rows):
 
 def test_handshake_size_and_time_are_recorded():
     rows = [
-        # srcport, types, random, keyshare groups, hrr sel, alert, time, frame len
-        ["41000", "1", "", "0x11ec,0x001d", "", "", "0.000100", "1630"],           # client hello (hybrid share)
-        ["443", "2,8,11,15,20", "aa", "0x11ec", "", "", "0.012600", "2900"],       # server flight
+        # srcport, types, random, keyshare groups, hrr sel, alert, time, hs lengths, tcp segments
+        ["41000", "1", "", "0x11ec,0x001d", "", "", "0.000100", "1531", "2"],        # hybrid CH split over 2 segments
+        ["443", "2,8,11,15,20", "aa", "0x11ec", "", "", "0.012600", "1178,10,800,90,48", ""],
     ]
     o = tls.parse_capture(_cap(rows), 443)
     assert o.selected_group == 0x11EC
-    assert o.client_hello_bytes == 1630
-    assert o.server_flight_bytes == 2900
+    assert o.client_hello_bytes == 1535          # handshake body + 4-byte header, whole message not last packet
+    assert o.client_hello_segments == 2
+    assert o.server_hello_bytes == 1182
     assert abs(o.server_hello_ms - 12.5) < 0.01
 
 
@@ -35,3 +36,17 @@ def test_hybrid_only_profile_separates_support_from_preference():
     assert tls.PROFILES["P6"] == "X25519MLKEM768"
     cmd = " ".join(tls.probe_command("target", 443, "P6", 5))
     assert "-groups X25519MLKEM768 " in cmd
+
+
+def test_hello_retry_is_not_counted_as_server_hello():
+    hrr_random = tls.HRR_RANDOM if hasattr(tls, "HRR_RANDOM") else None
+    if hrr_random is None:
+        import pytest; pytest.skip("no HRR constant")
+    rows = [
+        ["41000", "1", "", "0x001d", "", "", "0.0001", "300", ""],
+        ["443", "2", hrr_random, "", "0x11ec", "", "0.0010", "84", ""],
+        ["41000", "1", "", "0x11ec", "", "", "0.0020", "1531", "2"],
+        ["443", "2,8", "aa", "0x11ec", "", "", "0.0050", "1178,10", ""],
+    ]
+    o = tls.parse_capture(_cap(rows), 443)
+    assert o.hrr and o.server_hello_bytes == 1182

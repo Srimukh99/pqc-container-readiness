@@ -35,7 +35,8 @@ TSHARK_FIELDS = [
     "tls.handshake.extensions_key_share_selected_group",  # HRR carries only the selected group
     "tls.alert_message.desc",
     "frame.time_relative",   # wire cost of the handshake (hybrid shares are ~1.1 KB larger)
-    "frame.len",
+    "tls.handshake.length",  # whole message size; a frame length would see only the last TCP segment
+    "tcp.segment.count",     # >1 when the ClientHello was split across segments (fragmentation risk)
 ]
 
 BEGIN, END = "---TSHARK---", "---END---"
@@ -57,8 +58,9 @@ class TlsObservation:
     outcome: str = NO_SERVER_TLS
     capture_ok: bool = True
     client_log: str = ""     # tail of openssl s_client output, kept as evidence
-    client_hello_bytes: int | None = None    # frame carrying our ClientHello
-    server_flight_bytes: int | None = None   # frames the server sent up to and including its ServerHello flight
+    client_hello_bytes: int | None = None    # our ClientHello message, header included
+    client_hello_segments: int | None = None # TCP segments it took
+    server_hello_bytes: int | None = None    # the ServerHello message (carries the server key share)
     server_hello_ms: float | None = None     # ClientHello -> ServerHello, inside the lab (not a WAN latency)
 
 
@@ -139,23 +141,22 @@ def parse_capture(text: str, server_port: int) -> TlsObservation:
     body = text.split(BEGIN, 1)[-1].split(END, 1)[0]
     selected = hrr_group = alert = None
     hrr = False
-    ch_bytes = ch_t = sh_t = None
-    srv_bytes = 0
+    ch_bytes = ch_t = sh_t = ch_segs = sh_bytes = None
     for line in body.splitlines():
         if not line.strip():
             continue
-        cols = (line.split("\t") + [""] * 8)[:8]
+        cols = (line.split("\t") + [""] * 9)[:9]
         src = _ints(cols[0])
         t = float(cols[6]) if cols[6].strip() else None
-        flen = int(cols[7]) if cols[7].strip().isdigit() else None
+        hs_len = dict(zip(_ints(cols[1]), _ints(cols[7])))   # handshake type -> body length
         if src and src[0] != server_port:
-            if 1 in _ints(cols[1]) and ch_bytes is None:
-                ch_bytes, ch_t = flen, t
+            if 1 in hs_len and ch_bytes is None:
+                ch_bytes, ch_t = hs_len[1] + 4, t
+                ch_segs = (_ints(cols[8]) or [1])[0]
             continue
         if not src:
             continue  # client-sent record (our own ClientHello or alert)
-        if flen and sh_t is None:
-            srv_bytes += flen
+
         types = _ints(cols[1])
         randoms = cols[2].replace(":", "").lower().split(",")
         groups = _ints(cols[3])
@@ -169,7 +170,8 @@ def parse_capture(text: str, server_port: int) -> TlsObservation:
                 hrr_group = (hrr_sel or groups or [None])[0]
             else:
                 selected = (groups or [None])[0]
-                sh_t = t if sh_t is None else sh_t
+                if sh_t is None:
+                    sh_t, sh_bytes = t, (hs_len[2] + 4 if 2 in hs_len else None)
     if selected is not None:
         outcome = HRR_THEN_SERVER_HELLO if hrr else SERVER_HELLO
     elif alert is not None:
@@ -178,4 +180,4 @@ def parse_capture(text: str, server_port: int) -> TlsObservation:
         outcome = NO_SERVER_TLS
     ms = round((sh_t - ch_t) * 1000, 2) if sh_t is not None and ch_t is not None else None
     return TlsObservation(selected, hrr, hrr_group, alert, outcome != NO_SERVER_TLS, outcome, capture_ok, client_log,
-                          ch_bytes, srv_bytes or None, ms)
+                          ch_bytes, ch_segs, sh_bytes, ms)
