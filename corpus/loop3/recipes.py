@@ -220,6 +220,8 @@ def build_c2(corpus_csv, configs_jsonl, families: dict[str, str]):
             continue
         conv = convention(r["image"], r["stratum"], cfg.get(r["image"]))
         got = recipe(r["software"], conv)
+        if not got and base_server(r["software"]):
+            got = recipe(base_server(r["software"]), conv)
         if not got:
             report.append({"image": r["image"], "software": r["software"], "convention": conv,
                            "reason": "no documented TLS recipe for this packaging"})
@@ -227,3 +229,25 @@ def build_c2(corpus_csv, configs_jsonl, families: dict[str, str]):
         rows.append({**r, "condition": got[1], "run_args": got[0],
                      "notes": f"loop 3 C2-tls; convention={conv}"})
     return rows, report
+
+
+# Waves 2-5 name products the way their publishers do (redis8, edb-postgres-advanced-17, vault-enterprise-fips).
+# Fixed before validation: a product maps to the base server named by its LAST name part that has a recipe, unless
+# any part marks a tool, operator, helper or a different product that merely mentions the server.
+_ALIAS = {"postgresql": "postgres", "mongodb": "mongo", "pg": "postgres"}
+_NOT_SERVER = {"operator", "init", "agent", "plugin", "adapter", "exporter", "sidecar", "controller", "cli", "client",
+               "backup", "migrate", "migration", "webhook", "ops", "manager", "sentinel", "metrics", "tools", "tool",
+               "base", "chart", "dump", "reaper", "template", "provisioner", "upgrader", "console", "box", "k6",
+               "alloy", "auth", "schema", "fdw", "jdbc", "logstash", "fluentd", "mcp", "gremlin", "zabbix", "nifi",
+               "proxy", "bootstrap", "setup", "job", "test", "tests", "ui", "admin", "logs", "loader", "importer"}
+
+
+def base_server(software: str) -> str | None:
+    import re
+    keys = set(UPSTREAM) | set(BITNAMI) | set(CHAINGUARD) | set(BINARY)
+    raw = [t for t in re.split(r"[-_.]", software.lower()) if t]
+    parts = [re.sub(r"\d+(\.\d+)*x?$", "", t) for t in raw]
+    if any(t in _NOT_SERVER for t in raw + parts):
+        return None
+    hits = [_ALIAS.get(t, t) for t in parts if _ALIAS.get(t, t) in keys]
+    return hits[-1] if hits else None

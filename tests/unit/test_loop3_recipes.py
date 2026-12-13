@@ -97,3 +97,17 @@ def test_round3_fixes_from_validation_logs():
     assert "ALLOW_ANONYMOUS_LOGIN=yes" in r.UPSTREAM["zookeeper"]
     for t in (r.UPSTREAM, r.BITNAMI, r.CHAINGUARD, r.BINARY):
         assert not any("groups" in v.lower() or "curves" in v.lower() for v in t.values())
+
+
+def test_vendor_product_names_map_to_base_server():
+    from corpus.loop3.recipes import base_server
+    assert base_server("redis8") == "redis"
+    assert base_server("edb-postgres-advanced-17") == "postgres"
+    assert base_server("tomcat10-openjdk17") == "tomcat"
+    assert base_server("percona-server-mongodb") == "mongo"
+    assert base_server("wordpress-nginx") == "nginx"
+    assert base_server("vault-enterprise-fips") == "vault"
+    for tool in ("elasticsearch-dump", "consul-template", "cp-schema-registry", "nifi-registry", "minio-console",
+                 "nats-box", "grafana-k6", "cassandra-reaper", "mongodb-enterprise-operator", "keycloak-provisioner",
+                 "blackduck-postgres-upgrader", "fluentd-elasticsearch", "zabbix-server-mysql", "etcd-manager"):
+        assert base_server(tool) is None, tool
