@@ -1,0 +1,11 @@
+http:
+  routers:
+    lab:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [websecure]
+      service: noop@internal
+      tls: {}
+tls:
+  certificates:
+    - certFile: /certs/s.crt
+      keyFile: /certs/s.key

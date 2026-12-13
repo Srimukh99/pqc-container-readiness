@@ -84,7 +84,7 @@ def test_run_image_passes_row_starttls_to_probe(monkeypatch):
     monkeypatch.setattr(ri.d, "exec_probe", lambda *a, **k: "")
     monkeypatch.setattr(ri, "parse_discovery", lambda text: {587: "220 smtp"})
 
-    def fake_probe(probe_image, network, port, probe_s, base, starttls=None):
+    def fake_probe(probe_image, network, port, probe_s, base, starttls=None, *extra, **kw):
         seen[port] = starttls
         return ri.EndpointRecord(port=port, protocol="tls", status="ok", **base)
     monkeypatch.setattr(ri, "_probe_tls", fake_probe)

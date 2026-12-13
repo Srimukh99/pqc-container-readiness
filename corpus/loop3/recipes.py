@@ -1,0 +1,180 @@
+"""TLS-enabled condition (C2-tls) for loop 3: the smallest documented change that makes a server speak TLS.
+
+A recipe is chosen by (product, packaging convention). The convention comes from the image's own start-up
+configuration (entrypoint/cmd), read from the registry without pulling, or from its source when that is
+unambiguous: Docker official = upstream, Bitnami = bitnami, Chainguard = chainguard. Iron Bank images follow
+one of these or are vendor-specific ("other"). A product/convention pair with no documented recipe gets
+None, and is reported as "no documented TLS recipe" rather than guessed.
+
+Every recipe only adds a certificate (lab CA, P-256 key, from corpus/assets via harness.run_corpus.ensure_certs),
+the minimum settings the image needs to start (a throwaway password), and the documented switch that turns TLS
+on. No recipe sets a key-exchange group list: what the server then negotiates is what the paper measures.
+Recipes are checked with a classical-only handshake before the C2 run list is frozen; the post-quantum probe
+runs only after that freeze.
+"""
+from __future__ import annotations
+
+COND = "C2-tls"
+C = "-v {CERTS}:/certs:ro"
+PW = "pqcr-lab-only"
+
+# Postgres refuses a world-readable key: copy it to a private file first (as the image's own user).
+_PG_KEY = "cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ \"$(id -u)\" != 0 ] || chown postgres /tmp/k; }"
+
+UPSTREAM: dict[str, str] = {
+    "postgres": f'{C} -e POSTGRES_PASSWORD={PW} --entrypoint sh -- -c "{_PG_KEY} && exec docker-entrypoint.sh '
+                f'postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/k"',
+    "mysql": f"{C} -e MYSQL_ROOT_PASSWORD={PW} -- --ssl-cert=/certs/s.crt --ssl-key=/certs/s.key",
+    "mariadb": f"{C} -e MARIADB_ROOT_PASSWORD={PW} -- --ssl-cert=/certs/s.crt --ssl-key=/certs/s.key",
+    "percona": f"{C} -e MYSQL_ROOT_PASSWORD={PW} -- --ssl-cert=/certs/s.crt --ssl-key=/certs/s.key",
+    "redis": f"{C} -- redis-server --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt "
+             "--tls-key-file /certs/s.key --tls-auth-clients no",
+    "valkey": f"{C} -- valkey-server --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt "
+              "--tls-key-file /certs/s.key --tls-auth-clients no",
+    "mongo": f"{C} --memory 1g -- mongod --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem",
+    "memcached": f"{C} -- memcached -Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key",
+    "nginx": f"{C} -v {{CERTS}}/nginx-tls.conf:/etc/nginx/conf.d/tls.conf:ro",
+    "httpd": f'{C} --entrypoint sh -- -c "echo Include /certs/httpd-tls.conf >> /usr/local/apache2/conf/httpd.conf'
+             ' && exec httpd-foreground"',
+    "haproxy": f"{C} -v {{CERTS}}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+    "tomcat": f"{C} --memory 1g -v {{CERTS}}/tomcat-server.xml:/usr/local/tomcat/conf/server.xml:ro",
+    "tomee": f"{C} --memory 1g -v {{CERTS}}/tomcat-server.xml:/usr/local/tomee/conf/server.xml:ro",
+    "rabbitmq": f"{C} --memory 1g -v {{CERTS}}/rabbitmq-tls.conf:/etc/rabbitmq/conf.d/90-tls.conf:ro",
+    "vault": f"{C} --cap-add IPC_LOCK -v {{CERTS}}/vault-tls.json:/vault/config/tls.json:ro -- server",
+    "consul": f"{C} -- agent -dev -client 0.0.0.0 -hcl 'tls {{ defaults {{ cert_file = \"/certs/s.crt\" "
+              "key_file = \"/certs/s.key\" } } ports { https = 8443 }'",
+    "keycloak": f"{C} --memory 1g -- start-dev --https-certificate-file=/certs/s.crt "
+                "--https-certificate-key-file=/certs/s.key",
+    "grafana": f"{C} -e GF_SERVER_PROTOCOL=https -e GF_SERVER_CERT_FILE=/certs/s.crt -e GF_SERVER_CERT_KEY=/certs/s.key",
+    "elasticsearch": f"{C} --memory 2g -e discovery.type=single-node -e ES_JAVA_OPTS=-Xmx512m -e ELASTIC_PASSWORD={PW}",
+    "zookeeper": f'{C} -e "ZOO_CFG_EXTRA=secureClientPort=8443 serverCnxnFactory='
+                 'org.apache.zookeeper.server.NettyServerCnxnFactory ssl.keyStore.location=/certs/s.p12 '
+                 'ssl.keyStore.password=changeit ssl.keyStore.type=PKCS12 ssl.trustStore.location=/certs/s.p12 '
+                 'ssl.trustStore.password=changeit ssl.trustStore.type=PKCS12 ssl.clientAuth=none"',
+    "neo4j": f"{C} --memory 1g -e NEO4J_AUTH=none -e NEO4J_server_https_enabled=true "
+             "-e NEO4J_dbms_ssl_policy_https_enabled=true -e NEO4J_dbms_ssl_policy_https_base__directory=/certs "
+             "-e NEO4J_dbms_ssl_policy_https_private__key=s.key -e NEO4J_dbms_ssl_policy_https_public__certificate=s.crt "
+             "-e NEO4J_dbms_ssl_policy_https_client__auth=NONE",
+    "nats": f"{C} -v {{CERTS}}/nats-tls.conf:/tls.conf:ro -- -c /tls.conf",
+    "registry": f"{C} -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/s.crt -e REGISTRY_HTTP_TLS_KEY=/certs/s.key",
+    "influxdb": f"{C} -e INFLUXD_TLS_CERT=/certs/s.crt -e INFLUXD_TLS_KEY=/certs/s.key",
+    "solr": f"{C} --memory 1g -e SOLR_SSL_ENABLED=true -e SOLR_SSL_KEY_STORE=/certs/s.p12 "
+            "-e SOLR_SSL_KEY_STORE_PASSWORD=changeit -e SOLR_SSL_KEY_STORE_TYPE=PKCS12 -e SOLR_SSL_TRUST_STORE=/certs/s.p12 "
+            "-e SOLR_SSL_TRUST_STORE_PASSWORD=changeit -e SOLR_SSL_TRUST_STORE_TYPE=PKCS12 "
+            "-e SOLR_SSL_NEED_CLIENT_AUTH=false -e SOLR_SSL_WANT_CLIENT_AUTH=false",
+    "jetty": f"{C} -- --module=ssl,https jetty.sslContext.keyStorePath=/certs/s.p12 "
+             "jetty.sslContext.keyStorePassword=changeit jetty.sslContext.keyStoreType=PKCS12",
+    "jenkins": f"{C} --memory 1g -- --httpsPort=8443 --httpsKeyStore=/certs/s.p12 --httpsKeyStorePassword=changeit",
+    "etcd": f"{C} -- etcd --listen-client-urls https://0.0.0.0:2379 --advertise-client-urls https://target:2379 "
+            "--cert-file /certs/s.crt --key-file /certs/s.key",
+    "minio": f'{C} --entrypoint sh -- -c "mkdir -p /tmp/m/certs && cp /certs/s.crt /tmp/m/certs/public.crt && '
+             'cp /certs/s.key /tmp/m/certs/private.key && exec minio server /tmp/data --certs-dir /tmp/m/certs"',
+    "mosquitto": f"{C} -v {{CERTS}}/mosquitto-tls.conf:/mosquitto/config/mosquitto.conf:ro",
+    "caddy": f"{C} -v {{CERTS}}/Caddyfile:/etc/caddy/Caddyfile:ro",
+    "couchdb": f'{C} -e COUCHDB_USER=admin -e COUCHDB_PASSWORD={PW} --entrypoint sh -- -c '
+               '"cp /certs/couchdb-tls.ini /opt/couchdb/etc/local.d/90-tls.ini && exec /docker-entrypoint.sh '
+               '/opt/couchdb/bin/couchdb"',
+    "traefik": f"{C} -- --entrypoints.websecure.address=:8443 --providers.file.filename=/certs/traefik-tls.yaml "
+               "--api.insecure=false",
+}
+
+# Bitnami images take documented environment variables (see each image's README on GitHub bitnami/containers).
+BITNAMI: dict[str, str] = {
+    "postgres": f"{C} -e POSTGRESQL_PASSWORD={PW} -e POSTGRESQL_ENABLE_TLS=yes "
+                "-e POSTGRESQL_TLS_CERT_FILE=/certs/s.crt -e POSTGRESQL_TLS_KEY_FILE=/certs/s.key",
+    "redis": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e REDIS_TLS_ENABLED=yes -e REDIS_TLS_PORT_NUMBER=6379 -e REDIS_PORT_NUMBER=0 "
+             "-e REDIS_TLS_CERT_FILE=/certs/s.crt -e REDIS_TLS_KEY_FILE=/certs/s.key -e REDIS_TLS_CA_FILE=/certs/s.crt "
+             "-e REDIS_TLS_AUTH_CLIENTS=no",
+    "valkey": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e VALKEY_TLS_ENABLED=yes -e VALKEY_TLS_PORT_NUMBER=6379 -e VALKEY_PORT_NUMBER=0 "
+              "-e VALKEY_TLS_CERT_FILE=/certs/s.crt -e VALKEY_TLS_KEY_FILE=/certs/s.key -e VALKEY_TLS_CA_FILE=/certs/s.crt "
+              "-e VALKEY_TLS_AUTH_CLIENTS=no",
+    "mongo": f'{C} --memory 1g -e ALLOW_EMPTY_PASSWORD=yes '
+             '-e "MONGODB_EXTRA_FLAGS=--tlsMode=requireTLS --tlsCertificateKeyFile=/certs/s.pem"',
+    "mariadb": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e MARIADB_ENABLE_TLS=yes -e MARIADB_TLS_CERT_FILE=/certs/s.crt "
+               "-e MARIADB_TLS_KEY_FILE=/certs/s.key -e MARIADB_TLS_CA_FILE=/certs/s.crt",
+    "mysql": f"{C} -e ALLOW_EMPTY_PASSWORD=yes -e MYSQL_ENABLE_TLS=yes -e MYSQL_TLS_CERT_FILE=/certs/s.crt "
+             "-e MYSQL_TLS_KEY_FILE=/certs/s.key -e MYSQL_TLS_CA_FILE=/certs/s.crt",
+    "memcached": f'{C} -e "MEMCACHED_EXTRA_FLAGS=-Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key"',
+    "nginx": f"{C} -v {{CERTS}}/nginx-tls.conf:/opt/bitnami/nginx/conf/server_blocks/tls.conf:ro",
+    "rabbitmq": f"{C} --memory 1g -e RABBITMQ_PASSWORD={PW} -e RABBITMQ_SSL_CERTFILE=/certs/s.crt "
+                "-e RABBITMQ_SSL_KEYFILE=/certs/s.key -e RABBITMQ_SSL_CACERTFILE=/certs/s.crt -e RABBITMQ_SSL_VERIFY=verify_none",
+    "grafana": UPSTREAM["grafana"],
+    "haproxy": f"{C} -v {{CERTS}}/haproxy.cfg:/bitnami/haproxy/conf/haproxy.cfg:ro",
+    "etcd": f"{C} -e ALLOW_NONE_AUTHENTICATION=yes -e ETCD_LISTEN_CLIENT_URLS=https://0.0.0.0:2379 "
+            "-e ETCD_ADVERTISE_CLIENT_URLS=https://target:2379 -e ETCD_CERT_FILE=/certs/s.crt -e ETCD_KEY_FILE=/certs/s.key",
+    "influxdb": f"{C} -e INFLUXDB_HTTP_HTTPS_ENABLED=true -e INFLUXDB_HTTP_HTTPS_CERTIFICATE=/certs/s.crt "
+                "-e INFLUXDB_HTTP_HTTPS_PRIVATE_KEY=/certs/s.key -e INFLUXDB_ADMIN_USER_PASSWORD=" + PW,
+    "minio": f"{C} -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD={PW} -e MINIO_SCHEME=https "
+             "-v {CERTS}/s.crt:/certs/public.crt:ro -v {CERTS}/s.key:/certs/private.key:ro",
+}
+
+CHAINGUARD: dict[str, str] = {
+    "redis": f"{C} -- --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt --tls-key-file /certs/s.key --tls-auth-clients no",
+    "valkey": f"{C} -- --port 0 --tls-port 6379 --tls-cert-file /certs/s.crt --tls-key-file /certs/s.key --tls-auth-clients no",
+    "nginx": UPSTREAM["nginx"],
+    "postgres": UPSTREAM["postgres"],
+    "mariadb": UPSTREAM["mariadb"],
+    "mongo": f"{C} --memory 1g -- --bind_ip_all --tlsMode requireTLS --tlsCertificateKeyFile /certs/s.pem",
+    "memcached": f"{C} -- -Z -o ssl_chain_cert=/certs/s.crt,ssl_key=/certs/s.key",
+    "haproxy": UPSTREAM["haproxy"],
+    "tomcat": UPSTREAM["tomcat"],
+}
+
+TABLES = {"upstream": UPSTREAM, "bitnami": BITNAMI, "chainguard": CHAINGUARD}
+
+
+def convention(image: str, stratum: str, config: dict | None) -> str:
+    ep = " ".join((config or {}).get("Entrypoint") or []) + " " + " ".join((config or {}).get("Cmd") or [])
+    if "/opt/bitnami/" in ep or image.startswith(("bitnamilegacy/", "bitnamisecure/", "bitnami/")):
+        return "bitnami"
+    if image.startswith("cgr.dev/") or stratum == "S4":
+        return "chainguard"
+    if stratum == "S1" or "docker-entrypoint.sh" in ep and "/opt/" not in ep:
+        return "upstream"
+    if config and not ep.strip():
+        return "upstream"   # no entrypoint: the image's command line is the server binary's (Iron Bank rebuilds)
+    return "other"
+
+
+def recipe(software: str, conv: str) -> tuple[str, str] | None:
+    args = TABLES.get(conv, {}).get(software)
+    return (args, COND) if args else None
+
+
+SERVER_FAMILIES = {"web", "database", "messaging", "directory", "dns", "mail", "iot", "vpn"}
+
+
+def _config_of(raw) -> dict | None:
+    if not raw:
+        return None
+    if "config" in raw:
+        return raw["config"]
+    for v in raw.values():   # an index: one config per platform; packaging is the same across them
+        if isinstance(v, dict) and "config" in v:
+            return v["config"]
+    return None
+
+
+def build_c2(corpus_csv, configs_jsonl, families: dict[str, str]):
+    """C2 rows for the server products of a frozen C0 run list, plus a report of images with no recipe."""
+    import csv
+    import json
+    cfg = {}
+    if configs_jsonl:
+        for line in open(configs_jsonl):
+            if line.strip():
+                r = json.loads(line)
+                cfg[r["image"]] = _config_of(r.get("image_config"))
+    rows, report = [], []
+    for r in csv.DictReader(open(corpus_csv, newline="")):
+        if families.get(r["software"]) not in SERVER_FAMILIES:
+            continue
+        conv = convention(r["image"], r["stratum"], cfg.get(r["image"]))
+        got = recipe(r["software"], conv)
+        if not got:
+            report.append({"image": r["image"], "software": r["software"], "convention": conv,
+                           "reason": "no documented TLS recipe for this packaging"})
+            continue
+        rows.append({**r, "condition": got[1], "run_args": got[0],
+                     "notes": f"loop 3 C2-tls; convention={conv}"})
+    return rows, report

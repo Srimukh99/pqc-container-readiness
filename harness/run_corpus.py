@@ -124,6 +124,7 @@ def main() -> None:
     ap.add_argument("--only", default=None, help="stratum prefix, e.g. S1")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--prune", action="store_true", help="remove each non-synthetic image after scanning")
+    ap.add_argument("--profiles", default=None, help="comma list, e.g. P3 for classical-only recipe validation")
     ap.add_argument("--claims", default=None, help="shared claims directory for parallel workers")
     ap.add_argument("--also-done", nargs="*", default=[], help="other results files whose targets count as done")
     a = ap.parse_args()
@@ -154,7 +155,8 @@ def main() -> None:
             slow = row["software"] in SLOW_START or cond == "C1-runtime"
             recs = run_image(image, platform=platform, condition=cond, probe_image=a.probe_image,
                              extra_run_args=run_args, start_timeout_s=120 if slow else 45,
-                             starttls=(row.get("starttls") or None), mount_root=certs)
+                             starttls=(row.get("starttls") or None), mount_root=certs,
+                             profiles=tuple(a.profiles.split(",")) if a.profiles else None)
             lines = [{**json.loads(r.to_json()), **meta} for r in recs]
         except Exception as e:  # record and continue; never stop the batch for one image
             lines = [{"image": image, "condition": cond, "status": "error", "port": 0, "protocol": "unknown",
