@@ -29,3 +29,9 @@ def test_image_created_date_is_read_locally(monkeypatch):
     class R: returncode = 0; stdout = "2024-03-01T10:00:00.123Z\n"
     monkeypatch.setattr(rc.subprocess, "run", lambda *a, **k: R())
     assert rc.image_created("x") == "2024-03-01T10:00:00.123Z"
+
+
+def test_hybrid_only_profile_separates_support_from_preference():
+    assert tls.PROFILES["P6"] == "X25519MLKEM768"
+    cmd = " ".join(tls.probe_command("target", 443, "P6", 5))
+    assert "-groups X25519MLKEM768 " in cmd

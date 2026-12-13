@@ -115,7 +115,7 @@ def test_cnsa_capture_failure_does_not_error_endpoint(monkeypatch):
     ok = TlsObservation(0x11EC, False, None, None, True, "server_hello")
     bad = TlsObservation(None, False, None, None, False, "no_server_tls", capture_ok=False)
     monkeypatch.setattr(ri.d, "exec_probe", lambda *a, **k: "x")
-    monkeypatch.setattr(ri.tls, "parse_capture", lambda out, port, _seq=iter([ok, ok, ok, bad, bad]): next(_seq))
+    monkeypatch.setattr(ri.tls, "parse_capture", lambda out, port, _seq=iter([ok, ok, ok, bad, bad, bad]): next(_seq))
     rec = ri._probe_tls("probe", "net", 443, 5, dict(image="i", digest="d", platform="p", condition="C0"))
     assert rec.status == "ok" and any("P4" in n for n in rec.notes)
 

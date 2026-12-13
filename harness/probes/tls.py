@@ -13,6 +13,9 @@ PROFILES: dict[str, str] = {
     # Loop 3: CNSA 2.0 key establishment (ML-KEM-1024, draft-becker-cnsa2-tls-profile). Capability only.
     "P4": "*MLKEM1024",               # pure ML-KEM-1024 (0x0202): what a CNSA 2.0 client offers
     "P5": "*SecP384r1MLKEM1024",      # hybrid with ML-KEM-1024 (0x11ED)
+    # Support versus preference: the hybrid alone. A server that completes this but picks X25519 under P1
+    # supports the hybrid without preferring it (cf. "Who Chooses Post-Quantum?", arXiv 2612.10319).
+    "P6": "X25519MLKEM768",
 }
 
 HYBRID_GROUPS = {0x11EC, 0x11EB, 0x11ED}  # X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
