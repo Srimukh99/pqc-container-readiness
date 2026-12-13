@@ -1,0 +1,8 @@
+tls://.:853 {
+    tls /certs/s.crt /certs/s.key
+    whoami
+}
+https://.:8443 {
+    tls /certs/s.crt /certs/s.key
+    whoami
+}

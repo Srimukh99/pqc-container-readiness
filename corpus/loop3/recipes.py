@@ -78,6 +78,21 @@ UPSTREAM: dict[str, str] = {
                "--api.insecure=false",
 }
 
+_APACHE_DEBIAN = (f'{C} --entrypoint sh -- -c "a2enmod ssl >/dev/null && a2ensite default-ssl >/dev/null && '
+                  "sed -i 's#/etc/ssl/certs/ssl-cert-snakeoil.pem#/certs/s.crt#; s#/etc/ssl/private/ssl-cert-snakeoil.key#/certs/s.key#' "
+                  '/etc/apache2/sites-available/default-ssl.conf && exec apache2-foreground"')
+for _p in ("wordpress", "nextcloud", "joomla", "drupal", "matomo", "phpmyadmin", "mediawiki", "owncloud"):
+    UPSTREAM[_p] = _APACHE_DEBIAN
+UPSTREAM["cassandra"] = (f"{C} --memory 2g -e MAX_HEAP_SIZE=512M -e HEAP_NEWSIZE=128M --entrypoint sh -- -c "
+                         "\"sed -i '/^client_encryption_options:/,/^[a-z]/{s/^  enabled: false/  enabled: true/; "
+                         "s#^  keystore: .*#  keystore: /certs/s.p12\\n  store_type: PKCS12#; "
+                         "s/^  keystore_password: .*/  keystore_password: changeit/}' /etc/cassandra/cassandra.yaml && "
+                         "exec docker-entrypoint.sh cassandra -f\"")
+UPSTREAM["gitea"] = (f"{C} -e GITEA__server__PROTOCOL=https -e GITEA__server__HTTP_PORT=3443 "
+                     "-e GITEA__server__CERT_FILE=/certs/s.crt -e GITEA__server__KEY_FILE=/certs/s.key")
+UPSTREAM["kong"] = (f"{C} -e KONG_DATABASE=off -e KONG_SSL_CERT=/certs/s.crt -e KONG_SSL_CERT_KEY=/certs/s.key "
+                    "-e \"KONG_PROXY_LISTEN=0.0.0.0:8443 ssl\"")
+
 # Bitnami images take documented environment variables (see each image's README on GitHub bitnami/containers).
 BITNAMI: dict[str, str] = {
     "postgres": f"{C} -e POSTGRESQL_PASSWORD={PW} -e POSTGRESQL_ENABLE_TLS=yes "
@@ -104,6 +119,8 @@ BITNAMI: dict[str, str] = {
             "-e ETCD_ADVERTISE_CLIENT_URLS=https://target:2379 -e ETCD_CERT_FILE=/certs/s.crt -e ETCD_KEY_FILE=/certs/s.key",
     "influxdb": f"{C} -e INFLUXDB_HTTP_HTTPS_ENABLED=true -e INFLUXDB_HTTP_HTTPS_CERTIFICATE=/certs/s.crt "
                 "-e INFLUXDB_HTTP_HTTPS_PRIVATE_KEY=/certs/s.key -e INFLUXDB_ADMIN_USER_PASSWORD=" + PW,
+    "openldap": f"{C} -e LDAP_ADMIN_PASSWORD={PW} -e LDAP_ENABLE_TLS=yes -e LDAP_TLS_CERT_FILE=/certs/s.crt "
+                "-e LDAP_TLS_KEY_FILE=/certs/s.key -e LDAP_TLS_CA_FILE=/certs/s.crt",
     "minio": f"{C} -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD={PW} -e MINIO_SCHEME=https "
              "-v {CERTS}/s.crt:/certs/public.crt:ro -v {CERTS}/s.key:/certs/private.key:ro",
 }
@@ -123,7 +140,7 @@ CHAINGUARD: dict[str, str] = {
 # The image's entrypoint (or, with no entrypoint, its command) is the server binary itself: pass flags only.
 # With no entrypoint, a full command line replaces the image's command, so the upstream recipe applies.
 BINARIES = {"mongod": "mongo", "etcd": "etcd", "nats-server": "nats", "memcached": "memcached",
-            "redis-server": "redis", "valkey-server": "valkey", "kc.sh": "keycloak", "rethinkdb": "rethinkdb"}
+            "redis-server": "redis", "valkey-server": "valkey", "kc.sh": "keycloak", "rethinkdb": "rethinkdb", "coredns": "coredns"}
 BINARY: dict[str, str] = {
     "mongo": CHAINGUARD["mongo"],
     "memcached": CHAINGUARD["memcached"],
@@ -135,9 +152,11 @@ BINARY: dict[str, str] = {
     "keycloak": f"{C} --memory 1g -- start-dev --https-certificate-file=/certs/s.crt "
                 "--https-certificate-key-file=/certs/s.key",
     "rethinkdb": f"{C} -- rethinkdb --bind all --http-tls-key /certs/s.key --http-tls-cert /certs/s.crt",
+    "coredns": f"{C} -- -conf /certs/Corefile",
 }
 # Recipes made only of settings or mounted config files that the server itself reads: packaging does not matter.
-ANY_PACKAGING = {"grafana", "registry", "neo4j", "solr", "influxdb", "elasticsearch", "zookeeper"}
+ANY_PACKAGING = {"grafana", "registry", "neo4j", "solr", "influxdb", "elasticsearch", "zookeeper",
+                 "gitea", "kong", "traefik"}
 
 TABLES = {"upstream": UPSTREAM, "bitnami": BITNAMI, "chainguard": CHAINGUARD, "binary": BINARY}
 
