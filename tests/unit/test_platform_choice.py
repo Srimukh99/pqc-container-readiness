@@ -32,3 +32,18 @@ def test_platform_mismatch_error_also_falls_back(monkeypatch):
 def test_native_arm64_kept(monkeypatch):
     _fake(monkeypatch, "linux/arm64")
     assert rc.resolve_platform("x", "linux/arm64") == "linux/arm64"
+
+
+def test_pull_has_a_time_limit(monkeypatch):
+    seen = {}
+    def fake_run(cmd, capture_output=True, text=True, timeout=None):
+        class R: returncode = 1; stdout = ""; stderr = ""
+        if cmd[1] == "pull":
+            seen["timeout"] = timeout
+            raise d.subprocess.TimeoutExpired(cmd, timeout)
+        return R()
+    monkeypatch.setattr(d.subprocess, "run", fake_run)
+    import pytest
+    with pytest.raises(d.DockerError, match="pull timed out"):
+        d.pull_if_missing("huge/image@sha256:x", "linux/arm64")
+    assert seen["timeout"] == d.PULL_TIMEOUT_S

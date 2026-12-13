@@ -26,11 +26,17 @@ def create_network(name: str) -> None:
     _docker("network", "create", "--internal", name)
 
 
+PULL_TIMEOUT_S = 1800   # one image may not hold the corpus hostage (huge GPU images, a full Docker disk)
+
+
 def pull_if_missing(image: str, platform: str) -> None:
     r = subprocess.run(["docker", "image", "inspect", "--format", "{{.Os}}/{{.Architecture}}", image],
                        capture_output=True, text=True)
     if r.returncode != 0 or r.stdout.strip() != platform:  # missing, or present for another platform
-        _docker("pull", "--platform", platform, image)
+        try:
+            _docker("pull", "--platform", platform, image, timeout=PULL_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            raise DockerError(f"docker pull timed out after {PULL_TIMEOUT_S}s: {image}")
 
 
 def local_platform(image: str) -> str | None:
