@@ -7,6 +7,11 @@
    "p256_only": 11,
    "hybrid": 52
   },
+  "image_class_v2": {
+   "classical_x25519": 30,
+   "p256_only": 11,
+   "hybrid_preferred": 52
+  },
   "image_class_by_publisher": {
    "bitnami": {
     "classical_x25519": 12,
@@ -55,6 +60,12 @@
    "hybrid": 3,
    "unclassified": 1
   },
+  "image_class_v2": {
+   "p256_only": 14,
+   "classical_x25519": 8,
+   "hybrid_preferred": 3,
+   "inconclusive": 1
+  },
   "image_class_by_publisher": {
    "bitnami": {
     "p256_only": 1
@@ -93,6 +104,10 @@
   "endpoints": 12,
   "image_class": {
    "hybrid": 4,
+   "classical_x25519": 8
+  },
+  "image_class_v2": {
+   "hybrid_preferred": 4,
    "classical_x25519": 8
   },
   "image_class_by_publisher": {

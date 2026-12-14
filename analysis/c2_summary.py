@@ -21,6 +21,17 @@ def _sel(r, p):
     return ((r.get("tls") or {}).get(p) or {}).get("selected_group")
 
 
+ORDER = ["hybrid_preferred", "hybrid_supported_not_preferred", "classical_x25519", "classical_other", "p256_only",
+         "inconclusive"]
+
+
+def classify_v2(recs: list[dict]) -> str:
+    """Image class from the shared harness classifier (completed handshakes only, timeouts inconclusive,
+    support vs preference). Best endpoint wins."""
+    from harness.record import EndpointRecord, classify_endpoint
+    return min((classify_endpoint(EndpointRecord.from_json(json.dumps(r)))["class"] for r in recs), key=ORDER.index)
+
+
 def classify(recs: list[dict]) -> str:
     p1 = {_sel(r, "P1") for r in recs} - {None}
     if HYB in p1:
@@ -53,9 +64,11 @@ def summarize(files: list[str]) -> dict:
                 if r.get("status") == "ok" and r.get("protocol") == "tls" and "P1" in (r.get("tls") or {}):
                     by_img[r["image"]].append(r)
     classes = {i: classify(rs) for i, rs in by_img.items()}
+    classes_v2 = {i: classify_v2(rs) for i, rs in by_img.items()}
     eps = [r for rs in by_img.values() for r in rs]
     out = {"images": len(by_img), "endpoints": len(eps),
            "image_class": dict(collections.Counter(classes.values())),
+           "image_class_v2": dict(collections.Counter(classes_v2.values())),
            "image_class_by_publisher": {p: dict(collections.Counter(c for i, c in classes.items() if publisher(i) == p))
                                         for p in sorted({publisher(i) for i in classes})},
            "endpoint_cnsa": {"mlkem1024_P4": sum(_sel(r, "P4") == 0x0202 for r in eps),

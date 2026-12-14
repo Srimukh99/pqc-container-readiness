@@ -32,4 +32,6 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | psql (libpq) offers the hybrid while every PostgreSQL server refuses it | 8 of 8 psql; servers P-256 only (13-17) or X25519 (18) | `evidence/loop3-clients/SUMMARY.md` + holdout SCORE.md |
 | Default connections that end post-quantum (holdout products) | Valkey 7.2-9 and Redis on Alpine only | `evidence/loop3-clients/SUMMARY.md` |
 
+| Classification v2 (completed handshakes only, timeouts inconclusive, support vs preference) applied to all C2 and holdout data | headline numbers unchanged: every counted group came from a completed handshake; no timeouts; no server supports the hybrid without preferring it; one 2019 Grafana image is inconclusive (was unclassified) | SUMMARY.json `image_class_v2`; `harness.record.classify_endpoint` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".

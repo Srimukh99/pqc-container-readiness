@@ -1,6 +1,6 @@
 # Loop 3 targeted rerun with the frozen, corrected harness
 
-**Harness frozen:** branch `freeze/loop3-harness-v2` (this commit). Changes since the original runs: discovery v2 (listening sockets read from the target's network namespace; wait for a stable port set; loopback-only listeners noted), handshake-completion check, TLS 1.2 ServerHello parsing fix, opt-in probes T12 and P7. Regression controls (`corpus/loop3/controls-loop3.csv`) run first in every rerun and must all pass (`evidence/loop3-controls/`).
+**Harness frozen:** branch `freeze/loop3-harness-v3` (re-frozen after classification v2: a group counts only for a completed handshake; a timeout is inconclusive; support (P6) is kept apart from preference (P1); a silent close counts as a refusal only when the classical probe completed on the same port). `freeze/loop3-harness-v2` is superseded. Changes since the original runs: discovery v2 (listening sockets read from the target's network namespace; wait for a stable port set; loopback-only listeners noted), handshake-completion check, TLS 1.2 ServerHello parsing fix, opt-in probes T12 and P7. Regression controls (`corpus/loop3/controls-loop3.csv`) run first in every rerun and must all pass (`evidence/loop3-controls/`).
 
 **What is rerun, and why**
 | List | Images | Why |
