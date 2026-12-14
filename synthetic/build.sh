@@ -24,6 +24,9 @@ b nginx-alpine323  --build-arg BASE=alpine:3.23 synthetic/nginx-alpine
 b sshd-bookworm    --build-arg BASE=debian:bookworm-slim synthetic/sshd-debian
 b sshd-trixie      --build-arg BASE=debian:trixie-slim   synthetic/sshd-debian
 b go124-tls        synthetic/go124-tls
+# Loop 3 regression controls: P-256-only server, and a late listener on a port outside the sweep (discovery v2)
+b nginx-trixie-p256only --build-arg BASE=debian:trixie-slim \
+                   --build-arg 'CURVE_LINE=ssl_ecdh_curve prime256v1;' synthetic/nginx-debian
 # Distro layer (predictions come from the static model, frozen at pre-registration)
 b nginx-ubuntu2204 --build-arg BASE=ubuntu:22.04 synthetic/nginx-debian
 b nginx-ubuntu2404 --build-arg BASE=ubuntu:24.04 synthetic/nginx-debian

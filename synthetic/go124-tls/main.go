@@ -11,6 +11,7 @@ import (
 	"log"
 	"math/big"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -34,8 +35,18 @@ func selfSigned() tls.Certificate {
 }
 
 func main() {
+	// Control knobs (defaults keep the original behaviour): LISTEN_ADDR, START_DELAY (e.g. "15s").
+	addr := ":443"
+	if v := os.Getenv("LISTEN_ADDR"); v != "" {
+		addr = v
+	}
+	if v := os.Getenv("START_DELAY"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil {
+			time.Sleep(d)
+		}
+	}
 	srv := &http.Server{
-		Addr:      ":443",
+		Addr:      addr,
 		TLSConfig: &tls.Config{Certificates: []tls.Certificate{selfSigned()}},
 		Handler:   http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) }),
 	}
