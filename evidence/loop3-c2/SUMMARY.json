@@ -114,5 +114,11 @@
    "either": 0
   },
   "p256_only_images": []
+ },
+ "p7_check": {
+  "p256_only": 25,
+  "covered_by_P7": 25,
+  "accept_secp256r1mlkem768": 0,
+  "pick_p256": 25
  }
 }

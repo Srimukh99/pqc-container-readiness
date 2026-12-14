@@ -65,8 +65,28 @@ def summarize(files: list[str]) -> dict:
     return out
 
 
+def p7_check(p256_images: set[str], files: list[str]) -> dict:
+    """For each P-256-only image: did it accept SecP256r1MLKEM768 (0x11EB) under the opt-in probe P7?"""
+    seen = collections.defaultdict(set)
+    for f in files:
+        for line in open(f):
+            if line.strip():
+                r = json.loads(line)
+                seen[r["image"].split("@")[0]].add(_sel(r, "P7"))
+    covered = [i for i in p256_images if i in seen]
+    return {"p256_only": len(p256_images), "covered_by_P7": len(covered),
+            "accept_secp256r1mlkem768": sum(0x11EB in seen[i] for i in covered),
+            "pick_p256": sum(P256 in seen[i] for i in covered)}
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 or sys.argv[1].endswith(".jsonl"):   # explicit result files, e.g. the holdout
+        print(json.dumps(summarize(sys.argv[1:]), indent=1))
+        sys.exit(0)
     d = sys.argv[1]
     groups = {"wave1": f"{d}/results-c2-w[0-9].jsonl", "waves2_5": f"{d}/results-c2-w25-w*.jsonl",
               "proxies": f"{d}/results-c2-px-w*.jsonl"}
-    print(json.dumps({k: summarize(sorted(glob.glob(g))) for k, g in groups.items()}, indent=1))
+    out = {k: summarize(sorted(glob.glob(g))) for k, g in groups.items()}
+    p256 = {x for v in out.values() for x in v["p256_only_images"]}
+    out["p7_check"] = p7_check(p256, sorted(glob.glob(f"{d}/results-c2-p7-w*.jsonl")))
+    print(json.dumps(out, indent=1))

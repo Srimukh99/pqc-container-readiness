@@ -65,6 +65,44 @@ def score(records: list[dict], sealed: dict) -> dict:
             "unpredicted_endpoints": unpredicted}
 
 
+def _v(x: str | None) -> tuple[int, ...]:
+    import re
+    return tuple(int(n) for n in re.findall(r"\d+", x or "")[:3])
+
+
+def library_baseline(static: dict) -> bool:
+    """A stronger baseline than 'always classical', the naive inventory rule: hybrid iff the system OpenSSL is >= 3.5.
+    Go >= 1.24 counts only when the image has no OpenSSL (Go helpers such as gosu are not the TLS server)."""
+    ssl = static.get("system_openssl")
+    if ssl:
+        return _v(ssl) >= (3, 5)
+    return any(_v(g) >= (1, 24) for g in (static.get("go_binaries") or {}).values())
+
+
+def compare(records: list[dict], sealed: dict) -> dict:
+    """Per image (first classifiable TLS endpoint): predictor vs the library-version baseline, and per product."""
+    first = {}
+    for r in records:
+        if truth(r) is not None and r["image"] not in first:
+            first[r["image"]] = r
+    b = c = lib_ok = 0
+    prod = {}
+    for img, r in first.items():
+        tr, pred = truth(r), sealed.get((img, "tls"))
+        lib = library_baseline(r.get("static") or {})
+        lib_ok += lib == tr
+        b += pred == tr and lib != tr
+        c += lib == tr and pred != tr
+        key = r.get("software") or img.split("@")[0].rsplit(":", 1)[0]
+        d = prod.setdefault(key, {"images": 0, "all_correct": True})
+        d["images"] += 1
+        d["all_correct"] &= pred == tr
+    return {"n": len(first), "library_baseline_correct": lib_ok, "discordant_vs_library": (b, c),
+            "mcnemar_p_vs_library": round(_mcnemar_exact(b, c), 4),
+            "products": len(prod), "products_all_correct": sum(d["all_correct"] for d in prod.values()),
+            "by_product": prod}
+
+
 def load_sealed(pattern: str) -> dict:
     out = {}
     for f in glob.glob(pattern):
@@ -84,7 +122,8 @@ def main(argv: list[str]) -> None:
         if truth(r) is not None:
             by_image.setdefault(r["image"], []).append(r)
     s_img = score([rs[0] for rs in by_image.values()], sealed)
-    print(json.dumps({"per_endpoint": s, "per_image_first_endpoint": s_img}, indent=1))
+    print(json.dumps({"per_endpoint": s, "per_image_first_endpoint": s_img, "vs_library_baseline": compare(recs, sealed)},
+                     indent=1))
 
 
 if __name__ == "__main__":

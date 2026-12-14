@@ -1,6 +1,6 @@
 # C2 claims and where each number comes from
 
-Every C2 number used in the paper, README or messages must appear here, produced by a script from files in this repository. Regenerate: `python -m analysis.c2_summary evidence/loop3-c2/results > evidence/loop3-c2/SUMMARY.json`. The unit is the image (its best TLS endpoint), unless a row says endpoint.
+Every C2 number used in the paper, README or messages must appear here, produced by a script from files committed in this repository (raw result files are committed since 1bd8f8e; earlier commits held only their checksums, because `.gitignore` excluded `results/`). Regenerate: `python -m analysis.c2_summary evidence/loop3-c2/results > evidence/loop3-c2/SUMMARY.json`. The unit is the image (its best TLS endpoint), unless a row says endpoint.
 
 | Claim | Number | Source |
 |---|---|---|
@@ -12,15 +12,18 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | Waves 2-5 C2 images (almost all Iron Bank) | 26: hybrid 3, X25519 8, P-256 only 14, unclassified 1 | `waves2_5.image_class` |
 | Proxies (Istio Envoy, ingress-nginx, oauth2-proxy) | 12: hybrid 4, X25519 8 | `proxies.image_class` |
 | P-256-only images in all C2 lists | 25, of which 21 Iron Bank | `p256_only_images` (all groups) |
-| P-256-only images that accept SecP256r1MLKEM768 (P7) | 0 of 25 (all 25 pick P-256) | `results-c2-p7-w*.jsonl`, check in this file's history |
+| P-256-only images that accept SecP256r1MLKEM768 (P7) | 0 of 25 (all 25 pick P-256). One already-hybrid image (Iron Bank grafana-plugins) also accepts it | SUMMARY.json `p7_check` |
 | Wave-1 endpoints accepting CNSA 2.0 key establishment | 29 of 101 accept SecP384r1MLKEM1024 (P5); 13 of those also pure ML-KEM-1024 (P4) | `wave1.endpoint_cnsa` |
 | Waves 2-5 / proxies endpoints accepting CNSA 2.0 | 1 of 26 / 0 of 12 | `endpoint_cnsa` |
-| Wave-1 C2 images that accept TLS 1.2 | 95 of 95 | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
+| Wave-1 C2 images that accept TLS 1.2 | 95 of 95 (the full C2 list; 93 of these reached TLS 1.3, the other 2 are Grafana images without TLS 1.3) | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
 | C0 sealed predictions vs always-classical baseline | 16/20 vs 16/20 endpoints; kappa 0.375; McNemar p = 1.0 | `evidence/loop3-wave1/PREDICTION-SCORE.json` |
 
 | C2 holdout, blind (59 official images, predictions sealed 1d85340) | predictor 50/59 vs always-classical 33/59; kappa 0.702; McNemar exact p = 0.006 | `evidence/loop3-holdout/SCORE.json` |
 | ... misses | 9, all PostgreSQL (own group setting overrides OpenSSL) | `evidence/loop3-holdout/SCORE.md` |
-| ... measured classes | 26 hybrid, 23 X25519, 10 P-256 only | `analysis.c2_summary` on holdout results |
+| ... measured classes | 26 hybrid, 23 X25519, 10 P-256 only | `python -m analysis.c2_summary evidence/loop3-holdout/results/results-*.jsonl` |
+| ... vs the naive library-version rule (system OpenSSL >= 3.5 means hybrid) | predictor 50/59 vs rule 47/59; discordant 3 vs 0 (the 3 MySQL images); McNemar p = 0.25 | SCORE.json `vs_library_baseline` |
+| ... by product | 14 of 15 products fully correct; the one exception is PostgreSQL (application override) | SCORE.json `vs_library_baseline.by_product` |
+| ... caution | The predictor is right about MySQL for the wrong reason: it reads the crypto-policy Groups list, but MySQL measures P-256-only, its own override | SCORE.md |
 
 | Waves 2-5 C0 (default settings), per image | 1,808 measured: exited 1,270; no TLS on open port 276; no listener 172; error 78; no TLS 1.3 3; TLS 1.3 up 9 (2 hybrid: Portainer CE/EE) | `evidence/loop3-w25/C0-SUMMARY.md`, `results/` |
 | Waves 2-5 C0 sealed predictions | 7/7 vs baseline 5/7; McNemar p = 0.5 (underpowered) | `evidence/loop3-w25/PREDICTION-SCORE.json` |

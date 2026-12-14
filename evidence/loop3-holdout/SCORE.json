@@ -22,5 +22,78 @@
   "mcnemar_p": 0.006,
   "kappa": 0.702,
   "unpredicted_endpoints": 0
+ },
+ "vs_library_baseline": {
+  "n": 59,
+  "library_baseline_correct": 47,
+  "discordant_vs_library": [
+   3,
+   0
+  ],
+  "mcnemar_p_vs_library": 0.25,
+  "products": 15,
+  "products_all_correct": 14,
+  "by_product": {
+   "nginx": {
+    "images": 8,
+    "all_correct": true
+   },
+   "postgres": {
+    "images": 9,
+    "all_correct": false
+   },
+   "mysql": {
+    "images": 3,
+    "all_correct": true
+   },
+   "mariadb": {
+    "images": 5,
+    "all_correct": true
+   },
+   "redis": {
+    "images": 5,
+    "all_correct": true
+   },
+   "valkey": {
+    "images": 4,
+    "all_correct": true
+   },
+   "mongo": {
+    "images": 4,
+    "all_correct": true
+   },
+   "haproxy": {
+    "images": 6,
+    "all_correct": true
+   },
+   "traefik": {
+    "images": 5,
+    "all_correct": true
+   },
+   "rabbitmq": {
+    "images": 4,
+    "all_correct": true
+   },
+   "tomcat": {
+    "images": 2,
+    "all_correct": true
+   },
+   "httpd": {
+    "images": 1,
+    "all_correct": true
+   },
+   "caddy": {
+    "images": 1,
+    "all_correct": true
+   },
+   "memcached": {
+    "images": 1,
+    "all_correct": true
+   },
+   "mosquitto": {
+    "images": 1,
+    "all_correct": true
+   }
+  }
  }
 }

@@ -6,7 +6,9 @@ Predictions sealed in commit 1d85340 before any handshake. Scored by `analysis/s
 |---|---|---|---|---|---|
 | Image (= endpoint here) | 59 | 50 | 33 | 0.702 | 0.006 |
 
-Discordant pairs: the predictor was right where the baseline was wrong on 26 images; the reverse on 9.
+**Against a stronger baseline** (the naive inventory rule, system OpenSSL >= 3.5 means hybrid): 47/59. The predictor beats it only on the 3 MySQL images (3 vs 0 discordant, McNemar exact p = 0.25), and there for the wrong reason (it read the crypto-policy group list; MySQL's own setting is what produced P-256 only). **By product:** 14 of 15 products predicted correctly on every release; the exception is PostgreSQL. Images of one product are not independent, so the image-level p-value overstates the evidence. The honest reading: the library version predicts most outcomes, and the residual errors are application overrides that neither the rule nor the predictor sees.
+
+Discordant pairs (vs always-classical): the predictor was right where the baseline was wrong on 26 images; the reverse on 9.
 
 **Measured:** 26 hybrid, 23 classical with X25519, 10 P-256 only.
 
