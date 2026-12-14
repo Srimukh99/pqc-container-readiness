@@ -12,7 +12,7 @@ Discordant pairs: the predictor was right where the baseline was wrong on 26 ima
 
 ## Every miss (9)
 
-All misses are one product, PostgreSQL, and all point the same way: the image's OpenSSL 3.5 would offer the hybrid, but PostgreSQL sets its own key-exchange group (`ssl_ecdh_curve`, default prime256v1, through release 17; release 18 lets X25519 through but not the hybrid). This is the application-override cause stated in the holdout design before measuring.
+All misses are one product, PostgreSQL, and all point the same way: the image's OpenSSL 3.5 would offer the hybrid, but PostgreSQL sets its own key-exchange group (through release 17 `ssl_ecdh_curve`, a single group, default prime256v1; from release 18 `ssl_groups`, default `X25519:prime256v1`, which still leaves out the hybrid; source: PostgreSQL documentation for `ssl_groups`, https://postgresqlco.nf/doc/en/param/ssl_groups/). The measured classes match these defaults exactly: P-256 only for 13-17, X25519 for 18. This is the application-override cause stated in the holdout design before measuring.
 
 | Image | Predicted hybrid | Measured | Prediction's reason |
 |---|---|---|---|
