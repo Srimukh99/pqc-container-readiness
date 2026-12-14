@@ -13,3 +13,5 @@
 Not rerun: images that exited at start (discovery cannot change them) and C0 images already measured as TLS. The first-run results stay in the record; reruns are reported side by side, and every difference is listed.
 
 **Second TLS client (G1).** `g1-second-client.csv` (all 192 C2 and holdout servers) is run with profiles P1, P3 and G1 (Go 1.25 crypto/tls, no OpenSSL, offering X25519MLKEM768 then X25519, like P1) at commit 1a67289, so OpenSSL's and Go's answers come from the same server start. The Go probe matched OpenSSL on all six controls before this run (`results-goprobe-controls.jsonl`).
+
+**Harness v4 (freeze/loop3-harness-v4).** The negative controls showed that a server which accepts TCP and never answers was labelled "no TLS": the probe's `timeout` exit code was not recorded. v4 records it (exit 124 = timed out) and labels such endpoints `timeout` (inconclusive). The C0 discovery re-check (`c0-discovery-*.csv`, which re-measures exactly the "open port, no TLS" images) was stopped on v3 and restarted on v4. The C2 and holdout reruns stay on v3: every one of those servers completes TLS handshakes, so a hang cannot occur there.

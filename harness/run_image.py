@@ -168,6 +168,8 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
         if out == d.PROBE_TIMEOUT:
             notes.append(f"{profile}: probe timed out")
         obs[profile] = tls.parse_capture("" if out == d.PROBE_TIMEOUT else out, port)
+        if out != d.PROBE_TIMEOUT and obs[profile].client_timed_out and obs[profile].selected_group is None:
+            notes.append(f"{profile}: probe timed out")
         if not obs[profile].capture_ok:
             notes.append(f"{profile}: capture did not start")
     second = None

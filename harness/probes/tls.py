@@ -69,6 +69,11 @@ class TlsObservation:
     server_hello_ms: float | None = None     # ClientHello -> ServerHello, inside the lab (not a WAN latency)
 
     @property
+    def client_timed_out(self) -> bool:
+        """The probe's `timeout` killed openssl s_client (exit 124): the server never finished answering."""
+        return "S_CLIENT_RC=124" in (self.client_log or "")
+
+    @property
     def completed(self) -> bool:
         """The client finished the handshake (openssl s_client -brief prints CONNECTION ESTABLISHED)."""
         return "CONNECTION ESTABLISHED" in (self.client_log or "")
@@ -126,7 +131,7 @@ def probe_command(host: str, port: int, profile: str, timeout_s: int, starttls: 
         f"ok=0; for i in $(seq 100); do grep -q 'Capturing on' /tmp/d.err 2>/dev/null && {{ ok=1; break; }}; sleep 0.1; done; "
         f"[ $ok = 1 ] || echo {CAPTURE_FAILED}; "
         f"timeout {timeout_s} openssl s_client -connect {shlex.quote(host)}:{port} "
-        f"{st}{offer} -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; "
+        f"{st}{offer} -brief -verify_quiet </dev/null >/tmp/o.txt 2>&1; echo \"S_CLIENT_RC=$?\" >>/tmp/o.txt; "
         f"sleep 0.5; kill -INT $TP 2>/dev/null; "
         f"for i in $(seq 50); do kill -0 $TP 2>/dev/null || break; sleep 0.1; done; kill -9 $TP 2>/dev/null; "
         f"echo {CLIENT_BEGIN}; tail -c 1500 /tmp/o.txt; echo; echo {CLIENT_END}; "

@@ -68,3 +68,24 @@ def test_all_core_probes_timed_out_is_timeout_not_no_tls(monkeypatch):
     rec = ri._probe_tls("probe", "net", 443, 5, dict(image="i", digest=None, platform="p", condition="C0"),
                         None, ("P1", "P2", "P3"))
     assert rec.status == "timeout"
+
+
+def test_client_timeout_exit_code_is_recorded_and_detected():
+    from harness.probes import tls as t
+    cmd = t.probe_command("target", 443, "P1", 5)[2]
+    assert "S_CLIENT_RC=$?" in cmd
+    text = f"{t.CLIENT_BEGIN}\nConnecting to 1.2.3.4\nS_CLIENT_RC=124\n{t.CLIENT_END}\n{t.BEGIN}\n{t.END}"
+    assert t.parse_capture(text, 443).client_timed_out is True
+    text2 = f"{t.CLIENT_BEGIN}\nCONNECTION ESTABLISHED\nS_CLIENT_RC=0\n{t.CLIENT_END}\n{t.BEGIN}\n{t.END}"
+    assert t.parse_capture(text2, 443).client_timed_out is False
+
+
+def test_hanging_server_becomes_timeout(monkeypatch):
+    from harness import run_image as ri
+    from harness import docker_ops as d
+    from harness.probes import tls as t
+    hung = f"{t.CLIENT_BEGIN}\nConnecting to 1.2.3.4\nS_CLIENT_RC=124\n{t.CLIENT_END}\n{t.BEGIN}\n{t.END}"
+    monkeypatch.setattr(d, "exec_probe", lambda *a, **k: hung)
+    rec = ri._probe_tls("probe", "net", 443, 5, dict(image="i", digest=None, platform="p", condition="C0"),
+                        None, ("P1", "P2", "P3"))
+    assert rec.status == "timeout"
