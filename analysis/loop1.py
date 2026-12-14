@@ -43,8 +43,11 @@ def label(r):
 def main(corpus, v2c2, defaults, amd64=None):
     recs = [json.loads(l) for l in open(corpus)]
     import csv
-    prereg = {row["image"] for row in csv.DictReader(open(Path(__file__).resolve().parent.parent / "corpus" / "c2.csv"))}
-    c2 = [r for r in recs if r.get("condition") == "C2-minimal-config" and r["image"] in prereg]
+    import os
+    listfile = os.environ.get("PREREG", str(Path(__file__).resolve().parent.parent / "corpus" / "c2.csv"))
+    rows_csv = list(csv.DictReader(open(listfile)))
+    prereg = {(row["image"], row["condition"]) for row in rows_csv}
+    c2 = [r for r in recs if (r["image"], r.get("condition")) in prereg]
     status = defaultdict(set)
     for r in c2:
         status[r["image"]].add(r["status"])
@@ -53,7 +56,7 @@ def main(corpus, v2c2, defaults, amd64=None):
     dpred = defaultdict(dict)
     for j in json.load(open(defaults)):
         dpred[j["image"]][j["mode"]] = (j["assumed"], j["row"], j["service"])
-    out = ["# Loop 1: C2 server set (certificate only, no groups) - predict then measure", ""]
+    out = [f"# Predict then measure: {listfile}", ""]
     sc = Counter("measured" if "ok" in s else sorted(s)[0] for s in status.values())
     out += [f"Images attempted: {len(status)}; outcomes: {dict(sc)}", ""]
     for img, s in sorted(status.items()):
@@ -77,18 +80,45 @@ def main(corpus, v2c2, defaults, amd64=None):
     out += ["", f"TLS endpoints measured: {len(rows)}; hybrid {sum(obs)}, classical "
                 f"{sum(r['pq_by_default'] is False for r, *_ in rows)}, incompatible "
                 f"{sum(r['pq_by_default'] is None for r, *_ in rows)}.", "",
-            "| Predictor | Predicted | Correct | Wrong | Abstained | Accuracy (95% CI) | kappa |", "|---|---|---|---|---|---|---|"]
+            "| Predictor | Claims | Correct | Wrong | Abstained | Accuracy on claims (95% CI) | Correct of all endpoints (95% CI) | kappa |",
+            "|---|---|---|---|---|---|---|---|"]
 
     def block(name, preds):
         pairs = [(p, o) for p, o in zip(preds, obs)]
         made = [(p, o) for p, o in pairs if p is not None]
         c = sum(p == o for p, o in made)
         out.append(f"| {name} | {len(made)} | {c} | {len(made) - c} | {len(pairs) - len(made)} | "
-                   f"{c}/{len(made)} ({wilson(c, len(made))}) | {kappa(made):.2f} |")
+                   f"{c}/{len(made)} ({wilson(c, len(made))}) | {c}/{len(pairs)} ({wilson(c, len(pairs))}) | {kappa(made):.2f} |")
+    block("Baseline: always hybrid", [True for _ in rows])
     block("Locked v1", [v for _, v, _, _ in rows])
     block("Post-hoc v2", [v for _, _, v, _ in rows])
     for m in ("oracle", "inferred", "none"):
         block(f"Defaults table, {m}", [d.get(m, (None,))[0] for *_, d in rows])
+    def mcnemar(a, b):
+        """Exact two-sided McNemar on endpoints where both predictors claim."""
+        both = [(x == o, y == o) for x, y, o in zip(a, b, obs) if x is not None and y is not None]
+        n01 = sum(1 for x, y in both if x and not y)
+        n10 = sum(1 for x, y in both if y and not x)
+        n = n01 + n10
+        p = min(1.0, 2 * sum(math.comb(n, k) for k in range(0, min(n01, n10) + 1)) / 2 ** n) if n else 1.0
+        return len(both), n01, n10, p
+    preds = {"table-oracle": [d.get("oracle", (None,))[0] for *_, d in rows],
+             "table-inferred": [d.get("inferred", (None,))[0] for *_, d in rows],
+             "post-hoc v2": [v for _, _, v, _ in rows], "locked v1": [v for _, v, _, _ in rows],
+             "always hybrid": [True for _ in rows]}
+    out += ["", "Paired comparisons (exact McNemar, endpoints where both claim; first right & second wrong vs reverse):"]
+    for a_, b_ in [("table-oracle", "post-hoc v2"), ("table-oracle", "always hybrid"), ("table-inferred", "always hybrid"),
+                   ("post-hoc v2", "always hybrid"), ("table-oracle", "locked v1")]:
+        n, n01, n10, p = mcnemar(preds[a_], preds[b_])
+        out.append(f"- {a_} vs {b_}: n={n}, {n01} vs {n10}, p={p:.3f}")
+    out += ["", "Finding the servers that are NOT hybrid (the ones an operator must act on):",
+            "| Predictor | Non-hybrid found | Missed | Abstained on them | False alarms (hybrid flagged) |", "|---|---|---|---|---|"]
+    for k, v in preds.items():
+        tp = sum(1 for p_, o in zip(v, obs) if p_ is False and not o)
+        fn = sum(1 for p_, o in zip(v, obs) if p_ is True and not o)
+        ab = sum(1 for p_, o in zip(v, obs) if p_ is None and not o)
+        fp = sum(1 for p_, o in zip(v, obs) if p_ is False and o)
+        out.append(f"| {k} | {tp} of {tp + fn + ab} | {fn} | {ab} | {fp} |")
     wrong = []
     for r, v1, p2, d in rows:
         o = r["pq_by_default"] is True
