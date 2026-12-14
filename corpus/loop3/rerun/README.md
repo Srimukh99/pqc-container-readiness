@@ -1,0 +1,13 @@
+# Loop 3 targeted rerun with the frozen, corrected harness
+
+**Harness frozen:** branch `freeze/loop3-harness-v2` (this commit). Changes since the original runs: discovery v2 (listening sockets read from the target's network namespace; wait for a stable port set; loopback-only listeners noted), handshake-completion check, TLS 1.2 ServerHello parsing fix, opt-in probes T12 and P7. Regression controls (`corpus/loop3/controls-loop3.csv`) run first in every rerun and must all pass (`evidence/loop3-controls/`).
+
+**What is rerun, and why**
+| List | Images | Why |
+|---|---|---|
+| `corpus/loop3/c2-wave1.csv`, `c2-w25.csv`, `c2-proxies.csv` | 95 + 26 + 12 | the C2 headline numbers, with the frozen harness and controls |
+| `corpus/loop3/holdout/c2-holdout.csv` | 59 | the blind-test headline (predictions stay as sealed in 1d85340) |
+| `rerun/c0-discovery-wave1.csv` | 265 | C0 images that stayed up but showed no listener or no TLS on the old discovery |
+| `rerun/c0-discovery-w25.csv` | 448 | the same for waves 2-5 |
+
+Not rerun: images that exited at start (discovery cannot change them) and C0 images already measured as TLS. The first-run results stay in the record; reruns are reported side by side, and every difference is listed.
