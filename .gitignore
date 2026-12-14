@@ -5,3 +5,7 @@ results/
 *.pcap
 .venv/
 .superpowers/
+
+# Evidence result files are published (they hold public image names, lab-only addresses and self-signed lab certs)
+!evidence/**/results/
+!evidence/**/results/**
