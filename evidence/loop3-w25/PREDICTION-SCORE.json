@@ -1,0 +1,26 @@
+{
+ "per_endpoint": {
+  "n": 7,
+  "correct": 7,
+  "baseline_correct": 5,
+  "discordant": [
+   2,
+   0
+  ],
+  "mcnemar_p": 0.5,
+  "kappa": 1.0,
+  "unpredicted_endpoints": 0
+ },
+ "per_image_first_endpoint": {
+  "n": 7,
+  "correct": 7,
+  "baseline_correct": 5,
+  "discordant": [
+   2,
+   0
+  ],
+  "mcnemar_p": 0.5,
+  "kappa": 1.0,
+  "unpredicted_endpoints": 0
+ }
+}

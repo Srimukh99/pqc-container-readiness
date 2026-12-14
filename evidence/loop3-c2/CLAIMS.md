@@ -22,4 +22,7 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | ... misses | 9, all PostgreSQL (own group setting overrides OpenSSL) | `evidence/loop3-holdout/SCORE.md` |
 | ... measured classes | 26 hybrid, 23 X25519, 10 P-256 only | `analysis.c2_summary` on holdout results |
 
+| Waves 2-5 C0 (default settings), per image | 1,808 measured: exited 1,270; no TLS on open port 276; no listener 172; error 78; no TLS 1.3 3; TLS 1.3 up 9 (2 hybrid: Portainer CE/EE) | `evidence/loop3-w25/C0-SUMMARY.md`, `results/` |
+| Waves 2-5 C0 sealed predictions | 7/7 vs baseline 5/7; McNemar p = 0.5 (underpowered) | `evidence/loop3-w25/PREDICTION-SCORE.json` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
