@@ -1,0 +1,16 @@
+# Rerun on the frozen harness (v3) against the first run
+
+Raw rerun files: `v3/` (SHA256SUMS). Harness: `freeze/loop3-harness-v3` (c3520bc); regression controls 6/6 passed first (`v3/results-v3-controls.jsonl`). Classes from `analysis.c2_summary.classify_v2` (completed handshakes only, timeouts inconclusive, support vs preference).
+
+| Set | First run | Rerun | Differences |
+|---|---|---|---|
+| Wave-1 C2 servers | 93 TLS: 52 hybrid, 30 X25519, 11 P-256 only | **95 TLS: 54 hybrid, 30 X25519, 11 P-256 only** | 2 (below) |
+| Waves 2-5 C2 servers | 26: 3 hybrid, 8 X25519, 14 P-256 only, 1 inconclusive | identical | none |
+| Proxies | 12: 4 hybrid, 8 X25519 | identical | none |
+| Blind holdout (59) | 26 hybrid, 23 X25519, 10 P-256 only; predictor 50/59, baseline 33/59, library rule 47/59 | identical, same scores (kappa 0.702, McNemar p = 0.006; vs library p = 0.25) | none |
+
+**The two differences** are `grafana/grafana:latest` and `registry1.dso.mil/ironbank/opensource/grafana/grafana:latest` (same digests in both runs). The first run recorded them as **no listener**: the old discovery stopped looking before Grafana's slow start finished. Discovery v2 (wait for a stable set of listening sockets) found Grafana on port 3000 in the rerun, and both negotiate X25519MLKEM768. This is the discovery fix recovering two real servers, not a change in the servers. It also corrects an earlier note in `CLAIMS.md` that called these two "Grafana images without TLS 1.3"; they were never measured as such.
+
+**Two independent readings in the rerun:** packet capture vs OpenSSL log agree on all 698 completed TLS 1.3 handshakes, 0 disagree (`analysis.cross_check`).
+
+Wave-1 C2 headline from here on (rerun, frozen harness): **95 servers: 54 hybrid, 30 classical X25519, 11 P-256 only.**

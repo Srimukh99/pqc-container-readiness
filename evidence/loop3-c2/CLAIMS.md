@@ -15,7 +15,7 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | P-256-only images that accept SecP256r1MLKEM768 (P7) | 0 of 25 (all 25 pick P-256). One already-hybrid image (Iron Bank grafana-plugins) also accepts it | SUMMARY.json `p7_check` |
 | Wave-1 endpoints accepting CNSA 2.0 key establishment | 29 of 101 accept SecP384r1MLKEM1024 (P5); 13 of those also pure ML-KEM-1024 (P4) | `wave1.endpoint_cnsa` |
 | Waves 2-5 / proxies endpoints accepting CNSA 2.0 | 1 of 26 / 0 of 12 | `endpoint_cnsa` |
-| Wave-1 C2 images that accept TLS 1.2 | 95 of 95 (the full C2 list; 93 of these reached TLS 1.3, the other 2 are Grafana images without TLS 1.3) | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
+| Wave-1 C2 images that accept TLS 1.2 | 95 of 95 (the full C2 list). Correction: the 2 images missing from the 93 were not "without TLS 1.3"; the first run's old discovery missed them (no listener); the frozen-harness rerun found both on port 3000, hybrid | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
 | C0 sealed predictions vs always-classical baseline | 16/20 vs 16/20 endpoints; kappa 0.375; McNemar p = 1.0 | `evidence/loop3-wave1/PREDICTION-SCORE.json` |
 
 | C2 holdout, blind (59 official images, predictions sealed 1d85340) | predictor 50/59 vs always-classical 33/59; kappa 0.702; McNemar exact p = 0.006 | `evidence/loop3-holdout/SCORE.json` |
@@ -38,5 +38,8 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | Known-answer controls (6) and negative controls (5) on the frozen harness | 6/6 and 5/5 pass (v4); one harness gap found and fixed (hang labelled no-TLS); one control expectation corrected and documented | `evidence/loop3-controls/README.md`, `NEGATIVE.md` |
 | Second TLS client (Go crypto/tls) on the controls | 6/6 agree with OpenSSL | `evidence/loop3-controls/results/results-goprobe-controls.jsonl` |
+
+| Frozen-harness rerun (v3) of all C2 and holdout servers | wave 1 now 95 TLS: 54 hybrid, 30 X25519, 11 P-256 only (+2 Grafana recovered by discovery v2); waves 2-5, proxies and holdout identical; holdout scores identical | `evidence/loop3-rerun/COMPARISON.md` |
+| Two readings in the rerun | 698 agree, 0 disagree | same |
 
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
