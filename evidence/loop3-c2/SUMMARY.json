@@ -1,0 +1,118 @@
+{
+ "wave1": {
+  "images": 93,
+  "endpoints": 101,
+  "image_class": {
+   "classical_x25519": 30,
+   "p256_only": 11,
+   "hybrid": 52
+  },
+  "image_class_by_publisher": {
+   "bitnami": {
+    "classical_x25519": 12,
+    "p256_only": 2,
+    "hybrid": 8
+   },
+   "chainguard": {
+    "hybrid": 7
+   },
+   "docker_hub_other": {
+    "hybrid": 24,
+    "classical_x25519": 5,
+    "p256_only": 1
+   },
+   "iron_bank": {
+    "p256_only": 8,
+    "classical_x25519": 13,
+    "hybrid": 13
+   }
+  },
+  "endpoint_cnsa": {
+   "mlkem1024_P4": 13,
+   "secp384r1mlkem1024_P5": 29,
+   "either": 29
+  },
+  "p256_only_images": [
+   "bitnamilegacy/mysql:latest",
+   "bitnamilegacy/postgresql:latest",
+   "influxdb:latest",
+   "registry1.dso.mil/ironbank/bitnami/postgres:16.6.0",
+   "registry1.dso.mil/ironbank/mongodb:6.0.23",
+   "registry1.dso.mil/ironbank/nginx:1.27.5",
+   "registry1.dso.mil/ironbank/opensource/mariadb/mariadb:11.8.9-6055394",
+   "registry1.dso.mil/ironbank/opensource/memcached/memcached:latest",
+   "registry1.dso.mil/ironbank/opensource/mongodb/mongodb:latest",
+   "registry1.dso.mil/ironbank/opensource/neo4j/neo4j:latest",
+   "registry1.dso.mil/ironbank/opensource/valkey-io/valkey:latest"
+  ]
+ },
+ "waves2_5": {
+  "images": 26,
+  "endpoints": 26,
+  "image_class": {
+   "p256_only": 14,
+   "classical_x25519": 8,
+   "hybrid": 3,
+   "unclassified": 1
+  },
+  "image_class_by_publisher": {
+   "bitnami": {
+    "p256_only": 1
+   },
+   "iron_bank": {
+    "p256_only": 13,
+    "classical_x25519": 8,
+    "hybrid": 3,
+    "unclassified": 1
+   }
+  },
+  "endpoint_cnsa": {
+   "mlkem1024_P4": 0,
+   "secp384r1mlkem1024_P5": 1,
+   "either": 1
+  },
+  "p256_only_images": [
+   "bitnamilegacy/percona-mysql:latest",
+   "registry1.dso.mil/ironbank/opensource/apache/solr-9:latest",
+   "registry1.dso.mil/ironbank/opensource/haproxy/haproxy22:latest",
+   "registry1.dso.mil/ironbank/opensource/haproxy/haproxy24:latest",
+   "registry1.dso.mil/ironbank/opensource/mongodb/mongodb_7.x:latest",
+   "registry1.dso.mil/ironbank/opensource/mongodb/mongodb_8.x:latest",
+   "registry1.dso.mil/ironbank/opensource/postgres/postgresql12:latest",
+   "registry1.dso.mil/ironbank/opensource/redis/redis6:latest",
+   "registry1.dso.mil/ironbank/opensource/redis/redis7:7.2.17-6060900",
+   "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:latest",
+   "registry1.dso.mil/ironbank/opensource/redis/redis8:latest",
+   "registry1.dso.mil/ironbank/redis7:7.4.4",
+   "registry1.dso.mil/ironbank/security-compass/sd-elements/postgres-bespoke:latest",
+   "registry1.dso.mil/ironbank/soacloud/ddf-solr:3.1.0-solr-v9.8.1-6060490"
+  ]
+ },
+ "proxies": {
+  "images": 12,
+  "endpoints": 12,
+  "image_class": {
+   "hybrid": 4,
+   "classical_x25519": 8
+  },
+  "image_class_by_publisher": {
+   "bitnami": {
+    "hybrid": 1
+   },
+   "docker_hub_other": {
+    "hybrid": 1,
+    "classical_x25519": 2
+   },
+   "iron_bank": {
+    "classical_x25519": 6,
+    "hybrid": 2
+   }
+  },
+  "endpoint_cnsa": {
+   "mlkem1024_P4": 0,
+   "secp384r1mlkem1024_P5": 0,
+   "either": 0
+  },
+  "p256_only_images": []
+ }
+}

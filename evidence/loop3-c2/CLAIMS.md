@@ -1,0 +1,21 @@
+# C2 claims and where each number comes from
+
+Every C2 number used in the paper, README or messages must appear here, produced by a script from files in this repository. Regenerate: `python -m analysis.c2_summary evidence/loop3-c2/results > evidence/loop3-c2/SUMMARY.json`. The unit is the image (its best TLS endpoint), unless a row says endpoint.
+
+| Claim | Number | Source |
+|---|---|---|
+| Wave-1 images with TLS up under C2 | 93 (101 TLS endpoints) | SUMMARY.json `wave1.images`, `.endpoints` |
+| ... choose X25519MLKEM768 when offered with X25519 (P1) | 52 | `wave1.image_class.hybrid` |
+| ... stay classical with X25519 | 30 | `wave1.image_class.classical_x25519` |
+| ... accept only P-256 (refuse every X25519/PQ-only offer) | 11 | `wave1.image_class.p256_only` |
+| Wave-1 by publisher (hybrid / X25519 / P-256 only) | Chainguard 7/0/0; other Docker Hub 24/5/1; Bitnami 8/12/2; Iron Bank 13/13/8 | `wave1.image_class_by_publisher` |
+| Waves 2-5 C2 images (almost all Iron Bank) | 26: hybrid 3, X25519 8, P-256 only 14, unclassified 1 | `waves2_5.image_class` |
+| Proxies (Istio Envoy, ingress-nginx, oauth2-proxy) | 12: hybrid 4, X25519 8 | `proxies.image_class` |
+| P-256-only images in all C2 lists | 25, of which 21 Iron Bank | `p256_only_images` (all groups) |
+| P-256-only images that accept SecP256r1MLKEM768 (P7) | 0 of 25 (all 25 pick P-256) | `results-c2-p7-w*.jsonl`, check in this file's history |
+| Wave-1 endpoints accepting CNSA 2.0 key establishment | 29 of 101 accept SecP384r1MLKEM1024 (P5); 13 of those also pure ML-KEM-1024 (P4) | `wave1.endpoint_cnsa` |
+| Waves 2-5 / proxies endpoints accepting CNSA 2.0 | 1 of 26 / 0 of 12 | `endpoint_cnsa` |
+| Wave-1 C2 images that accept TLS 1.2 | 95 of 95 | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
+| C0 sealed predictions vs always-classical baseline | 16/20 vs 16/20 endpoints; kappa 0.375; McNemar p = 1.0 | `evidence/loop3-wave1/PREDICTION-SCORE.json` |
+
+Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
