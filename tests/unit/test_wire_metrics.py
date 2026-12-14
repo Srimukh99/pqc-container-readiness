@@ -62,3 +62,9 @@ def test_tls12_answer_is_recorded_from_client_log():
     o = tls.parse_capture(_cap([["443", "2", "aa", "", "", "", "0.001", "80", ""]]), 443)
     assert o.selected_group is None                  # TLS 1.2 ServerHello carries no key_share
     assert o.is_tls and o.outcome == tls.SERVER_HELLO   # but it is a ServerHello: the server accepted TLS 1.2
+
+
+def test_p7_fips_hybrid_probe_is_opt_in():
+    assert "P7" not in tls.PROFILES
+    cmd = tls.probe_command("target", 443, "P7", 5)[2]
+    assert "SecP256r1MLKEM768" in cmd and "-tls1_3" in cmd

@@ -19,7 +19,9 @@ PROFILES: dict[str, str] = {
 }
 # Opt-in only (never in a default run): does the server still accept TLS 1.2? A client held to 1.2 can never get
 # the hybrid, so this is where harvest-now-decrypt-later exposure lingers. Library default curves, no group list.
-OPTIONAL_PROFILES = {"T12": None}
+# P7: the NIST-curve hybrid SecP256r1MLKEM768 (0x11EB), the one a FIPS-constrained server can choose. Run on the
+# servers that refuse X25519 (P-256-only), to tell "no PQ at all" from "PQ only via the NIST hybrid".
+OPTIONAL_PROFILES = {"T12": None, "P7": "*SecP256r1MLKEM768:*secp256r1"}
 
 HYBRID_GROUPS = {0x11EC, 0x11EB, 0x11ED}  # X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
 MLKEM_GROUPS = {0x0200, 0x0201, 0x0202}   # pure MLKEM512, MLKEM768, MLKEM1024
