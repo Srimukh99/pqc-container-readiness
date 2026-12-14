@@ -1,0 +1,52 @@
+image,client,port,command
+postgres:13,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:14,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:15,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:16,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:17,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:18,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:17-alpine,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+postgres:18-alpine,psql (libpq),5432,"env PGPASSWORD=x PGCONNECT_TIMEOUT=5 psql ""host=target port=5432 sslmode=require user=u dbname=d"" -c ""select 1"""
+mysql:8.0,mysql client,3306,"mysql -h target -P 3306 --ssl-mode=REQUIRED --connect-timeout=5 -u u -px -e ""select 1"""
+mysql:8.4,mysql client,3306,"mysql -h target -P 3306 --ssl-mode=REQUIRED --connect-timeout=5 -u u -px -e ""select 1"""
+mysql:9,mysql client,3306,"mysql -h target -P 3306 --ssl-mode=REQUIRED --connect-timeout=5 -u u -px -e ""select 1"""
+mariadb:10.6,mariadb client,3306,"mariadb -h target -P 3306 --ssl --connect-timeout=5 -u u -px -e ""select 1"""
+mariadb:10.11,mariadb client,3306,"mariadb -h target -P 3306 --ssl --connect-timeout=5 -u u -px -e ""select 1"""
+mariadb:11.4,mariadb client,3306,"mariadb -h target -P 3306 --ssl --connect-timeout=5 -u u -px -e ""select 1"""
+mariadb:11.8,mariadb client,3306,"mariadb -h target -P 3306 --ssl --connect-timeout=5 -u u -px -e ""select 1"""
+mariadb:12,mariadb client,3306,"mariadb -h target -P 3306 --ssl --connect-timeout=5 -u u -px -e ""select 1"""
+redis:6.2,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+redis:7.2,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+redis:7.4,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+redis:8,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+redis:7.4-alpine,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+redis:8-alpine,redis-cli,6379,redis-cli -h target -p 6379 --tls --insecure ping
+valkey/valkey:7.2,valkey-cli,6379,valkey-cli -h target -p 6379 --tls --insecure ping
+valkey/valkey:8.0,valkey-cli,6379,valkey-cli -h target -p 6379 --tls --insecure ping
+valkey/valkey:8.1,valkey-cli,6379,valkey-cli -h target -p 6379 --tls --insecure ping
+valkey/valkey:9,valkey-cli,6379,valkey-cli -h target -p 6379 --tls --insecure ping
+mongo:6.0,mongosh,27017,"mongosh --quiet ""mongodb://target:27017/?tls=true&tlsAllowInvalidCertificates=true&serverSelectionTimeoutMS=5000"" --eval 1"
+mongo:7.0,mongosh,27017,"mongosh --quiet ""mongodb://target:27017/?tls=true&tlsAllowInvalidCertificates=true&serverSelectionTimeoutMS=5000"" --eval 1"
+mongo:8.0,mongosh,27017,"mongosh --quiet ""mongodb://target:27017/?tls=true&tlsAllowInvalidCertificates=true&serverSelectionTimeoutMS=5000"" --eval 1"
+mongo:8.2,mongosh,27017,"mongosh --quiet ""mongodb://target:27017/?tls=true&tlsAllowInvalidCertificates=true&serverSelectionTimeoutMS=5000"" --eval 1"
+curlimages/curl:latest,curl,443,curl -sk --max-time 5 https://target/
+python:3.11-slim,"Python ssl (psycopg, requests)",443,"python -c ""import socket,ssl;c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE;s=socket.create_connection(('target',443),5)
+try: c.wrap_socket(s,server_hostname='target')
+except Exception as e: print(e)"""
+python:3.12-slim,"Python ssl (psycopg, requests)",443,"python -c ""import socket,ssl;c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE;s=socket.create_connection(('target',443),5)
+try: c.wrap_socket(s,server_hostname='target')
+except Exception as e: print(e)"""
+python:3.13-slim,"Python ssl (psycopg, requests)",443,"python -c ""import socket,ssl;c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE;s=socket.create_connection(('target',443),5)
+try: c.wrap_socket(s,server_hostname='target')
+except Exception as e: print(e)"""
+python:3.14-slim,"Python ssl (psycopg, requests)",443,"python -c ""import socket,ssl;c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE;s=socket.create_connection(('target',443),5)
+try: c.wrap_socket(s,server_hostname='target')
+except Exception as e: print(e)"""
+node:20-slim,"Node tls (pg, mongodb, ioredis)",443,"node -e ""const t=require('tls');const s=t.connect({host:'target',port:443,rejectUnauthorized:false});s.on('error',e=>{console.log(e.message);process.exit(0)});s.on('secureConnect',()=>process.exit(0))"""
+node:22-slim,"Node tls (pg, mongodb, ioredis)",443,"node -e ""const t=require('tls');const s=t.connect({host:'target',port:443,rejectUnauthorized:false});s.on('error',e=>{console.log(e.message);process.exit(0)});s.on('secureConnect',()=>process.exit(0))"""
+node:24-slim,"Node tls (pg, mongodb, ioredis)",443,"node -e ""const t=require('tls');const s=t.connect({host:'target',port:443,rejectUnauthorized:false});s.on('error',e=>{console.log(e.message);process.exit(0)});s.on('secureConnect',()=>process.exit(0))"""
+eclipse-temurin:21-jdk,Java JSSE (JDBC drivers),443,java /lab/Client.java
+eclipse-temurin:25-jdk,Java JSSE (JDBC drivers),443,java /lab/Client.java
+golang:1.23,"Go crypto/tls (pgx, go-redis)",443,env GOTOOLCHAIN=local GOFLAGS=-mod=mod go run /lab/client.go
+golang:1.24,"Go crypto/tls (pgx, go-redis)",443,env GOTOOLCHAIN=local GOFLAGS=-mod=mod go run /lab/client.go
+golang:1.25,"Go crypto/tls (pgx, go-redis)",443,env GOTOOLCHAIN=local GOFLAGS=-mod=mod go run /lab/client.go
