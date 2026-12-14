@@ -36,4 +36,7 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | Two independent readings (packet capture vs OpenSSL client log), all loop-3 TLS 1.3 probes | 796 agree, 0 disagree | `evidence/CROSS-CHECK.md`, `analysis/cross_check.py` |
 
+| Known-answer controls (6) and negative controls (5) on the frozen harness | 6/6 and 5/5 pass (v4); one harness gap found and fixed (hang labelled no-TLS); one control expectation corrected and documented | `evidence/loop3-controls/README.md`, `NEGATIVE.md` |
+| Second TLS client (Go crypto/tls) on the controls | 6/6 agree with OpenSSL | `evidence/loop3-controls/results/results-goprobe-controls.jsonl` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
