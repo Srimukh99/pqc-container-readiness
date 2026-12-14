@@ -8,3 +8,4 @@ The corpus was frozen in commit `8bdd558` (`corpus/loop3/LOOP3-FREEZE-WAVE2-5.md
 | 2 | `predictions-batch2.jsonl` | `corpus/loop3/c4-w25-batch2.csv` | 2026-12-13 (UTC), see `batch2.sha256` |
 | 3 | `predictions-batch3.jsonl` | `corpus/loop3/c4-w25-batch3.csv` | 2026-12-13 (UTC), see `batch3.sha256` |
 | 4 | `predictions-batch4.jsonl` | `corpus/loop3/c4-w25-batch4.csv` | 2026-12-14 (UTC), see `batch4.sha256` |
+| 5 | `predictions-batch5.jsonl` | `corpus/loop3/c4-w25-batch5.csv` | 2026-12-14 (UTC), see `batch5.sha256` |
