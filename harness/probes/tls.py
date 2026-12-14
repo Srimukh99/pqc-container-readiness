@@ -146,6 +146,7 @@ def parse_capture(text: str, server_port: int) -> TlsObservation:
     selected = hrr_group = alert = None
     hrr = False
     ch_bytes = ch_t = sh_t = ch_segs = sh_bytes = None
+    saw_sh = False   # a real ServerHello, with or without a key share (TLS 1.2 has none)
     for line in body.splitlines():
         if not line.strip():
             continue
@@ -174,9 +175,10 @@ def parse_capture(text: str, server_port: int) -> TlsObservation:
                 hrr_group = (hrr_sel or groups or [None])[0]
             else:
                 selected = (groups or [None])[0]
+                saw_sh = True
                 if sh_t is None:
                     sh_t, sh_bytes = t, (hs_len[2] + 4 if 2 in hs_len else None)
-    if selected is not None:
+    if selected is not None or saw_sh:
         outcome = HRR_THEN_SERVER_HELLO if hrr else SERVER_HELLO
     elif alert is not None:
         outcome = SERVER_ALERT

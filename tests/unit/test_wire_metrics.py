@@ -61,3 +61,4 @@ def test_tls12_probe_is_opt_in_and_offers_only_tls12():
 def test_tls12_answer_is_recorded_from_client_log():
     o = tls.parse_capture(_cap([["443", "2", "aa", "", "", "", "0.001", "80", ""]]), 443)
     assert o.selected_group is None                  # TLS 1.2 ServerHello carries no key_share
+    assert o.is_tls and o.outcome == tls.SERVER_HELLO   # but it is a ServerHello: the server accepted TLS 1.2
