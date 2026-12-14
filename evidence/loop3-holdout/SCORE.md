@@ -1,0 +1,47 @@
+# C2 holdout: blind prediction test, scored
+
+Predictions sealed in commit 1d85340 before any handshake. Scored by `analysis/score_predictions.py` (`SCORE.json`). 59 images, 59 TLS endpoints, every image reached TLS.
+
+| Unit | n | Predictor correct | Always-classical correct | Cohen's kappa | McNemar exact p |
+|---|---|---|---|---|---|
+| Image (= endpoint here) | 59 | 50 | 33 | 0.702 | 0.006 |
+
+Discordant pairs: the predictor was right where the baseline was wrong on 26 images; the reverse on 9.
+
+**Measured:** 26 hybrid, 23 classical with X25519, 10 P-256 only.
+
+## Every miss (9)
+
+All misses are one product, PostgreSQL, and all point the same way: the image's OpenSSL 3.5 would offer the hybrid, but PostgreSQL sets its own key-exchange group (`ssl_ecdh_curve`, default prime256v1, through release 17; release 18 lets X25519 through but not the hybrid). This is the application-override cause stated in the holdout design before measuring.
+
+| Image | Predicted hybrid | Measured | Prediction's reason |
+|---|---|---|---|
+| `postgres:13` | True | P-256 only | OpenSSL 3.5.1 default groups |
+| `postgres:14` | True | P-256 only | OpenSSL 3.5.7 default groups |
+| `postgres:15` | True | P-256 only | OpenSSL 3.5.9 default groups |
+| `postgres:16-alpine` | True | P-256 only | OpenSSL 3.5.10 default groups |
+| `postgres:16` | True | P-256 only | OpenSSL 3.5.9 default groups |
+| `postgres:17-alpine` | True | P-256 only | OpenSSL 3.5.10 default groups |
+| `postgres:17` | True | P-256 only | OpenSSL 3.5.9 default groups |
+| `postgres:18-alpine` | True | X25519 | OpenSSL 3.5.10 default groups |
+| `postgres:18` | True | X25519 | OpenSSL 3.5.9 default groups |
+
+## Release by release
+
+| Product | Release (measured class) |
+|---|---|
+| caddy | 2-alpine: hybrid |
+| eclipse-mosquitto | 2.0: hybrid |
+| haproxy | 2.6: hybrid; 2.8: hybrid; 3.0: hybrid; 3.2: hybrid; 3.2-alpine: hybrid; 3.3: hybrid |
+| httpd | 2.4-alpine: hybrid |
+| mariadb | 10.11: X25519; 10.6: X25519; 11.4: X25519; 11.8: X25519; 12: X25519 |
+| memcached | 1.6-alpine: hybrid |
+| mongo | 6.0: X25519; 7.0: X25519; 8.0: X25519; 8.2: X25519 |
+| mysql | 8.0: P-256 only; 8.4: P-256 only; 9: P-256 only |
+| nginx | 1.25: X25519; 1.26: X25519; 1.26-alpine: X25519; 1.27: X25519; 1.28: hybrid; 1.28-alpine: hybrid; 1.29: hybrid; 1.29-alpine: hybrid |
+| postgres | 13: P-256 only; 14: P-256 only; 15: P-256 only; 16: P-256 only; 16-alpine: P-256 only; 17: P-256 only; 17-alpine: P-256 only; 18: X25519; 18-alpine: X25519 |
+| rabbitmq | 3.13: X25519; 4.0: X25519; 4.1: X25519; 4.2: X25519 |
+| redis | 6.2: X25519; 7.2: X25519; 7.4: X25519; 7.4-alpine: hybrid; 8-alpine: hybrid |
+| tomcat | 10.1: hybrid; 9: hybrid |
+| traefik | v2.11: hybrid; v3.3: X25519; v3.4: hybrid; v3.5: hybrid; v3.6: hybrid |
+| valkey | 7.2: hybrid; 8.0: hybrid; 8.1: hybrid; 9: hybrid |

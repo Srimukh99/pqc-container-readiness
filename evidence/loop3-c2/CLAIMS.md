@@ -18,4 +18,8 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | Wave-1 C2 images that accept TLS 1.2 | 95 of 95 | `results-c2-t12b-w*.jsonl`: T12 outcome `server_hello` |
 | C0 sealed predictions vs always-classical baseline | 16/20 vs 16/20 endpoints; kappa 0.375; McNemar p = 1.0 | `evidence/loop3-wave1/PREDICTION-SCORE.json` |
 
+| C2 holdout, blind (59 official images, predictions sealed 1d85340) | predictor 50/59 vs always-classical 33/59; kappa 0.702; McNemar exact p = 0.006 | `evidence/loop3-holdout/SCORE.json` |
+| ... misses | 9, all PostgreSQL (own group setting overrides OpenSSL) | `evidence/loop3-holdout/SCORE.md` |
+| ... measured classes | 26 hybrid, 23 X25519, 10 P-256 only | `analysis.c2_summary` on holdout results |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
