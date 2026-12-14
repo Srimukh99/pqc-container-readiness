@@ -178,6 +178,9 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
         obs.pop("G1", None)
     base = {**base, "second_client": second} if second is not None else base
     core = {k: o for k, o in obs.items() if k in ("P1", "P2", "P3")}   # the headline profiles
+    timed_out = {n.split(":", 1)[0] for n in notes if n.endswith("probe timed out")}
+    if core and set(core) <= timed_out:   # every headline probe timed out: inconclusive, never "no TLS"
+        return EndpointRecord(port=port, protocol="unknown", status=TIMEOUT, tls=obs, notes=notes, **base)
     if any(not o.capture_ok for o in core.values()):
         return EndpointRecord(port=port, protocol="unknown", status=ERROR, tls=obs, notes=notes, **base)
     if not any(o.is_tls for o in obs.values()):

@@ -1,0 +1,6 @@
+image,stratum,software,condition,run_args,notes,starttls
+pqcr-probe:latest,S0-neg-plain-http,negative,C0-neg-plain-http,--entrypoint python3 -- -m http.server 443,"expect no_tls (open port, no TLS)",
+pqcr-probe:latest,S0-neg-tls12-only,negative,C0-neg-tls12-only,"--entrypoint sh -- -c ""openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 -subj /CN=target -keyout /tmp/k -out /tmp/c 2>/dev/null && openssl s_server -quiet -accept 443 -tls1_2 -cert /tmp/c -key /tmp/k""",expect no_tls13 (TLS 1.2 only),
+pqcr-probe:latest,S0-neg-hang,negative,C0-neg-hang,"--entrypoint python3 -- -c ""import socket,time;s=socket.socket();s.bind(('',443));s.listen(9);time.sleep(900)""","expect inconclusive (TCP accepted, no TLS answer ever)",
+pqcr-probe:latest,S0-neg-exit,negative,C0-neg-exit,"--entrypoint sh -- -c ""exit 3""",expect exited,
+pqcr-probe:latest,S0-neg-client-cert,negative,C0-neg-client-cert,"--entrypoint sh -- -c ""openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 -subj /CN=target -keyout /tmp/k -out /tmp/c 2>/dev/null && openssl s_server -quiet -accept 443 -tls1_3 -Verify 1 -cert /tmp/c -key /tmp/k""","expect inconclusive (group selected, handshake never completes)",

@@ -59,3 +59,12 @@ def test_from_json_ignores_extra_corpus_fields():
     d = json.loads(r.to_json())
     d.update(corpus_notes="x", prediction={}, static={}, entrypoint=[], image_created=None)
     assert EndpointRecord.from_json(json.dumps(d)).image == "i"
+
+
+def test_all_core_probes_timed_out_is_timeout_not_no_tls(monkeypatch):
+    from harness import run_image as ri
+    from harness import docker_ops as d
+    monkeypatch.setattr(d, "exec_probe", lambda *a, **k: d.PROBE_TIMEOUT)
+    rec = ri._probe_tls("probe", "net", 443, 5, dict(image="i", digest=None, platform="p", condition="C0"),
+                        None, ("P1", "P2", "P3"))
+    assert rec.status == "timeout"
