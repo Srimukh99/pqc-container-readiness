@@ -34,4 +34,6 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | Classification v2 (completed handshakes only, timeouts inconclusive, support vs preference) applied to all C2 and holdout data | headline numbers unchanged: every counted group came from a completed handshake; no timeouts; no server supports the hybrid without preferring it; one 2019 Grafana image is inconclusive (was unclassified) | SUMMARY.json `image_class_v2`; `harness.record.classify_endpoint` |
 
+| Two independent readings (packet capture vs OpenSSL client log), all loop-3 TLS 1.3 probes | 796 agree, 0 disagree | `evidence/CROSS-CHECK.md`, `analysis/cross_check.py` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
