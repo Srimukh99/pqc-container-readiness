@@ -161,6 +161,31 @@ def exec_probe(probe_image: str, network: str, argv: list[str], timeout_s: int) 
     return r.stdout
 
 
+def parse_proc_net_tcp(text: str) -> dict[int, str]:
+    """Listening TCP ports from /proc/net/tcp and tcp6 (state 0A): port -> 'any' or 'loopback'."""
+    out: dict[int, str] = {}
+    for line in text.splitlines():
+        f = line.split()
+        if len(f) < 4 or f[3] != "0A" or ":" not in f[1]:
+            continue
+        addr, port = f[1].rsplit(":", 1)
+        loop = addr in ("0100007F", "00000000000000000000000001000000") or addr.endswith("0100007F")
+        p = int(port, 16)
+        if out.get(p) != "any":
+            out[p] = "loopback" if loop else "any"
+    return out
+
+
+def listening_ports(probe_image: str, cid: str, timeout_s: int = 30) -> dict[int, str]:
+    """Ports the target itself listens on, read from inside its network namespace (no tools needed in the target)."""
+    try:
+        r = subprocess.run(["docker", "run", "--rm", "--network", f"container:{cid}", probe_image,
+                            "cat", "/proc/net/tcp", "/proc/net/tcp6"], capture_output=True, text=True, timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        return {}
+    return parse_proc_net_tcp(r.stdout)
+
+
 def cleanup(cid: str | None, network: str, image: str, prune: bool) -> None:
     if cid:
         _docker("rm", "-f", cid, check=False)

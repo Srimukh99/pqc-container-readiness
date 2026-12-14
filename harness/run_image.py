@@ -76,6 +76,11 @@ def discovery_ports(exposed: list[int], starttls: str | None) -> list[int]:
     return sorted(set(exposed) | set(SWEEP_PORTS) | extra)
 
 
+def ports_to_probe(netns: dict[int, str], sweep: list[int]) -> list[int]:
+    """Every port the target listens on beyond loopback, plus the fixed sweep (a fallback when the read fails)."""
+    return sorted({p for p, scope in netns.items() if scope == "any"} | set(sweep))
+
+
 def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0",
               probe_image: str = DEFAULT_PROBE_IMAGE, start_timeout_s: int = 30, probe_timeout_s: int = 10,
               extra_run_args: list[str] | None = None, prune: bool = False,
@@ -95,17 +100,23 @@ def run_image(image: str, *, platform: str = "linux/arm64", condition: str = "C0
         d.create_network(network)
         cid = d.run_target(image, platform, network, extra_run_args or [], mount_root)
 
+        # Discovery v2 (M2): read the target's own listening sockets from its network namespace, and wait until the
+        # set of reachable open ports is unchanged for two reads, instead of stopping 2 s after the first listener.
         found: dict[int, str] = {}
+        netns: dict[int, str] = {}
         deadline = time.monotonic() + start_s
         while time.monotonic() < deadline:
             if not d.container_running(cid):
                 return [EndpointRecord(port=0, protocol="unknown", status=EXITED, notes=[d.exit_info(cid)], **base)]
-            found = parse_discovery(d.exec_probe(probe_image, network, discovery_command(ports), 30))
-            if found:
-                time.sleep(2)  # let slower services finish binding
-                found = parse_discovery(d.exec_probe(probe_image, network, discovery_command(ports), 30)) or found
+            netns = d.listening_ports(probe_image, cid)
+            now = parse_discovery(d.exec_probe(probe_image, network, discovery_command(ports_to_probe(netns, ports)), 30))
+            if now and set(now) == set(found):
                 break
-            time.sleep(2)
+            found = now or found
+            time.sleep(3)
+        loopback = sorted(p for p, sc in netns.items() if sc == "loopback")
+        if loopback:
+            base = {**base, "discovery_note": f"loopback-only listeners (not reachable, not probed): {loopback}"}
         if not found:
             status = EXITED if not d.container_running(cid) else NO_LISTENER
             return [EndpointRecord(port=0, protocol="unknown", status=status, notes=[d.exit_info(cid)], **base)]

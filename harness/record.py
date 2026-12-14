@@ -33,6 +33,7 @@ class EndpointRecord:
     started_at: str = ""
     harness_sha: str = ""
     notes: list[str] = field(default_factory=list)
+    discovery_note: str = ""    # discovery v2: e.g. listeners bound only to loopback
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), sort_keys=True)

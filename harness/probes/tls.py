@@ -68,6 +68,11 @@ class TlsObservation:
     server_hello_bytes: int | None = None    # the ServerHello message (carries the server key share)
     server_hello_ms: float | None = None     # ClientHello -> ServerHello, inside the lab (not a WAN latency)
 
+    @property
+    def completed(self) -> bool:
+        """The client finished the handshake (openssl s_client -brief prints CONNECTION ESTABLISHED)."""
+        return "CONNECTION ESTABLISHED" in (self.client_log or "")
+
 
 # Protocols openssl s_client -starttls supports, by default port; a corpus row can override (non-default ports).
 STARTTLS_PORTS = {5432: "postgres", 3306: "mysql", 25: "smtp", 587: "smtp", 143: "imap", 110: "pop3",
