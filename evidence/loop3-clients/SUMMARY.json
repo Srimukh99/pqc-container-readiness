@@ -1,0 +1,875 @@
+{
+ "clients": 43,
+ "ok": 43,
+ "offer_hybrid": 29,
+ "send_hybrid_share": 29,
+ "offer_cnsa": 0,
+ "rows": [
+  {
+   "image": "postgres:13",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:14",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:15",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:16",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:17",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:18",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:17-alpine",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "postgres:18-alpine",
+   "client": "psql (libpq)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "mysql:8.0",
+   "client": "mysql client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "P-256",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ]
+  },
+  {
+   "image": "mysql:8.4",
+   "client": "mysql client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "P-256",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ]
+  },
+  {
+   "image": "mysql:9",
+   "client": "mysql client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "mariadb:10.6",
+   "client": "mariadb client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "mariadb:10.11",
+   "client": "mariadb client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "mariadb:11.4",
+   "client": "mariadb client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "mariadb:11.8",
+   "client": "mariadb client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "mariadb:12",
+   "client": "mariadb client",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "redis:6.2",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "redis:7.2",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "redis:7.4",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "redis:8",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "redis:7.4-alpine",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "redis:8-alpine",
+   "client": "redis-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "valkey/valkey:7.2",
+   "client": "valkey-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "valkey/valkey:8.0",
+   "client": "valkey-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "valkey/valkey:8.1",
+   "client": "valkey-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "valkey/valkey:9",
+   "client": "valkey-cli",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "mongo:6.0",
+   "client": "mongosh",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "mongo:7.0",
+   "client": "mongosh",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "mongo:8.0",
+   "client": "mongosh",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "mongo:8.2",
+   "client": "mongosh",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "curlimages/curl:latest",
+   "client": "curl",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "python:3.11-slim",
+   "client": "Python ssl (psycopg, requests)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "python:3.12-slim",
+   "client": "Python ssl (psycopg, requests)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "python:3.13-slim",
+   "client": "Python ssl (psycopg, requests)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "python:3.14-slim",
+   "client": "Python ssl (psycopg, requests)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "node:20-slim",
+   "client": "Node tls (pg, mongodb, ioredis)",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "X448",
+    "P-521",
+    "P-384",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "node:22-slim",
+   "client": "Node tls (pg, mongodb, ioredis)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "node:24-slim",
+   "client": "Node tls (pg, mongodb, ioredis)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "X448",
+    "P-384",
+    "P-521",
+    "0x100",
+    "0x101"
+   ]
+  },
+  {
+   "image": "eclipse-temurin:21-jdk",
+   "client": "Java JSSE (JDBC drivers)",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "X25519",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521",
+    "X448",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "eclipse-temurin:25-jdk",
+   "client": "Java JSSE (JDBC drivers)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521",
+    "X448",
+    "0x100",
+    "0x101",
+    "0x102",
+    "0x103",
+    "0x104"
+   ]
+  },
+  {
+   "image": "golang:1.23",
+   "client": "Go crypto/tls (pgx, go-redis)",
+   "status": "ok",
+   "offers_hybrid": false,
+   "sends_hybrid_share": false,
+   "first_group": "0x6399",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "0x6399",
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ]
+  },
+  {
+   "image": "golang:1.24",
+   "client": "Go crypto/tls (pgx, go-redis)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ]
+  },
+  {
+   "image": "golang:1.25",
+   "client": "Go crypto/tls (pgx, go-redis)",
+   "status": "ok",
+   "offers_hybrid": true,
+   "sends_hybrid_share": true,
+   "first_group": "X25519MLKEM768",
+   "offers_mlkem1024_or_p384hybrid": false,
+   "tls13": true,
+   "groups": [
+    "X25519MLKEM768",
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ]
+  }
+ ]
+}

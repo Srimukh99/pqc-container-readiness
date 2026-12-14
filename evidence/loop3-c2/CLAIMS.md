@@ -28,4 +28,8 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | Waves 2-5 C0 (default settings), per image | 1,808 measured: exited 1,270; no TLS on open port 276; no listener 172; error 78; no TLS 1.3 3; TLS 1.3 up 9 (2 hybrid: Portainer CE/EE) | `evidence/loop3-w25/C0-SUMMARY.md`, `results/` |
 | Waves 2-5 C0 sealed predictions | 7/7 vs baseline 5/7; McNemar p = 0.5 (underpowered) | `evidence/loop3-w25/PREDICTION-SCORE.json` |
 
+| Clients offering X25519MLKEM768 (and a hybrid key share) | 29 of 43; CNSA 2.0 groups 0 of 43 | `evidence/loop3-clients/SUMMARY.json` |
+| psql (libpq) offers the hybrid while every PostgreSQL server refuses it | 8 of 8 psql; servers P-256 only (13-17) or X25519 (18) | `evidence/loop3-clients/SUMMARY.md` + holdout SCORE.md |
+| Default connections that end post-quantum (holdout products) | Valkey 7.2-9 and Redis on Alpine only | `evidence/loop3-clients/SUMMARY.md` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
