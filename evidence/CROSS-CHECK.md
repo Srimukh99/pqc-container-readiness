@@ -6,7 +6,7 @@ For every probe in every loop-3 result file (C0 waves 1-5, C2, holdout, controls
 |---|---|
 | Both readings agree | 796 |
 | Disagree | **0** |
-| No group either way (refused, no TLS, timeout) | 667 |
-| TLS 1.2 probe T12 (no key share in a TLS 1.2 ServerHello; out of scope) | 101 |
+| No group either way (refused, no TLS, timeout) | 663 |
+| TLS 1.2 probe T12 (no key share in a TLS 1.2 ServerHello; out of scope) | 105 |
 
 Every completed TLS 1.3 handshake in the dataset is confirmed by two independent readings.
