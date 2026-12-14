@@ -9,3 +9,5 @@
 **What it adds.** A powered test of whether inventories predict what servers negotiate, and a release-by-release view of when each product's default changed (operator value).
 
 **Scored.** By `analysis/score_predictions.py`, per endpoint and per image, against the always-classical baseline, with Cohen's kappa and McNemar's exact test. Pre-stated hypothesis: the predictor beats the baseline under C2, and its misses come from applications that use their own TLS runtime or their own group setting.
+
+**Frozen 2026-12-14.** All 65 tags resolved; 6 were dropped because their digest is already in a frozen C2 list (httpd:2.4, redis:8, caddy:2, eclipse-mosquitto:2, memcached:1.6, tomcat:11). Run list `c2-holdout.csv`: 59 images over 15 products. Hashes in `FREEZE.sha256`. Predictions are sealed in `evidence/loop3-holdout/` before any C2 run on these images.
