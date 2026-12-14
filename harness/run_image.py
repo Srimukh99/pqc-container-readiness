@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import subprocess
+import json
 import time
 import uuid
 from pathlib import Path
@@ -76,6 +77,25 @@ def discovery_ports(exposed: list[int], starttls: str | None) -> list[int]:
     return sorted(set(exposed) | set(SWEEP_PORTS) | extra)
 
 
+GO_PROBE_IMAGE = "pqcr-goprobe:test"   # synthetic/goprobe: Go crypto/tls client, independent of OpenSSL
+
+
+def second_client_mode(port: int, starttls: str | None) -> str | None:
+    """How the Go probe reaches TLS on this endpoint; None when it cannot (other STARTTLS protocols)."""
+    if starttls in (None, "none"):
+        return "none"
+    return starttls if starttls in ("postgres", "mysql") else None
+
+
+def parse_second_client(text: str) -> dict:
+    for line in reversed(text.strip().splitlines()):
+        try:
+            return json.loads(line)
+        except ValueError:
+            continue
+    return {"error": f"unparsed output: {text.strip()[:200]}"}
+
+
 def ports_to_probe(netns: dict[int, str], sweep: list[int]) -> list[int]:
     """Every port the target listens on beyond loopback, plus the fixed sweep (a fallback when the read fails)."""
     return sorted({p for p, scope in netns.items() if scope == "any"} | set(sweep))
@@ -141,6 +161,8 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
                profiles: tuple[str, ...] | None = None) -> EndpointRecord:
     obs, notes = {}, []
     for profile in (profiles or tuple(tls.PROFILES)):
+        if profile == "G1":
+            continue
         cmd = tls.probe_command(d.TARGET_ALIAS, port, profile, probe_s, tls.starttls_for(port, starttls))
         out = d.exec_probe(probe_image, network, cmd, probe_s)
         if out == d.PROBE_TIMEOUT:
@@ -148,6 +170,13 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
         obs[profile] = tls.parse_capture("" if out == d.PROBE_TIMEOUT else out, port)
         if not obs[profile].capture_ok:
             notes.append(f"{profile}: capture did not start")
+    second = None
+    if profiles and "G1" in profiles:   # opt-in second client: Go crypto/tls, P1-like offer, completed handshake
+        mode = second_client_mode(port, starttls)
+        second = ({"skipped": f"STARTTLS {starttls} not supported by the Go probe"} if mode is None else
+                  parse_second_client(d.exec_probe(GO_PROBE_IMAGE, network, [d.TARGET_ALIAS, str(port), mode], probe_s)))
+        obs.pop("G1", None)
+    base = {**base, "second_client": second} if second is not None else base
     core = {k: o for k, o in obs.items() if k in ("P1", "P2", "P3")}   # the headline profiles
     if any(not o.capture_ok for o in core.values()):
         return EndpointRecord(port=port, protocol="unknown", status=ERROR, tls=obs, notes=notes, **base)

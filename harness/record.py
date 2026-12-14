@@ -33,6 +33,7 @@ class EndpointRecord:
     started_at: str = ""
     harness_sha: str = ""
     notes: list[str] = field(default_factory=list)
+    second_client: dict | None = None   # opt-in G1: the Go crypto/tls client's view of the same endpoint
     discovery_note: str = ""    # discovery v2: e.g. listeners bound only to loopback
 
     def to_json(self) -> str:
