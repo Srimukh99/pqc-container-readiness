@@ -11,3 +11,5 @@
 | `rerun/c0-discovery-w25.csv` | 448 | the same for waves 2-5 |
 
 Not rerun: images that exited at start (discovery cannot change them) and C0 images already measured as TLS. The first-run results stay in the record; reruns are reported side by side, and every difference is listed.
+
+**Second TLS client (G1).** `g1-second-client.csv` (all 192 C2 and holdout servers) is run with profiles P1, P3 and G1 (Go 1.25 crypto/tls, no OpenSSL, offering X25519MLKEM768 then X25519, like P1) at commit 1a67289, so OpenSSL's and Go's answers come from the same server start. The Go probe matched OpenSSL on all six controls before this run (`results-goprobe-controls.jsonl`).
