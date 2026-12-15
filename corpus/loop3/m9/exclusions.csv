@@ -1,0 +1,33 @@
+family,reason
+percona,fork of measured MySQL and MongoDB servers
+keydb,fork of measured Redis
+redisearch,module packaging of measured Redis
+timescaledb,extension packaging of measured PostgreSQL
+openresty,distribution of measured nginx
+kongkic,Kong packaging; Kong measured
+kongee,Kong packaging; Kong measured
+kongmesh,Kong packaging; Kong measured
+istio,measured in M10 (Kubernetes)
+istioctl,CLI; not a server
+envoyproxy,Envoy measured in M10 as the Istio gateway and sidecar
+ingress,ingress-nginx measured in M10
+cert,cert-manager component; not a TLS server of its own
+postgrest,HTTP API in front of PostgreSQL; no TLS server of its own
+postfixadmin,web application; no TLS server of its own
+varnish,no TLS server of its own (needs a separate terminator)
+harbor,multi-component system; no single TLS server image
+gitlab,multi-component system; no single TLS server image
+lagotto,application; no TLS server of its own
+active,duplicate of activemq family
+temporalio,duplicate of temporal family
+otel,auto-instrumentation image; not a server
+pgvector14,extension packaging of measured PostgreSQL
+pgvector15,extension packaging of measured PostgreSQL
+pgvector16,extension packaging of measured PostgreSQL
+pgvector17,extension packaging of measured PostgreSQL
+aws,packaging of fluent-bit (fluent family)
+newrelic,output plugin packaging; not a server
+confluent,observer sidecar; not a server
+asksage,application; no TLS server of its own
+telegraf,collection agent; no TLS server by default role
+sdp,dnsmasq packaging; DNS without TLS
