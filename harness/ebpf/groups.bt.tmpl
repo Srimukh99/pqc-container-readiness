@@ -1,0 +1,30 @@
+// Loop 3 M8 server-side observer (frozen template; harness.ebpf_observe fills {LIBSSL} and {LIBCRYPTO}).
+// Uprobes are bound to the library's inode, so they fire only in processes that map this exact file:
+// the target container (run alone while observed). Records how the server configures key-exchange groups
+// and which OpenSSL config it loads. It reads no application data and no keys.
+config = { missing_probes = "warn" }
+
+BEGIN { printf("EV\tready\t0\t-\t-\n"); }
+
+// SSL_CTX_set1_groups_list / SSL_CTX_set1_curves_list (macros for SSL_CTX_ctrl cmd 92), and the per-connection form
+uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 92/ { printf("EV\tctx_groups_list\t%d\t%s\t%s\n", pid, comm, str(arg3)); }
+uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 92/ { printf("EV\tssl_groups_list\t%d\t%s\t%s\n", pid, comm, str(arg3)); }
+// SSL_CTX_set1_groups / set1_curves (cmd 91): an array of NIDs, count in arg2
+uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 91/ { printf("EV\tctx_groups_nids\t%d\t%s\t%d %r\n", pid, comm, arg2, buf(arg3, 32)); }
+uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 91/ { printf("EV\tssl_groups_nids\t%d\t%s\t%d %r\n", pid, comm, arg2, buf(arg3, 32)); }
+// SSL_CTX_set_tmp_ecdh (cmd 4): the legacy single-curve call (PostgreSQL <= 17 ssl_ecdh_curve)
+uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 4/  { printf("EV\tctx_tmp_ecdh\t%d\t%s\t-\n", pid, comm); }
+// Config-file directives applied through SSL_CONF (openssl.cnf ssl_conf sections, crypto-policies)
+uprobe:{LIBSSL}:SSL_CONF_cmd { printf("EV\tconf_cmd\t%d\t%s\t%s=%s\n", pid, comm, str(arg1), str(arg2)); }
+uprobe:{LIBSSL}:SSL_CTX_new  { printf("EV\tctx_new\t%d\t%s\t-\n", pid, comm); }
+// Which curve a legacy caller named, and which config file the library loaded
+uprobe:{LIBCRYPTO}:OBJ_sn2nid  { printf("EV\tsn2nid\t%d\t%s\t%s\n", pid, comm, str(arg0)); }
+uprobe:{LIBCRYPTO}:OBJ_txt2nid { printf("EV\ttxt2nid\t%d\t%s\t%s\n", pid, comm, str(arg0)); }
+uprobe:{LIBCRYPTO}:EC_KEY_new_by_curve_name { printf("EV\tec_key_curve\t%d\t%s\t%d\n", pid, comm, arg0); }
+uprobe:{LIBCRYPTO}:NCONF_load  { printf("EV\tconf_load\t%d\t%s\t%s\n", pid, comm, str(arg1)); }
+uprobe:{LIBCRYPTO}:CONF_modules_load_file_ex { printf("EV\tconf_modules\t%d\t%s\t%s\n", pid, comm, str(arg1)); }
+// One line per accepted handshake attempt, so events can be tied to the probes
+uprobe:{LIBSSL}:SSL_do_handshake { @hs[pid] = count(); }
+uprobe:{LIBSSL}:SSL_accept       { @hs[pid] = count(); }
+
+END { printf("EV\tend\t0\t-\t-\n"); }

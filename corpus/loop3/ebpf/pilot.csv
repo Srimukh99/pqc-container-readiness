@@ -1,0 +1,6 @@
+image,stratum,software,condition,run_args,notes,starttls
+pqcr-syn/nginx-trixie:test,S0-control,nginx,C0,,expect hybrid (OpenSSL 3.5 defaults),
+pqcr-syn/nginx-trixie-classical-override:test,S0-control,nginx,C0,,expect X25519 (app override X25519:prime256v1),
+pqcr-syn/nginx-trixie-p256only:test,S0-control,nginx,C0,,expect P-256 only (app override prime256v1),
+postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,HOLDOUT,postgres,C2-tls,"-v {CERTS}:/certs:ro -e POSTGRES_PASSWORD=pqcr-lab-only --entrypoint sh -- -c ""cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ $(id -u) != 0 ] || chown postgres /tmp/k; } && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/k""",loop 3 C2 holdout; convention=upstream,
+postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a,HOLDOUT,postgres,C2-tls,"-v {CERTS}:/certs:ro -e POSTGRES_PASSWORD=pqcr-lab-only --entrypoint sh -- -c ""cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ $(id -u) != 0 ] || chown postgres /tmp/k; } && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/k""",loop 3 C2 holdout; convention=upstream,

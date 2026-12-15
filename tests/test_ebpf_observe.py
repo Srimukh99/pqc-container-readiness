@@ -1,0 +1,42 @@
+from harness.ebpf_observe import mapped_libs, parse_events, render, summarize_events
+
+MAPS = """aaaab000-aaaac000 r-xp 00000000 00:2a 123 /usr/sbin/nginx
+ffff8000-ffff9000 r-xp 00000000 00:2a 456 /usr/lib/aarch64-linux-gnu/libssl.so.3
+ffff9000-ffffa000 r-xp 00000000 00:2a 789 /usr/lib/aarch64-linux-gnu/libcrypto.so.3
+ffffa000-ffffb000 r--p 00000000 00:2a 456 /usr/lib/aarch64-linux-gnu/libssl.so.3"""
+
+
+def test_mapped_libs():
+    assert mapped_libs(MAPS) == {"ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3",
+                                 "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3"}
+    assert mapped_libs("x r-xp 0 0 1 /bin/traefik") == {}
+
+
+def test_render_dynamic_and_static():
+    t = "uprobe:{LIBSSL}:a uprobe:{LIBCRYPTO}:b"
+    assert render(t, 42, mapped_libs(MAPS), "/usr/sbin/nginx") == \
+        "uprobe:/proc/42/root/usr/lib/aarch64-linux-gnu/libssl.so.3:a uprobe:/proc/42/root/usr/lib/aarch64-linux-gnu/libcrypto.so.3:b"
+    assert render(t, 7, {}, "/usr/bin/node") == "uprobe:/proc/7/root/usr/bin/node:a uprobe:/proc/7/root/usr/bin/node:b"
+
+
+def test_parse_and_summarize_app_list():
+    out = "Attaching 14 probes...\nEV\tready\t0\t-\t-\nEV\tctx_new\t9\tnginx\t-\nEV\tctx_groups_list\t9\tnginx\tprime256v1\n"
+    evs = parse_events(out)
+    s = summarize_events(evs)
+    assert s["ready"] and s["groups_set_by"] == "app" and s["group_lists"] == ["prime256v1"] and s["ctx_new"] == 1
+
+
+def test_parse_nids_and_legacy():
+    nids = "EV\tctx_groups_nids\t5\tmysqld\t2 \\x9f\\x01\\x00\\x00\\xcb\\x02\\x00\\x00\\x00\\x00\\x00\\x00\n"
+    assert parse_events(nids)[0]["value"] == "prime256v1:secp384r1"
+    legacy = "EV\tsn2nid\t3\tpostgres\tprime256v1\nEV\tec_key_curve\t3\tpostgres\t415\nEV\tctx_tmp_ecdh\t3\tpostgres\t-\n"
+    s = summarize_events(parse_events(legacy))
+    assert s["groups_set_by"] == "legacy_ecdh" and s["legacy_curves"] == ["prime256v1"]
+
+
+def test_config_and_default():
+    conf = "EV\tconf_load\t1\tnginx\t/etc/ssl/openssl.cnf\nEV\tconf_cmd\t1\tnginx\tGroups=X25519:secp256r1\n"
+    s = summarize_events(parse_events(conf))
+    assert s["groups_set_by"] == "config" and s["conf_groups"] == ["X25519:secp256r1"]
+    assert s["config_files"] == ["/etc/ssl/openssl.cnf"]
+    assert summarize_events(parse_events("EV\tready\t0\t-\t-\n"))["groups_set_by"] == "library_default"
