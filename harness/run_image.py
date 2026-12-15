@@ -174,7 +174,7 @@ def _probe_tls(probe_image, network, port, probe_s, base, starttls: str | None =
             notes.append(f"{profile}: capture did not start")
     second = None
     if profiles and "G1" in profiles:   # opt-in second client: Go crypto/tls, P1-like offer, completed handshake
-        mode = second_client_mode(port, starttls)
+        mode = second_client_mode(port, tls.starttls_for(port, starttls))   # the resolved protocol, as P1 used
         second = ({"skipped": f"STARTTLS {starttls} not supported by the Go probe"} if mode is None else
                   parse_second_client(d.exec_probe(GO_PROBE_IMAGE, network, [d.TARGET_ALIAS, str(port), mode], probe_s)))
         obs.pop("G1", None)
