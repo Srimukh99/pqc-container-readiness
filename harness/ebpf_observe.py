@@ -206,7 +206,6 @@ spec:
   - path: "{lib}"
     symbols: ["SSL_CONF_cmd"]
     args:
-    - {{index: 1, type: "string"}}
     - {{index: 2, type: "string"}}
 """
 
@@ -229,7 +228,7 @@ def summarize_tetragon(lines, cid: str) -> dict:
         args = [next(iter(a.values())) for a in e.get("args") or [] if a]
         sym = e.get("symbol")
         if sym == "SSL_CONF_cmd":
-            conf.append("=".join(str(a) for a in args))
+            conf.append(str(args[0]) if args else "")
         elif args and args[0] == 92 and len(args) > 1:
             lists.append(str(args[1]))
         elif args:
@@ -304,13 +303,6 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
             rec["status"] = "observer_not_ready"
             rec["observer_log"] = (_sh("docker", "logs", bt_name).stderr or "")[-1500:]
             return rec
-        if ecapture_image:
-            netid = d._docker("network", "inspect", "--format", "{{.Id}}", network).strip()[:12]
-            mod = (["tls", f"--libssl=/proc/{pid}/root{libs['ssl']}"] if "ssl" in libs
-                   else ["gotls", f"--elfpath=/proc/{pid}/root{exe}"])
-            _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
-                ecapture_image, *mod, "-m", "pcap", "-i", f"br-{netid}", f"--pcapfile=/raw/{tag}.pcapng")
-            time.sleep(5)
         if tetragon_image and "ssl" in libs:
             (raw_dir / f"{tag}-policy.yaml").write_text(tetragon_policy(f"pqcr-{tag}", f"/proc/{pid}/root{libs['ssl']}"))
             _sh("docker", "run", "-d", "--name", tg_name, "--pid=host", "--cgroupns=host", "--privileged",
@@ -333,6 +325,20 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         m = re.search(r"\[(\d+)\]", ns_link)
         target_ns = int(m.group(1)) if m else None
         rec["target_pidns"] = target_ns
+        if ecapture_image and found:
+            # Containers on one bridge talk at layer 2, past the bridge device's own hooks: capture on the target's
+            # host-side veth (its peer index is the target's eth0 iflink), found after the restart recreated it.
+            iflink = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "cat",
+                         f"/proc/{pid2}/root/sys/class/net/eth0/iflink").stdout.strip()
+            veth = _sh("docker", "run", "--rm", "--network", "host", OBSERVER_IMAGE, "sh", "-c",
+                       f"for i in /sys/class/net/*; do [ \"$(cat $i/ifindex)\" = \"{iflink}\" ] && basename $i; done"
+                       ).stdout.strip()
+            lib2 = libs.get("ssl")
+            mod = (["tls", f"--libssl=/proc/{pid2}/root{lib2}"] if lib2 else ["gotls", f"--elfpath=/proc/{pid2}/root{exe}"])
+            _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
+                ecapture_image, *mod, "-m", "pcap", "-i", veth or "eth0", f"--pcapfile=/raw/{tag}.pcapng")
+            rec["ecapture_iface"] = veth
+            _wait_log(ec_name, "probe started successfully", 30)
         base = dict(image=image, platform="linux/arm64", condition=cond, probe_image=probe_image,
                     started_at=rec["started_at"], harness_sha=rec["harness_sha"], digest=rec["digest"])
         wire = []

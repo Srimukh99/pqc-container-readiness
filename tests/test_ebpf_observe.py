@@ -66,18 +66,18 @@ def test_summarize_ig():
 
 def test_tetragon_policy_and_summary():
     pol = tetragon_policy("pqcr-x", "/proc/5/root/usr/lib/libssl.so.3")
-    assert pol.count('path: "/proc/5/root/usr/lib/libssl.so.3"') == 3 and 'values: ["92"]' in pol
+    assert pol.count('path: "/proc/5/root/usr/lib/libssl.so.3"') == 3 and pol.count('type: "string"') == 2 and 'values: ["92"]' in pol
     lines = [
         '{"process_exec":{}}',
         '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"DEFAULT"}]}}',
         '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"prime256v1"}]}}',
         '{"process_uprobe":{"process":{"docker":"zzz999"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"X25519"}]}}',
         '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":4}]}}',
-        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CONF_cmd","args":[{"string_arg":"Groups"},{"string_arg":"P-256"}]}}',
+        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CONF_cmd","args":[{"string_arg":"P-256"}]}}',
     ]
     s = summarize_tetragon(lines, "abc123def456789aaaa")
     assert s["group_lists_in_order"] == ["DEFAULT", "prime256v1"] and s["foreign_events_dropped"] == 1
-    assert s["other_group_calls"] == ["SSL_CTX_ctrl:cmd4"] and s["conf_directives"] == ["Groups=P-256"]
+    assert s["other_group_calls"] == ["SSL_CTX_ctrl:cmd4"] and s["conf_directives"] == ["P-256"]
 
 
 def test_parse_server_hellos():

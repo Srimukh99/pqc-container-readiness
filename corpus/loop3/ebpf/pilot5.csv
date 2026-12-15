@@ -1,0 +1,5 @@
+image,stratum,software,condition,run_args,notes,starttls
+pqcr-syn/nginx-trixie-p256only:test,S0-control,nginx,C0,,expect P-256 only (app override prime256v1),
+postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a,HOLDOUT,postgres,C2-tls,"-v {CERTS}:/certs:ro -e POSTGRES_PASSWORD=pqcr-lab-only --entrypoint sh -- -c ""cp /certs/s.key /tmp/k && chmod 600 /tmp/k && { [ $(id -u) != 0 ] || chown postgres /tmp/k; } && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/certs/s.crt -c ssl_key_file=/tmp/k""",loop 3 C2 holdout; convention=upstream,
+rabbitmq:latest@sha256:101603b0ffd8ab0ccd537394aeb96521c5f35bc1ac794114658c430cbcde3fc1,S1,rabbitmq,C2-tls,-v {CERTS}:/certs:ro --memory 1g -v {CERTS}/rabbitmq-tls.conf:/etc/rabbitmq/conf.d/90-tls.conf:ro,loop 3 C2-tls; convention=upstream,
+traefik:latest@sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267,S1,traefik,C2-tls,-v {CERTS}:/certs:ro -- --entrypoints.websecure.address=:8443 --providers.file.filename=/certs/traefik-tls.yaml --api.insecure=false,loop 3 C2-tls; convention=upstream,
