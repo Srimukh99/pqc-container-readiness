@@ -1,0 +1,91 @@
+# Minimal controllers written for this lab (no downloaded manifests). ClusterIP Services only.
+apiVersion: v1
+kind: Namespace
+metadata: {name: pqc-ingress}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ingress, namespace: pqc-ingress}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: pqc-ingress}
+rules:
+- apiGroups: [""]
+  resources: [services, endpoints, secrets, configmaps, pods, nodes, namespaces]
+  verbs: [get, list, watch]
+- apiGroups: [""]
+  resources: [configmaps, events]
+  verbs: [create, update, patch]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [get, list, watch]
+- apiGroups: [networking.k8s.io]
+  resources: [ingresses, ingressclasses]
+  verbs: [get, list, watch]
+- apiGroups: [networking.k8s.io]
+  resources: [ingresses/status]
+  verbs: [update, patch]
+- apiGroups: [coordination.k8s.io]
+  resources: [leases]
+  verbs: [get, list, watch, create, update, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: pqc-ingress}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: pqc-ingress}
+subjects: [{kind: ServiceAccount, name: ingress, namespace: pqc-ingress}]
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata: {name: nginx}
+spec: {controller: k8s.io/ingress-nginx}
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata: {name: traefik}
+spec: {controller: traefik.io/ingress-controller}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ingress-nginx, namespace: pqc-ingress}
+spec:
+  selector: {matchLabels: {app: ingress-nginx}}
+  template:
+    metadata: {labels: {app: ingress-nginx}}
+    spec:
+      serviceAccountName: ingress
+      containers:
+      - name: controller
+        image: INGRESS_NGINX_IMAGE
+        args: [/nginx-ingress-controller, --ingress-class=nginx, --controller-class=k8s.io/ingress-nginx, --election-id=pqc-ingress-nginx, --watch-ingress-without-class=false]
+        env:
+        - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        - {name: POD_NAMESPACE, valueFrom: {fieldRef: {fieldPath: metadata.namespace}}}
+        securityContext: {runAsUser: 101, allowPrivilegeEscalation: true, capabilities: {add: [NET_BIND_SERVICE], drop: [ALL]}}
+        ports: [{containerPort: 443}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ingress-nginx, namespace: pqc-ingress}
+spec: {type: ClusterIP, selector: {app: ingress-nginx}, ports: [{port: 443, targetPort: 443}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: traefik, namespace: pqc-ingress}
+spec:
+  selector: {matchLabels: {app: traefik}}
+  template:
+    metadata: {labels: {app: traefik}}
+    spec:
+      serviceAccountName: ingress
+      containers:
+      - name: traefik
+        image: TRAEFIK_IMAGE
+        args: [--providers.kubernetesingress, --providers.kubernetesingress.ingressclass=traefik, --entrypoints.websecure.address=:8443, --entrypoints.websecure.http.tls=true]
+        ports: [{containerPort: 8443}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: traefik, namespace: pqc-ingress}
+spec: {type: ClusterIP, selector: {app: traefik}, ports: [{port: 443, targetPort: 8443}]}

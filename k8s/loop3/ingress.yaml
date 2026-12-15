@@ -1,0 +1,27 @@
+# Two ingress controllers, each terminating TLS for the same backends. ClusterIP only.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: via-nginx-http, namespace: pqc-k8s}
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [nginx-http.lab], secretName: lab-tls}]
+  rules: [{host: nginx-http.lab, http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: backend-http, port: {number: 80}}}}]}}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: via-nginx-p256
+  namespace: pqc-k8s
+  annotations: {nginx.ingress.kubernetes.io/backend-protocol: HTTPS}
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [nginx-p256.lab], secretName: lab-tls}]
+  rules: [{host: nginx-p256.lab, http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: backend-p256, port: {number: 443}}}}]}}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: via-traefik-http, namespace: pqc-k8s}
+spec:
+  ingressClassName: traefik
+  tls: [{hosts: [traefik-http.lab], secretName: lab-tls}]
+  rules: [{host: traefik-http.lab, http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: backend-http, port: {number: 80}}}}]}}]
