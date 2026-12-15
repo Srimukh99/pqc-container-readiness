@@ -305,7 +305,7 @@ def m9_db(family, ref):
         # https://docs.arango.ai/arangodb/stable/components/arangodb-server/options/
         flags = "--server.endpoint ssl://0.0.0.0:8529 --ssl.keyfile /certs/s.pem"
         if "bitnami" in ref:
-            return f"{C} -e ARANGODB_ROOT_PASSWORD={PW} -e ARANGODB_EXTRA_FLAGS='{flags}'"
+            return f"{C} --entrypoint arangod -- --database.directory /tmp/m9 --server.authentication false {flags}"
         return f"{C} -e ARANGO_ROOT_PASSWORD={PW} -- arangod {flags}"
     if family == "rethinkdb":
         # https://rethinkdb.com/docs/config-file/ (admin HTTPS, 8080)
@@ -313,7 +313,7 @@ def m9_db(family, ref):
                 "--http-tls-cert /certs/s.crt")
     if family == "scylladb":
         # https://docs.scylladb.com/manual/stable/operating-scylla/security/client-node-encryption.html
-        return (f"{C} --entrypoint scylla -- --options-file /certs/m9-scylla.yaml "
+        return (f"{C} --memory 1536m --entrypoint scylla -- --options-file /certs/m9-scylla.yaml "
                 "--developer-mode 1 --overprovisioned --smp 1 --memory 750M")
     if family == "couchbase":
         # https://docs.couchbase.com/server/current/manage/manage-security/manage-console-access.html
@@ -345,7 +345,7 @@ def m9_db(family, ref):
     if family == "temporal":
         # https://github.com/temporalio/temporal/blob/main/config/development-sqlite.yaml
         # https://github.com/temporalio/temporal/blob/main/docker/config_template.yaml
-        return f"{C} --entrypoint temporal-server -- --config /certs --env m9-temporal start"
+        return f"{C} --entrypoint temporal-server -- --root / --config certs --env m9-temporal start"
     return None
 
 
@@ -365,7 +365,7 @@ def m9_services(family, ref):
     if family == "apisix":
         # https://apisix.apache.org/docs/apisix/deployment-modes/#standalone
         # https://apisix.apache.org/docs/apisix/FAQ/ (fallback_sni)
-        return f"{C} --entrypoint sh -- /certs/m9-apisix.sh"
+        return C + (" --user 0" if "bitnami" in ref else "") + " --entrypoint sh -- /certs/m9-apisix.sh"
     if family == "fluent":
         # https://docs.fluentbit.io/manual/administration/transport-security
         binary = "fluent-bit" if "bitnamilegacy/" in ref else "/fluent-bit/bin/fluent-bit"
@@ -421,7 +421,7 @@ def m9_java(family, ref):
                      '-c /certs/m9-kafka.properties && exec bin/kafka-server-start.sh /certs/m9-kafka.properties')
     if family == "pulsar":
         # https://pulsar.apache.org/docs/next/security-tls-transport/
-        return shell("cd /pulsar && printf '\\nwebServicePortTls=8443\\ntlsCertificateFilePath=/certs/s.crt"
+        return "--memory 2g -e 'PULSAR_MEM=-Xms256m -Xmx768m -XX:MaxDirectMemorySize=512m' " + shell("cd /pulsar && printf '\\nwebServicePortTls=8443\\ntlsCertificateFilePath=/certs/s.crt"
                      "\\ntlsKeyFilePath=/certs/s.key\\ntlsTrustCertsFilePath=/certs/s.crt\\n' "
                      ">> conf/standalone.conf && exec bin/pulsar standalone")
     if family == "activemq":
@@ -443,12 +443,12 @@ def m9_java(family, ref):
         # https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/
         # https://github.com/bitnami/containers/blob/main/bitnami/opensearch/README.md
         if "bitnami" in ref:
-            return (f"{C} -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
+            return (f"{C} --memory 2g -e OPENSEARCH_SECURITY_NODES_DN=CN=target -e OPENSEARCH_SECURITY_ADMIN_DN=CN=admin -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
                     f"-e OPENSEARCH_PASSWORD={PW}Z9! -e OPENSEARCH_KEYSTORE_LOCATION=/certs/s.p12 "
                     "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/s.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
                     "-e OPENSEARCH_TRUSTSTORE_PASSWORD=changeit")
         # Vendor demo security plugin generates its own lab TLS configuration.
-        return f"-e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9!"
+        return f"--memory 2g -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' -e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9!"
     if family == "emqx":
         # https://docs.emqx.com/en/emqx/latest/network/emqx-mqtt-tls.html
         return (f"{C} -e EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CERTFILE=/certs/s.crt "
