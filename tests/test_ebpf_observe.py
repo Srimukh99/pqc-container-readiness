@@ -1,4 +1,4 @@
-from harness.ebpf_observe import mapped_libs, summarize_ig, only_target, parse_events, render, summarize_events
+from harness.ebpf_observe import parse_server_hellos, summarize_tetragon, tetragon_policy, mapped_libs, summarize_ig, only_target, parse_events, render, summarize_events
 
 MAPS = """aaaab000-aaaac000 r-xp 00000000 00:2a 123 /usr/sbin/nginx
 ffff8000-ffff9000 r-xp 00000000 00:2a 456 /usr/lib/aarch64-linux-gnu/libssl.so.3
@@ -62,3 +62,25 @@ def test_summarize_ig():
     s = summarize_ig(out)
     assert s["events"] == 2 and s["operations"] == {"SSL_do_handshake": 1, "SSL_write": 1}
     assert s["libraries"] == {"libssl.so.3": 2} and s["comms"] == ["nginx"] and "zz" not in str(s)
+
+
+def test_tetragon_policy_and_summary():
+    pol = tetragon_policy("pqcr-x", "/proc/5/root/usr/lib/libssl.so.3")
+    assert pol.count('path: "/proc/5/root/usr/lib/libssl.so.3"') == 3 and 'values: ["92"]' in pol
+    lines = [
+        '{"process_exec":{}}',
+        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"DEFAULT"}]}}',
+        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"prime256v1"}]}}',
+        '{"process_uprobe":{"process":{"docker":"zzz999"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":92},{"string_arg":"X25519"}]}}',
+        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CTX_ctrl","args":[{"int_arg":4}]}}',
+        '{"process_uprobe":{"process":{"docker":"abc123def456789"},"symbol":"SSL_CONF_cmd","args":[{"string_arg":"Groups"},{"string_arg":"P-256"}]}}',
+    ]
+    s = summarize_tetragon(lines, "abc123def456789aaaa")
+    assert s["group_lists_in_order"] == ["DEFAULT", "prime256v1"] and s["foreign_events_dropped"] == 1
+    assert s["other_group_calls"] == ["SSL_CTX_ctrl:cmd4"] and s["conf_directives"] == ["Groups=P-256"]
+
+
+def test_parse_server_hellos():
+    t = "443\t4588\t\n443\t\t0x0017\n\n5432\t29\t\n"
+    assert parse_server_hellos(t) == [{"port": 443, "group": 4588, "hrr": False},
+                                      {"port": 443, "group": 23, "hrr": True}, {"port": 5432, "group": 29, "hrr": False}]

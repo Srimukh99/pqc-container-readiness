@@ -7,6 +7,8 @@ frozen probes (P1, P3, P6) and record what each observer saw next to the wire re
 
 Observers (privileged, --pid=host, in the Docker VM; the target itself keeps every lab restriction):
   bpftrace  -- harness/ebpf/groups.bt.tmpl: group-configuration calls, SSL_CONF directives, config files loaded
+  tetragon  -- optional (--tetragon-image): Cilium Tetragon with a generated TracingPolicy on the same library
+               file (SSL_CTX_ctrl group calls, SSL_CONF_cmd), an independent eBPF implementation of observer 1
   ig        -- optional (--ig-image): Inspektor Gadget's trace_ssl gadget, filtered to the target container; only
                operation and library counts are kept (never buffers)
   ecapture  -- optional (--ecapture-image): pcapng on the network's bridge plus TLS secrets from the library's
@@ -129,6 +131,19 @@ def summarize_events(evs: list[dict]) -> dict:
     }
 
 
+def parse_server_hellos(text: str) -> list[dict]:
+    """tshark fields (srcport, key_share group, HRR selected group) of ServerHello frames -> [{port, group, hrr}]."""
+    out = []
+    for line in text.splitlines():
+        f = (line.split("\t") + ["", "", ""])[:3]
+        if not f[0].strip():
+            continue
+        grp, hrr = f[1].split(",")[0].strip(), f[2].strip()
+        val = grp or hrr
+        out.append({"port": int(f[0].split(",")[0]), "group": int(val, 0) if val else None, "hrr": bool(hrr and not grp)})
+    return out
+
+
 def _sh(*args: str, timeout: int = 120, check: bool = False) -> subprocess.CompletedProcess:
     return subprocess.run(list(args), capture_output=True, text=True, timeout=timeout, check=check)
 
@@ -165,6 +180,64 @@ def _sha256(p: Path) -> str | None:
 IG_GADGET = "trace_ssl:v0.59.1"
 
 
+def tetragon_policy(name: str, lib: str) -> str:
+    """TracingPolicy: group-list calls (cmd 92, string arg), NID-array/legacy calls (cmd 91/4, no string), and
+    SSL_CONF directives, all on the target's own libssl file (path through /proc/PID/root, like bpftrace)."""
+    return f"""apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata: {{name: "{name}"}}
+spec:
+  uprobes:
+  - path: "{lib}"
+    symbols: ["SSL_CTX_ctrl", "SSL_ctrl"]
+    args:
+    - {{index: 1, type: "int"}}
+    - {{index: 3, type: "string"}}
+    selectors:
+    - matchArgs:
+      - {{index: 1, operator: "Equal", values: ["92"]}}
+  - path: "{lib}"
+    symbols: ["SSL_CTX_ctrl"]
+    args:
+    - {{index: 1, type: "int"}}
+    selectors:
+    - matchArgs:
+      - {{index: 1, operator: "Equal", values: ["4", "91"]}}
+  - path: "{lib}"
+    symbols: ["SSL_CONF_cmd"]
+    args:
+    - {{index: 1, type: "string"}}
+    - {{index: 2, type: "string"}}
+"""
+
+
+def summarize_tetragon(lines, cid: str) -> dict:
+    """Tetragon JSON export -> the target container's uprobe events: group lists (cmd 92) in order, legacy/NID calls,
+    SSL_CONF directives. Events of other containers (shared base-layer libraries) are dropped and counted."""
+    lists, other, conf, foreign = [], [], [], 0
+    for line in lines:
+        if "process_uprobe" not in line:
+            continue
+        try:
+            e = json.loads(line)["process_uprobe"]
+        except (ValueError, KeyError):
+            continue
+        docker = (e.get("process") or {}).get("docker") or ""
+        if docker and not cid.startswith(docker[:12]):
+            foreign += 1
+            continue
+        args = [next(iter(a.values())) for a in e.get("args") or [] if a]
+        sym = e.get("symbol")
+        if sym == "SSL_CONF_cmd":
+            conf.append("=".join(str(a) for a in args))
+        elif args and args[0] == 92 and len(args) > 1:
+            lists.append(str(args[1]))
+        elif args:
+            other.append(f"{sym}:cmd{args[0]}")
+    return {"group_lists_in_order": lists, "other_group_calls": other, "conf_directives": sorted(set(conf)),
+            "foreign_events_dropped": foreign}
+
+
 def summarize_ig(text: str) -> dict:
     """trace_ssl JSON lines -> counts by operation and by library/binary, plus the processes seen. Buffers dropped."""
     ops, libs, comms, n = {}, {}, set(), 0
@@ -194,11 +267,13 @@ def summarize_ig(text: str) -> dict:
 
 
 def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT_PROBE_IMAGE,
-            ecapture_image: str | None = None, ig_image: str | None = None, start_s: int = 60) -> dict:
+            ecapture_image: str | None = None, ig_image: str | None = None, tetragon_image: str | None = None,
+            start_s: int = 60) -> dict:
     image, cond = row["image"], row.get("condition", "C0")
     run_args = expand_run_args(row.get("run_args", ""), certs)
     tag = uuid.uuid4().hex[:8]
     network, bt_name, ec_name, ig_name = f"pqcr-{tag}", f"pqcr-bt-{tag}", f"pqcr-ec-{tag}", f"pqcr-ig-{tag}"
+    tg_name = f"pqcr-tg-{tag}"
     rec: dict = {"image": image, "condition": cond, "software": row.get("software"),
                  "started_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                  "harness_sha": _harness_sha(), "observer_image": f"{OBSERVER_IMAGE}@{d.image_identity(OBSERVER_IMAGE)[1]}",
@@ -236,6 +311,14 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
             _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
                 ecapture_image, *mod, "-m", "pcap", "-i", f"br-{netid}", f"--pcapfile=/raw/{tag}.pcapng")
             time.sleep(5)
+        if tetragon_image and "ssl" in libs:
+            (raw_dir / f"{tag}-policy.yaml").write_text(tetragon_policy(f"pqcr-{tag}", f"/proc/{pid}/root{libs['ssl']}"))
+            _sh("docker", "run", "-d", "--name", tg_name, "--pid=host", "--cgroupns=host", "--privileged",
+                "-v", "/sys/kernel/btf/vmlinux:/var/lib/tetragon/btf", "-v", f"{raw_dir}:/pol", tetragon_image,
+                "/usr/bin/tetragon", "--tracing-policy", f"/pol/{tag}-policy.yaml",
+                "--export-filename", f"/pol/{tag}-tetragon.json")
+            if not _wait_log(tg_name, "Added TracingPolicy with success", 90):
+                rec["tetragon_error"] = (_sh("docker", "logs", tg_name).stdout + _sh("docker", "logs", tg_name).stderr)[-600:]
         if ig_image:
             cname = d._docker("inspect", "--format", "{{.Name}}", cid).strip().lstrip("/")
             _sh("docker", "run", "-d", "--name", ig_name, "--privileged", "--pid=host", "-v", "/:/host",
@@ -271,8 +354,19 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         if ecapture_image:
             _sh("docker", "stop", "-t", "5", ec_name)
             pc = raw_dir / f"{tag}.pcapng"
+            sh = _sh("docker", "run", "--rm", "-v", f"{raw_dir}:/raw", "--entrypoint", "tshark", probe_image,
+                     "-r", f"/raw/{pc.name}", "-Y", "tls.handshake.type == 2", "-T", "fields", "-e", "tcp.srcport",
+                     "-e", "tls.handshake.extensions_key_share_group",
+                     "-e", "tls.handshake.extensions_key_share_selected_group") if pc.exists() else None
             rec["ecapture"] = {"module": "tls" if "ssl" in libs else "gotls", "pcapng": pc.name,
-                               "pcapng_sha256": _sha256(pc), "log_tail": _sh("docker", "logs", ec_name).stdout[-800:]}
+                               "pcapng_sha256": _sha256(pc), "server_hello_groups": parse_server_hellos(sh.stdout if sh else ""),
+                               "log_tail": _sh("docker", "logs", ec_name).stdout[-800:]}
+        if tetragon_image and "ssl" in libs:
+            time.sleep(3)
+            _sh("docker", "stop", "-t", "5", tg_name)
+            tj = raw_dir / f"{tag}-tetragon.json"
+            rec["tetragon"] = {"image": tetragon_image, "export_sha256": _sha256(tj),
+                               **summarize_tetragon(tj.read_text().splitlines() if tj.exists() else [], cid)}
         if ig_image:
             _sh("docker", "stop", "-t", "5", ig_name)
             igl = _sh("docker", "logs", ig_name)
@@ -284,7 +378,7 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         rec["error"] = str(e)[:800]
         return rec
     finally:
-        for n in (bt_name, ec_name, ig_name):
+        for n in (bt_name, ec_name, ig_name, tg_name):
             _sh("docker", "rm", "-f", n)
         d.cleanup(cid, network, image, prune=False)
 
@@ -298,6 +392,7 @@ def main() -> None:
     ap.add_argument("--probe-image", default=DEFAULT_PROBE_IMAGE)
     ap.add_argument("--ecapture-image")
     ap.add_argument("--ig-image")
+    ap.add_argument("--tetragon-image")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     raw = Path(a.raw_dir).resolve()
@@ -313,7 +408,7 @@ def main() -> None:
         if (row["image"], row.get("condition", "C0")) in done:
             continue
         rec = observe(row, certs, raw, probe_image=a.probe_image, ecapture_image=a.ecapture_image,
-                      ig_image=a.ig_image)
+                      ig_image=a.ig_image, tetragon_image=a.tetragon_image)
         with open(a.out, "a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"{rec['image']} {rec.get('status')} {rec.get('observed', {}).get('groups_set_by')} "
