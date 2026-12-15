@@ -4,20 +4,31 @@ Does the server software in widely used container images actually negotiate hybr
 
 This repository holds the measurement harness, the corpus rules, every raw result and the analysis code behind the paper *Post-quantum key exchange in container images: what CBOMs miss, and what their inventories already know* by Srimukh Yerneni (independent researcher, Austin, Texas). An arXiv preprint (cs.CR) is planned for late January 2027.
 
-## Status (13 December 2026)
+## Status (15 December 2026)
 
 | Study | What it covers | State |
 |---|---|---|
 | Loop 1 | 122 popular Docker Hub images and controls; live TLS 1.3 and SSH handshakes; CBOMs from three tools scored against them | Done: `evidence/loop1/`, `evidence/corpus-*` |
 | Loop 2 | Pre-registered blind test: 23 images chosen by rule from Docker Hub's top 100, with predictions pushed before the first handshake (`f30bd89`) | Done: `evidence/loop2/` |
-| Loop 3 | Federal and enterprise scale: DoD Iron Bank, Docker official and verified, Bitnami, Chainguard and CNCF images, drawn as a seeded random sample | **Running** on branch `loop3-phase1` |
+| Loop 3 | 2,613 images from Iron Bank, Docker official and verified, Bitnami, Chainguard and CNCF at default settings; 179 with TLS switched on; second client, server-side eBPF, crypto-policy files, causal tests, Kubernetes | Done, except the product-disjoint blind holdout (M9): `corpus/loop3/m9/` |
 
-## Findings so far (loops 1 and 2)
+**Every number in the paper, this README and the docs is in one file: [`evidence/loop3-c2/CLAIMS.md`](evidence/loop3-c2/CLAIMS.md).** Each row gives the number, its type (blind, causal, validation, descriptive or post-hoc) and the script and committed files that produce it. Superseded numbers are kept there with their replacements. `python -m analysis.check_numbers DRAFT.md evidence/loop3-c2/CLAIMS.md ...` lists any number in a draft that has no source; the current draft (`evidence/MANUSCRIPT-DRAFT-v0.md`) has none.
 
-- **CBOMs are silent on key exchange.** The CBOM tools made no key-exchange claims for any of the 36 TLS and 8 SSH images measured. An inventory lists libraries and certificates, but not the groups a server will offer.
-- **Shipping OpenSSL 3.5 is not enough.** Several widely used servers set their own group lists, which leave out the hybrid and sometimes X25519 too: PostgreSQL 18, MySQL 9.7, InfluxDB 2, ArangoDB and RethinkDB. Java servers depend on whether the JDK has the 25.0.5 backport, and on RHEL-family images the distribution's crypto policy decides.
-- **Four layers decide the outcome:** library default, distribution policy, server configuration and application override. Each non-hybrid result is traced to one of them and confirmed in source code.
-- **Blind test:** predictions made from library versions alone missed application overrides, while a survey of each application's own source predicted them.
+## Findings
+
+From loops 1 and 2:
+- **CBOMs are silent on key exchange.** The released CBOM tools made no key-exchange claims for any image measured. An inventory lists libraries and certificates, but not the groups a server will offer.
+- **Four layers decide the outcome:** library default, distribution policy, server configuration and application override.
+
+From loop 3 (numbers and sources in the ledger):
+- **Blind:** a predictor built from the four layers, sealed before measurement, scored 50 of 59 on a held-out set, against 33 of 59 for always guessing classical (McNemar exact p = 0.006). Server-side eBPF matched the sealed mechanism prediction for 43 of 47 observed images.
+- **Causal:** changing one setting and reverting it flips the negotiated group as predicted: PostgreSQL 18 (ssl_groups), nginx (ssl_ecdh_curve) and the Istio 1.31 ingress gateway (meshConfig.tlsDefaults.ecdhCurves). The Istio sidecar stays on X25519.
+- **Distribution policy:** Iron Bank images accept only P-256 more often than Docker Hub images (21 of 59 against 11 of 90); 20 of the 21 run under a FIPS crypto policy whose Groups line lists only NIST curves.
+- **Where TLS ends matters:** ingress-nginx and Traefik serve the hybrid even in front of a P-256-only application; Istio serves X25519.
+- **A CBOM can carry the answer:** adding configuration and application layers to the library inventory lifts correct key-exchange claims to 149 of 162 (post-hoc rules, so this is not evidence of predictive power; M9 tests it blind).
+- **Measurement checks:** a second TLS client (Go) agreed on all 129 endpoints both completed; Tetragon agreed with bpftrace 42 of 42; eCapture packet captures agreed with the probes 40 of 40.
+
+**Next:** M9, a blind test of the frozen predictor on 89 images from 33 product families not used to build it (`docs/loop3-m9-disjoint-holdout.md`).
 
 ## Loop 3: what is being measured
 
@@ -84,7 +95,7 @@ On macOS or Linux, with Docker and Python 3.12 or later:
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install pytest
-pytest tests/unit                          # about 200 unit tests, no Docker needed
+pytest tests/unit                          # 277 tests, no Docker needed
 bash synthetic/build.sh                    # build the probe image and smoke-test images
 python -m harness.run_image nginx:1.27 --out results/run.jsonl
 ```

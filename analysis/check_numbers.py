@@ -15,7 +15,7 @@ import sys
 SKIP_LINE = re.compile(r"^\s*(\d+\.\s+.*(arxiv|doi|github\.com|eprint|https?://)|!\[)", re.I)
 TOKEN = re.compile(r"(?<![\w.:/-])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*(?:of|/)\s*(\d{1,3}(?:,\d{3})+|\d+))?(%)?(?![\w.:/-]*[a-f]{3})")
 VERSIONISH = re.compile(r"(v\d|\d+\.\d+\.\d+|release \d+|OpenSSL \d|Go \d|PostgreSQL \d|MySQL \d|Istio \d|nginx \d|"
-                        r"Traefik|RHEL \d|Java \d|ID \d|\[\d+\]|TLS ?1\.\d|20\d\d|0x[0-9a-f]+)", re.I)
+                        r"Traefik|Python \d|RHEL \d|Java \d|ID \d|\[\d+\]|TLS ?1\.\d|20\d\d|0x[0-9a-f]+)", re.I)
 
 
 def norm(x: str) -> str:

@@ -84,6 +84,10 @@ Rows that start with "..." continue the row above them. Superseded numbers are k
 |---|---|---|
 | Loop 3 universe (public catalogues fetched 12 December 2026) | 2,760 products; 2,353 applications after the pre-registered exclusions | `corpus/loop3/candidates.csv` (2,760 rows; 2,353 with decision `include`), `corpus/loop3/RULES.md` |
 | Images measured at C0 | 2,613 = wave 1 805 + waves 2-5 1,808 | `corpus/loop3/c4-wave1.csv`, `corpus/loop3/c4-wave2-5.csv` |
+| M9 product-disjoint holdout (design; not yet measured) | 33 eligible families; 89 images pinned by digest; 7 unavailable | `corpus/loop3/m9/eligible.csv`, `images.csv`, `unavailable.csv`; `analysis/m9_eligible.py` |
+| Wave 1 sealed predictions, batch 1 (commit 29fe739) | 504 images (995 prediction rows) | `evidence/loop3-wave1/predictions-batch1.jsonl` |
+| Loop 2 blind test | 23 images chosen by rule from Docker Hub's top 100; predictions pushed in f30bd89 | `evidence/loop2/corpus.jsonl`, `corpus/c3.csv` |
+| Test suite | 277 tests pass (`pytest tests`) | run 15 December 2026 |
 | Iron Bank images on a FIPS-family crypto policy | 44 = FIPS 39 + FIPS:STIG 5 | row "Iron Bank crypto policy" |
 
 ## External figures (from cited sources, opened 14-15 December 2026)
