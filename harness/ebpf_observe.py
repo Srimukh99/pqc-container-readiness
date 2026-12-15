@@ -60,14 +60,16 @@ def _unescape_buf(s: str) -> bytes:
 
 
 def parse_events(text: str) -> list[dict]:
-    """bpftrace output lines 'EV\\tkind\\tpid\\tcomm\\tvalue' -> dicts; NID arrays decoded to names."""
+    """bpftrace output lines 'EV\\tkind[@origin]\\tpid\\tcomm\\tvalue' -> dicts; NID arrays decoded to names.
+    origin: 'conf' (inside SSL_CONF_cmd), 'lib' (inside SSL_CTX_new: the library's own default), '' (the app)."""
     evs = []
     for line in text.splitlines():
         parts = line.rstrip("\n").split("\t")
         if len(parts) < 5 or parts[0] != "EV":
             continue
-        kind, pid, comm, val = parts[1], parts[2], parts[3], "\t".join(parts[4:])
-        ev = {"kind": kind, "pid": int(pid) if pid.isdigit() else pid, "comm": comm, "value": val}
+        kind, _, origin = parts[1].partition("@")
+        pid, comm, val = parts[2], parts[3], "\t".join(parts[4:])
+        ev = {"kind": kind, "origin": origin, "pid": int(pid) if pid.isdigit() else pid, "comm": comm, "value": val}
         if kind.endswith("_groups_nids"):
             n_str, _, raw = val.partition(" ")
             raw_bytes = _unescape_buf(raw)
@@ -81,29 +83,33 @@ def parse_events(text: str) -> list[dict]:
     return evs
 
 
-CURVE_NAMES = {"prime256v1", "P-256", "secp256r1", "secp384r1", "P-384", "secp521r1", "P-521", "X25519", "X448"}
+GROUP_KINDS = ("ctx_groups_list", "ssl_groups_list", "ctx_groups_nids", "ssl_groups_nids")
 
 
 def summarize_events(evs: list[dict]) -> dict:
-    """What the server told the library: explicit group lists, legacy single-curve calls, SSL_CONF directives,
-    config files. 'groups_set_by' names who chose the groups: app (explicit call), config (SSL_CONF Groups/Curves),
-    legacy_ecdh (set_tmp_ecdh with a named curve), or library_default (none of these observed)."""
-    lists = [e["value"] for e in evs if e["kind"] in ("ctx_groups_list", "ssl_groups_list", "ctx_groups_nids",
-                                                       "ssl_groups_nids")]
+    """Who chose the key-exchange groups. groups_set_by: 'app' (the server called set1_groups/curves itself),
+    'legacy_ecdh' (set_tmp_ecdh with one curve), 'config' (an SSL_CONF Groups/Curves directive, e.g. openssl.cnf),
+    or 'library_default' (only the library's own default was installed)."""
+    app = [e["value"] for e in evs if e["kind"] in GROUP_KINDS and not e["origin"]]
+    lib = [e["value"] for e in evs if e["kind"] in GROUP_KINDS and e["origin"] == "lib"]
     conf = [e["value"] for e in evs if e["kind"] == "conf_cmd"]
     conf_groups = [c.split("=", 1)[1] for c in conf if c.split("=", 1)[0].lstrip("-").lower() in ("groups", "curves")]
-    legacy = any(e["kind"] == "ctx_tmp_ecdh" for e in evs)
-    legacy_curves = sorted({e["value"] for e in evs if e["kind"] in ("sn2nid", "ec_key_curve")
-                            and e["value"] in CURVE_NAMES})
-    by = ("app" if lists and not conf_groups else "config" if conf_groups else
-          "legacy_ecdh" if legacy else "library_default")
+    conf_groups += [e["value"] for e in evs if e["kind"] in GROUP_KINDS and e["origin"] == "conf"]
+    legacy_curves, last_curve = set(), {}
+    for e in evs:
+        if e["kind"] == "ec_key_curve":
+            last_curve[e["pid"]] = e["value"]
+        elif e["kind"] == "ctx_tmp_ecdh":
+            legacy_curves.add(last_curve.get(e["pid"], "unknown"))
+    by = ("app" if app else "legacy_ecdh" if legacy_curves else "config" if conf_groups else
+          "library_default" if lib or any(e["kind"] == "ctx_new" for e in evs) else "unobserved")
     return {
         "groups_set_by": by,
-        "group_lists": sorted(set(lists)),
+        "app_group_lists": sorted(set(app)),
+        "legacy_curves": sorted(legacy_curves),
         "conf_groups": sorted(set(conf_groups)),
+        "library_default_lists": sorted(set(lib)),
         "conf_directives": sorted(set(conf)),
-        "legacy_tmp_ecdh": legacy,
-        "legacy_curves": legacy_curves,
         "config_files": sorted({e["value"] for e in evs if e["kind"] in ("conf_load", "conf_modules")}),
         "ctx_new": sum(1 for e in evs if e["kind"] == "ctx_new"),
         "ready": any(e["kind"] == "ready" for e in evs),
@@ -248,7 +254,7 @@ def main() -> None:
         with open(a.out, "a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"{rec['image']} {rec.get('status')} {rec.get('observed', {}).get('groups_set_by')} "
-              f"{rec.get('observed', {}).get('group_lists')} wire={[w['selected'] for w in rec.get('wire', [])]}",
+              f"{rec.get('observed', {}).get('app_group_lists')} wire={[w['selected'] for w in rec.get('wire', [])]}",
               flush=True)
 
 

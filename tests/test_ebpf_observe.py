@@ -20,16 +20,17 @@ def test_render_dynamic_and_static():
 
 
 def test_parse_and_summarize_app_list():
-    out = "Attaching 14 probes...\nEV\tready\t0\t-\t-\nEV\tctx_new\t9\tnginx\t-\nEV\tctx_groups_list\t9\tnginx\tprime256v1\n"
+    out = ("Attaching 14 probes...\nEV\tready\t0\t-\t-\nEV\tctx_new\t9\tnginx\t-\n"
+           "EV\tctx_groups_list@lib\t9\tnginx\t?*X25519MLKEM768 / ?*X25519\nEV\tctx_groups_list\t9\tnginx\tprime256v1\n")
     evs = parse_events(out)
     s = summarize_events(evs)
-    assert s["ready"] and s["groups_set_by"] == "app" and s["group_lists"] == ["prime256v1"] and s["ctx_new"] == 1
+    assert s["ready"] and s["groups_set_by"] == "app" and s["app_group_lists"] == ["prime256v1"] and s["library_default_lists"] == ["?*X25519MLKEM768 / ?*X25519"] and s["ctx_new"] == 1
 
 
 def test_parse_nids_and_legacy():
     nids = "EV\tctx_groups_nids\t5\tmysqld\t2 \\x9f\\x01\\x00\\x00\\xcb\\x02\\x00\\x00\\x00\\x00\\x00\\x00\n"
     assert parse_events(nids)[0]["value"] == "prime256v1:secp384r1"
-    legacy = "EV\tsn2nid\t3\tpostgres\tprime256v1\nEV\tec_key_curve\t3\tpostgres\t415\nEV\tctx_tmp_ecdh\t3\tpostgres\t-\n"
+    legacy = "EV\tec_key_curve\t3\tpostgres\t415\nEV\tctx_tmp_ecdh\t3\tpostgres\t-\n"
     s = summarize_events(parse_events(legacy))
     assert s["groups_set_by"] == "legacy_ecdh" and s["legacy_curves"] == ["prime256v1"]
 
@@ -39,4 +40,8 @@ def test_config_and_default():
     s = summarize_events(parse_events(conf))
     assert s["groups_set_by"] == "config" and s["conf_groups"] == ["X25519:secp256r1"]
     assert s["config_files"] == ["/etc/ssl/openssl.cnf"]
-    assert summarize_events(parse_events("EV\tready\t0\t-\t-\n"))["groups_set_by"] == "library_default"
+    d = "EV\tctx_new\t1\tredis\t-\nEV\tctx_groups_list@lib\t1\tredis\tdefault\n"
+    assert summarize_events(parse_events(d))["groups_set_by"] == "library_default"
+    c = "EV\tconf_cmd\t1\tx\tGroups=P-256\nEV\tctx_groups_list@conf\t1\tx\tP-256\n"
+    assert summarize_events(parse_events(c))["groups_set_by"] == "config"
+    assert summarize_events(parse_events("EV\tready\t0\t-\t-\n"))["groups_set_by"] == "unobserved"
