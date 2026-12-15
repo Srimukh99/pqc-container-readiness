@@ -1,0 +1,8 @@
+family,image,reason
+zookeeper,registry1.dso.mil/ironbank/bitnami/zookeeper:latest,"ERROR:ERROR: registry1.dso.mil/ironbank/bitnami/zookeeper:latest: not "
+activemq,bitnamilegacy/activemq:latest,"ERROR:ERROR: pull access denied, repository does not exist or may requ"
+loki,registry1.dso.mil/ironbank/chainguard-dev/wolfi/loki:latest,"ERROR:ERROR: registry1.dso.mil/ironbank/chainguard-dev/wolfi/loki:late"
+tempo,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/tempo:latest,"ERROR:ERROR: registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/tempo:"
+temporal,bitnamilegacy/temporal:latest,"ERROR:ERROR: pull access denied, repository does not exist or may requ"
+opentelemetry,bitnamilegacy/opentelemetry-collector:latest,"ERROR:ERROR: pull access denied, repository does not exist or may requ"
+questdb,bitnamilegacy/questdb:latest,"ERROR:ERROR: pull access denied, repository does not exist or may requ"

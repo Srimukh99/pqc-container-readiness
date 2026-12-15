@@ -1,0 +1,90 @@
+family,ref,image,digest,platforms,source
+mimir,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mimir:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mimir,sha256:f9490a651436f67d124ff08f91debec792bd0eda39229ea712862b03b8e14056,,catalog
+mimir,registry1.dso.mil/ironbank/opensource/grafana/mimir:latest,registry1.dso.mil/ironbank/opensource/grafana/mimir,sha256:a70f0c6c19958e6fc426344efa34a4131256eb60eede0e40fd15c9d78dbd672c,linux/amd64 linux/arm64/v8,catalog
+mimir,grafana/mimir:latest,grafana/mimir,sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6,linux/amd64 linux/arm64,catalog
+vector,registry1.dso.mil/ironbank/opensource/timberio/vector:latest,registry1.dso.mil/ironbank/opensource/timberio/vector,sha256:3ca58cd5af4fe64a84e0260e09b111b6e2df1b625abf906bdf0841638090d0a7,linux/amd64 linux/arm64/v8,catalog
+thanos,bitnamilegacy/thanos:latest,bitnamilegacy/thanos,sha256:b6979faa25b8c2442852320e1edde290e951ebe70180ed8a33d5106fb1b48f86,linux/amd64 linux/arm64,catalog
+thanos,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/thanos:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/thanos,sha256:8c8890f0a6cf9e3806046772a19824ac457e6f8a3252ac8f74600bfd0c349e2d,,catalog
+thanos,registry1.dso.mil/ironbank/opensource/thanos/thanos:latest,registry1.dso.mil/ironbank/opensource/thanos/thanos,sha256:85a25588bda3610c53042680cf2bb16c9fbd9c21c2d54c7d7a42f03da71bf59e,linux/amd64 linux/arm64/v8,catalog
+postfix,registry1.dso.mil/ironbank/opensource/postfix:latest,registry1.dso.mil/ironbank/opensource/postfix,sha256:4bc3ca9954ae67eb750d35c45b9c6d4ac1e71cab2aaaa52a001e003eab386cd2,,catalog
+postfix,registry1.dso.mil/ironbank/security-compass/sd-elements/postfix:latest,registry1.dso.mil/ironbank/security-compass/sd-elements/postfix,sha256:38f86423e2c4398dc5d0d087059f171ab86826467668cefeaad346bfbddc3b08,,catalog
+zookeeper,bitnamilegacy/zookeeper:latest,bitnamilegacy/zookeeper,sha256:46d5bcbdf4434f40b7a453a7f53e6ea436a770981433c173ab782c0b13a5fb87,linux/amd64 linux/arm64,catalog
+zookeeper,registry1.dso.mil/ironbank/radiantone/zookeeper:latest,registry1.dso.mil/ironbank/radiantone/zookeeper,sha256:716efe08ae5347b0a53ebb4024e68fd427dafc54248815c59356089e6672f208,,catalog
+zookeeper,registry1.dso.mil/ironbank/opensource/apache/zookeeper:latest,registry1.dso.mil/ironbank/opensource/apache/zookeeper,sha256:ac6956332f01c0bd9dccd3bce861f679919733f715182b59e52a7d57dcf66597,linux/amd64 linux/arm64/v8,catalog
+zookeeper,zookeeper:latest,zookeeper,sha256:43d5d54d5298aa5a3cc045395c0018cfe7f889492f7483db6f350f3297ff11b7,linux/amd64 linux/arm64/v8 linux/ppc64le linux/s390x,catalog
+exim,registry1.dso.mil/ironbank/security-compass/sd-elements/exim:latest,registry1.dso.mil/ironbank/security-compass/sd-elements/exim,sha256:2f54f7fe95e38261a0478e900a81aad26d9e8b3e7e96259c3cc45e33a29598f8,,catalog
+alertmanager,bitnamilegacy/alertmanager:latest,bitnamilegacy/alertmanager,sha256:4dacf75e2fc584899956415256015368e96175d15c096b03ae5b01333cc2589c,linux/amd64 linux/arm64,catalog
+alertmanager,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/alertmanager:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/alertmanager,sha256:ca54ac71a5fc779ea7c0027b880a7c9a14ea8cf62971f0b242503d9e1fbd10c3,,catalog
+alertmanager,registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:latest,registry1.dso.mil/ironbank/opensource/prometheus/alertmanager,sha256:22976386a4c8824f41411bc5076c803c0e756cfc8b78155ab382d1b10875cca1,linux/amd64 linux/arm64/v8,catalog
+activemq,registry1.dso.mil/ironbank/opensource/apache/activemq:latest,registry1.dso.mil/ironbank/opensource/apache/activemq,sha256:c5aea3388be547ba0e55aadad3a8fe5a634090c2b1b29749efa59796ab82881e,,catalog
+opensearch,bitnamilegacy/opensearch:latest,bitnamilegacy/opensearch,sha256:cc5d88ddb698cc6db8774eb733744043fe27c221d41277e084bf3bb0c2de996a,linux/amd64 linux/arm64,catalog
+opensearch,registry1.dso.mil/ironbank/afdco/malcolm/opensearch:latest,registry1.dso.mil/ironbank/afdco/malcolm/opensearch,sha256:e5e25a7148b49a19b9a78e8b5200d50d6a143635097841566d91184f0c3573f9,,catalog
+opensearch,registry1.dso.mil/ironbank/afrl-dcgs/stream/opensearch-project/opensearch:latest,registry1.dso.mil/ironbank/afrl-dcgs/stream/opensearch-project/opensearch,sha256:eef09050858dd26e7a4c32925b7d64351f15f80b4211ba105fc0990f28acef16,,catalog
+opensearch,opensearchproject/opensearch:latest,opensearchproject/opensearch,sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464,linux/amd64 linux/arm64,catalog
+fluentd,bitnamilegacy/fluentd:latest,bitnamilegacy/fluentd,sha256:6771c744cbd368eca969b49c160f3ffc24873c4b3743b1df04cc59721b9b73d0,linux/amd64 linux/arm64,catalog
+fluentd,registry1.dso.mil/ironbank/opensource/fluentd/fluentd:latest,registry1.dso.mil/ironbank/opensource/fluentd/fluentd,sha256:a5a1cb02a47d269f9d3b53ea405ce92468aa3cb0fdf3a48746203c0d1f4ebfc3,linux/amd64 linux/arm64/v8,catalog
+fluentd,fluentd:latest,fluentd,sha256:fb4e1deac4edad76800a2106a83dedbb36b4b5595062675b8e7076f21ccc26e6,linux/386 linux/amd64 linux/arm/v5 linux/arm/v7 linux/arm64/v8 linux/ppc64le linux/s390x,catalog
+dex,bitnamilegacy/dex:latest,bitnamilegacy/dex,sha256:9d3aaa0938887bbfa090cbb4448265bf729d88f5fa82dea6168e100c31dc8a18,linux/amd64 linux/arm64,catalog
+dex,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/dex:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/dex,sha256:309873dcedbbf4f4a8e09560ce33ad90ba37ccc9483722b8da7d0d3eec567c9f,,catalog
+dex,registry1.dso.mil/ironbank/opensource/dexidp/dex:latest,registry1.dso.mil/ironbank/opensource/dexidp/dex,sha256:e925e8b36b83030c49b1fd90a33e7b87ad5ef8a95bcc052e3b72d1e4cc0749b0,linux/amd64 linux/arm64/v8,catalog
+rethinkdb,registry1.dso.mil/ironbank/opensource/rethinkdb/rethinkdb:latest,registry1.dso.mil/ironbank/opensource/rethinkdb/rethinkdb,sha256:23eec81d8f14e5f8bfa886224061e82dbebd0ad714b818bea2e7abb09426f69f,,catalog
+rethinkdb,rethinkdb:latest,rethinkdb,sha256:2a19a4d4a7351fba859bdd02fb3d8e0ec942104c618fe4585707ddaf4470e6a7,linux/amd64 linux/arm64/v8 linux/s390x,catalog
+arangodb,bitnamilegacy/arangodb:latest,bitnamilegacy/arangodb,sha256:ef7250651a3be9a5d2c7902f12f2ecda0cea27427d619d76dc48fe2cb5f33693,linux/amd64 linux/arm64,catalog
+arangodb,arangodb:latest,arangodb,sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec,linux/amd64 linux/arm64/v8,catalog
+apisix,bitnamilegacy/apisix:latest,bitnamilegacy/apisix,sha256:e8fb3c9a668404504da27601ee31c0e9e056af7881c881ecb7f7125cb48191e9,linux/amd64 linux/arm64,catalog
+apisix,registry1.dso.mil/ironbank/dcs-gov/dcs-apisix/apisix:latest,registry1.dso.mil/ironbank/dcs-gov/dcs-apisix/apisix,sha256:e10010a9530cff085d0e71fcc2a57e8edacb493b07ad69690d50315ba1d7c410,,catalog
+pushgateway,bitnamilegacy/pushgateway:latest,bitnamilegacy/pushgateway,sha256:1ea9e065c6204b2877a393fc5c0045d5a9ad053b098839f2b98d9a8d05160d24,linux/amd64 linux/arm64,catalog
+pushgateway,registry1.dso.mil/ironbank/opensource/prometheus/pushgateway:latest,registry1.dso.mil/ironbank/opensource/prometheus/pushgateway,sha256:a6efae9b901fa37a4507a4efa9b0dc78a46511351f01c9ae6465d0d06483fee1,,catalog
+loki,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/loki:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/loki,sha256:cfd1f81bee525f74b4530eb0fbe207544b77e577ecd5ade943bb6ee83ff5f9ec,,catalog
+loki,registry1.dso.mil/ironbank/opensource/grafana/loki:latest,registry1.dso.mil/ironbank/opensource/grafana/loki,sha256:88e2de4d19ba0766afb1fa4991c549bd6f1a7495a0616b24e6b212c4c92dec53,linux/amd64 linux/arm64/v8,catalog
+loki,grafana/loki:latest,grafana/loki,sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e,linux/amd64 linux/arm/v7 linux/arm64,catalog
+emqx,emqx:latest,emqx,sha256:4337e8705d960d3b7d86506ef23332dab256b6bd165e664f3aad568b81d0826b,linux/amd64 linux/arm64/v8,catalog
+tempo,grafana/tempo:latest,grafana/tempo,sha256:1ce31d6d7ffab62189685e8c47881d4a561c5d38bd0dbd66e40ca83cef07923d,linux/amd64 linux/arm64,catalog
+temporal,registry1.dso.mil/ironbank/technergetics/temporal-server:latest,registry1.dso.mil/ironbank/technergetics/temporal-server,sha256:cc1da3d8d0cea88dde21f57a54ec929f0faebb8c2ed644155b7c4d367a894f8b,,catalog
+wildfly,bitnamilegacy/wildfly:latest,bitnamilegacy/wildfly,sha256:51727acddeaa4501c7126e2e21b27974301fb179e93c148824227afaa0749e6a,linux/amd64 linux/arm64,catalog
+wildfly,registry1.dso.mil/ironbank/opensource/jboss/wildfly:latest,registry1.dso.mil/ironbank/opensource/jboss/wildfly,sha256:6ead3c44e7a6d260b0b6b0d2cd3ef7ab47026ab9ab469f956f839b23dadea84c,linux/amd64 linux/arm64/v8,catalog
+kafka,bitnamilegacy/kafka:latest,bitnamilegacy/kafka,sha256:f45d5b813412e1ef7ce67b467309a84e4c6dc03d7626a0b6da867db9b69bd107,linux/amd64 linux/arm64,catalog
+kafka,registry1.dso.mil/ironbank/opensource/strimzi/kafka:latest,registry1.dso.mil/ironbank/opensource/strimzi/kafka,sha256:6df08062849935022f4672f79c5fed0bab0ba052cc8c280dc045ea27f96cceb8,,catalog
+couchbase,couchbase:latest,couchbase,sha256:41fa862e1cf0fd6614a72bdffdc5b3afeab2d56378edadc3d4bfccc2287a8bb1,linux/amd64 linux/arm64/v8,catalog
+fluent,bitnamilegacy/fluent-bit:latest,bitnamilegacy/fluent-bit,sha256:a5d0cab7898b2b94e66e2ca06b42f22ca217ee62ad13a2f27339125341a38588,linux/amd64 linux/arm64,catalog
+fluent,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/fluent-bit:latest,registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/fluent-bit,sha256:80538e53e3c0dbd40905800fffbf5e09cf8b38a6662b304d0b111f161a36759f,,catalog
+fluent,registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:latest,registry1.dso.mil/ironbank/opensource/fluent/fluent-bit,sha256:bc4a484ec7e9bc0d14fc7e123623a350866bbaa536f17287581d61934a72697f,linux/amd64 linux/arm64/v8,catalog
+opentelemetry,registry1.dso.mil/ironbank/opensource/opentelemetry/opentelemetry-collector:latest,registry1.dso.mil/ironbank/opensource/opentelemetry/opentelemetry-collector,sha256:1dcd5e7e35a4246fa5345c271a6472fc4b07a6b9589b6440dd1413f7e9eadc4d,,catalog
+opentelemetry,registry1.dso.mil/ironbank/dla/kubescape/opentelemetry-collector:latest,registry1.dso.mil/ironbank/dla/kubescape/opentelemetry-collector,sha256:8c74fe0b0dd1b1528fbe74928ef2a5772a1d40b3102ef900137bfad649460085,,catalog
+jaeger,registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-query:latest,registry1.dso.mil/ironbank/opensource/jaegertracing/jaeger-query,sha256:a280675cc0d38355346b5714087d01933d4f45c83acdbb224f806b93a0edafa6,linux/amd64 linux/arm64/v8,catalog
+pulsar,registry1.dso.mil/ironbank/opensource/apache-pulsar/pulsar-all:latest,registry1.dso.mil/ironbank/opensource/apache-pulsar/pulsar-all,sha256:c9225e0d167465ad531947a213cc868386484e30fa504217400916686377482b,,catalog
+zabbix,zabbix/zabbix-proxy-sqlite3:latest,zabbix/zabbix-proxy-sqlite3,sha256:4f32a4a1c20fffe685949a10ee95275e3ed4aca5e80656029528bbaf8ebce9a6,linux/amd64 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x,catalog
+surrealdb,registry1.dso.mil/ironbank/opensource/surrealdb/surrealdb:latest,registry1.dso.mil/ironbank/opensource/surrealdb/surrealdb,sha256:171b8d7e58ff15d0b0a3eb026cd0f1474906c5386ee0977a88eb44f932cb5daa,,catalog
+neuvector,registry1.dso.mil/ironbank/neuvector/neuvector/manager:latest,registry1.dso.mil/ironbank/neuvector/neuvector/manager,sha256:7194b6f801c0d523e7c07ce47f98d9fae5acf6dd3e6ea9a71455d3621c22d6bf,linux/amd64 linux/arm64/v8,catalog
+cockroachdb,registry1.dso.mil/ironbank/opensource/cockroachdb/cockroachdb:latest,registry1.dso.mil/ironbank/opensource/cockroachdb/cockroachdb,sha256:5c88ad4713d02d8071f10f6f73e5e70f48dfacf2e12f90ab3eae267cf1ab0d93,,catalog
+scylladb,bitnamilegacy/scylladb:latest,bitnamilegacy/scylladb,sha256:fd4cd3f5aded51372c1ccf775f5702cfb65d30a80ceb2326d9c28c796186cebe,linux/amd64 linux/arm64,catalog
+vector,timberio/vector:latest-debian,timberio/vector,sha256:1f0ce3c49f5638c500967fb377750e5cc01b35bfa83a552b2df2e86084c61cb8,linux/amd64 linux/arm/v6 linux/arm/v7 linux/arm64,vendor
+postfix,boky/postfix:latest,boky/postfix,sha256:0632783c64183446c4edeae9092a2e015fdc0c4e8a3976bdf8878a7fc2146361,linux/386 linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le linux/s390x,community image (no vendor image)
+alertmanager,prom/alertmanager:latest,prom/alertmanager,sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36,linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le linux/s390x,vendor
+activemq,apache/activemq-classic:latest,apache/activemq-classic,sha256:75852a6d357991028e58e7c32a7dd190cb36802568236cf3cd189d2350033be1,linux/amd64 linux/arm64,vendor
+activemq,apache/activemq-artemis:latest-alpine,apache/activemq-artemis,sha256:1bce124d2324faeb1253e2db4bb68d64decf46412ecfd8d9ef46c08b1b4af5b4,linux/amd64 linux/arm64,vendor
+fluentd,fluent/fluentd:edge,fluent/fluentd,sha256:4b28d3e1b86ada26de62b832a3d25471d569c2fc9f79380acc0a621b1f0a018b,,vendor
+dex,dexidp/dex:latest,dexidp/dex,sha256:1232fc2674a683b3b84b262fcc7e83509a885eadcb2f3e95df24e59c03f1f45c,linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le linux/s390x,vendor (ghcr mirror on Docker Hub)
+apisix,apache/apisix:latest,apache/apisix,sha256:b26691e4862d48cc8a01707391e5a3cd134b0373a711d2f2f85cef84e77be79e,linux/amd64 linux/arm64,vendor
+pushgateway,prom/pushgateway:latest,prom/pushgateway,sha256:7332ee96119c0b927a3e64971189d884718939b6102c3e9e047bc11e83715d6f,linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x,vendor
+emqx,emqx/emqx:latest,emqx/emqx,sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900,linux/amd64 linux/arm64,vendor
+temporal,temporalio/server:latest,temporalio/server,sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670,linux/amd64 linux/arm64,vendor
+wildfly,quay.io/wildfly/wildfly:latest,quay.io/wildfly/wildfly,sha256:45c931977da6caa8737508b2dbd83df2c6011a08b0e3b9ae43b1e9b7e70d9ae7,linux/amd64 linux/arm64 linux/ppc64le linux/s390x,vendor
+kafka,apache/kafka:latest,apache/kafka,sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837,linux/amd64 linux/arm64,vendor
+fluent,fluent/fluent-bit:latest,fluent/fluent-bit,sha256:eea52a2acac36efb36a1c19b14adce3b739ac2fe75aaa1a2cb6947a314db4caa,linux/amd64 linux/arm/v7 linux/arm64,vendor
+opentelemetry,otel/opentelemetry-collector-contrib:latest,otel/opentelemetry-collector-contrib,sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0,linux/386 linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x,vendor
+jaeger,jaegertracing/jaeger:latest,jaegertracing/jaeger,sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e,linux/amd64 linux/arm64 linux/ppc64le linux/s390x,vendor
+pulsar,apachepulsar/pulsar:latest,apachepulsar/pulsar,sha256:4507075d8c11b34629f3a0b41f48e3c659951e601538562ee0c088cd2c737ec0,linux/amd64 linux/arm64,vendor
+victoriametrics,victoriametrics/victoria-metrics:latest,victoriametrics/victoria-metrics,sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af,linux/386 linux/amd64 linux/arm/v7 linux/arm64 linux/ppc64le,vendor
+surrealdb,surrealdb/surrealdb:latest,surrealdb/surrealdb,sha256:815b6c5014bba3d4056cceae3f2cd5bfe0264fb55033ee2298978a190b91d56e,linux/amd64 linux/arm64,vendor
+questdb,questdb/questdb:latest,questdb/questdb,sha256:e892b15db4cb16ec5b65194d73318a956ff8bb3491fa59c5a5177b8f8ca89144,linux/amd64 linux/arm64,vendor
+cockroachdb,cockroachdb/cockroach:latest,cockroachdb/cockroach,sha256:ad63ef3bd0c6ff6bd85755200c21a17b0efad83ac063981172dd7865fbbc3ea7,linux/amd64 linux/arm64 linux/s390x,vendor
+scylladb,scylladb/scylla:latest,scylladb/scylla,sha256:2357101250d9192826ed0dd0b97808e20264bd85074481dd5f8e617ee2a1638a,linux/amd64 linux/arm64/v8,vendor
+vector,timberio/vector:latest-debian,timberio/vector,sha256:1f0ce3c49f5638c500967fb377750e5cc01b35bfa83a552b2df2e86084c61cb8,,resolved by tag lookup
+zookeeper,registry1.dso.mil/ironbank/opensource/debian/zookeeper:3.9.5,registry1.dso.mil/ironbank/opensource/debian/zookeeper,sha256:97c2cd1a5b6fad3d034f77be3482f95d719f13256e4331621fe1e4e2debf0d21,,resolved by tag lookup
+tempo,registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.2,registry1.dso.mil/ironbank/opensource/grafana/tempo,sha256:997da59e5e80564843b58b37c6279ecd94469fa29875edaae261cc92c174a784,,resolved by tag lookup
+kafka,registry1.dso.mil/ironbank/bitnami/kafka:4.0.0,registry1.dso.mil/ironbank/bitnami/kafka,sha256:51a9169976bdb3470c56858a4bf456ce1e0c4600cca22f2eec2db4e219a658b3,,resolved by tag lookup
+kafka,registry1.dso.mil/ironbank/afdco/kafka/kafka:0.47.0-kafka-3.9.0,registry1.dso.mil/ironbank/afdco/kafka/kafka,sha256:8faef67a41784d1c4af7036101e35b0a6079c491f49d397b37ef69aa54a65728,,resolved by tag lookup
+fluent,registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:v5.2.2,registry1.dso.mil/ironbank/opensource/fluent/fluent-bit,sha256:bc4a484ec7e9bc0d14fc7e123623a350866bbaa536f17287581d61934a72697f,,resolved by tag lookup
+victoriametrics,bitnamilegacy/victoriametrics-vmalert:1.124.0,bitnamilegacy/victoriametrics-vmalert,sha256:560b4999a91678db43a2f535d793f513ed754ae6bbccf02525fc7d3d0c995459,,resolved by tag lookup
+thanos,quay.io/thanos/thanos:v0.39.2,quay.io/thanos/thanos,sha256:1d022ef4b8eff056a0e3b7822f953d931c5704d068413f2d7ce5266aa96c9e80,,resolved by tag lookup
