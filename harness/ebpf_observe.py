@@ -297,12 +297,17 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         exe = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "readlink", f"/proc/{pid}/exe").stdout.strip()
         libs = mapped_libs(maps)
         rec.update(libs_mapped=libs, exe=exe, openssl_static=not libs)
-        script = render(TEMPLATE.read_text(), pid, libs, exe)
-        _sh("docker", "run", "-d", "--name", bt_name, *PRIV, OBSERVER_IMAGE, "bpftrace", "-e", script, check=True)
-        if not _wait_log(bt_name, "EV\tready", 60):
-            rec["status"] = "observer_not_ready"
-            rec["observer_log"] = (_sh("docker", "logs", bt_name).stderr or "")[-1500:]
-            return rec
+        go = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "sh", "-c",
+                 f"grep -c 'Go buildinf' /proc/{pid}/root{exe} || true").stdout.strip() not in ("", "0")
+        rec["go_binary"] = go
+        hooked = "ssl" in libs   # bpftrace and Tetragon hook libssl; without it they have nothing to observe
+        if hooked:
+            script = render(TEMPLATE.read_text(), pid, libs, exe)
+            _sh("docker", "run", "-d", "--name", bt_name, *PRIV, OBSERVER_IMAGE, "bpftrace", "-e", script, check=True)
+            if not _wait_log(bt_name, "EV\tready", 60):
+                rec["status"] = "observer_not_ready"
+                rec["observer_log"] = (_sh("docker", "logs", bt_name).stderr or "")[-1500:]
+                return rec
         if tetragon_image and "ssl" in libs:
             (raw_dir / f"{tag}-policy.yaml").write_text(tetragon_policy(f"pqcr-{tag}", f"/proc/{pid}/root{libs['ssl']}"))
             _sh("docker", "run", "-d", "--name", tg_name, "--pid=host", "--cgroupns=host", "--privileged",
@@ -325,6 +330,7 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         m = re.search(r"\[(\d+)\]", ns_link)
         target_ns = int(m.group(1)) if m else None
         rec["target_pidns"] = target_ns
+        mod = None
         if ecapture_image and found:
             # Containers on one bridge talk at layer 2, past the bridge device's own hooks: capture on the target's
             # host-side veth (its peer index is the target's eth0 iflink), found after the restart recreated it.
@@ -334,7 +340,9 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
                        f"for i in /sys/class/net/*; do [ \"$(cat $i/ifindex)\" = \"{iflink}\" ] && basename $i; done"
                        ).stdout.strip()
             lib2 = libs.get("ssl")
-            mod = (["tls", f"--libssl=/proc/{pid2}/root{lib2}"] if lib2 else ["gotls", f"--elfpath=/proc/{pid2}/root{exe}"])
+            mod = (["tls", f"--libssl=/proc/{pid2}/root{lib2}"] if lib2 else
+                   ["gotls", f"--elfpath=/proc/{pid2}/root{exe}"] if go else None)
+        if ecapture_image and found and mod:
             _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
                 ecapture_image, *mod, "-m", "pcap", "-i", veth or "eth0", f"--pcapfile=/raw/{tag}.pcapng")
             rec["ecapture_iface"] = veth
@@ -350,21 +358,25 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
                          "selected": {k: (o.selected_group if o.completed else None) for k, o in (r.tls or {}).items()}})
         rec["wire"] = wire
         time.sleep(2)
-        _sh("docker", "stop", "-t", "5", bt_name)
-        out = _sh("docker", "logs", bt_name)
-        evs, foreign = only_target(parse_events(out.stdout), target_ns)
-        rec["foreign_events_dropped"] = foreign
-        rec["events"] = evs[:400]
-        rec["observed"] = summarize_events(evs)
-        rec["observer_warnings"] = sorted({l.strip() for l in out.stderr.splitlines() if "WARNING" in l})[:20]
-        if ecapture_image:
+        if hooked:
+            _sh("docker", "stop", "-t", "5", bt_name)
+            out = _sh("docker", "logs", bt_name)
+            evs, foreign = only_target(parse_events(out.stdout), target_ns)
+            rec["foreign_events_dropped"] = foreign
+            rec["events"] = evs[:400]
+            rec["observed"] = summarize_events(evs)
+            rec["observer_warnings"] = sorted({l.strip() for l in out.stderr.splitlines() if "WARNING" in l})[:20]
+        else:
+            rec["observed"] = {"groups_set_by": "unobserved",
+                               "reason": "no libssl mapped (TLS in the binary)" + (" - Go" if go else "")}
+        if ecapture_image and mod:
             _sh("docker", "stop", "-t", "5", ec_name)
             pc = raw_dir / f"{tag}.pcapng"
             sh = _sh("docker", "run", "--rm", "-v", f"{raw_dir}:/raw", "--entrypoint", "tshark", probe_image,
                      "-r", f"/raw/{pc.name}", "-Y", "tls.handshake.type == 2", "-T", "fields", "-e", "tcp.srcport",
                      "-e", "tls.handshake.extensions_key_share_group",
                      "-e", "tls.handshake.extensions_key_share_selected_group") if pc.exists() else None
-            rec["ecapture"] = {"module": "tls" if "ssl" in libs else "gotls", "pcapng": pc.name,
+            rec["ecapture"] = {"module": mod[0], "pcapng": pc.name,
                                "pcapng_sha256": _sha256(pc), "server_hello_groups": parse_server_hellos(sh.stdout if sh else ""),
                                "log_tail": _sh("docker", "logs", ec_name).stdout[-800:]}
         if tetragon_image and "ssl" in libs:
