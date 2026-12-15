@@ -1,0 +1,4 @@
+image,stratum,software,condition,run_args,notes,starttls
+pqcr-syn/nginx-trixie:test,S0-control,nginx,C0,,expect hybrid (OpenSSL 3.5 defaults),
+pqcr-syn/nginx-trixie-classical-override:test,S0-control,nginx,C0,,expect X25519 (app override X25519:prime256v1),
+pqcr-syn/nginx-trixie-p256only:test,S0-control,nginx,C0,,expect P-256 only (app override prime256v1),

@@ -1,4 +1,4 @@
-from harness.ebpf_observe import mapped_libs, parse_events, render, summarize_events
+from harness.ebpf_observe import mapped_libs, summarize_ig, only_target, parse_events, render, summarize_events
 
 MAPS = """aaaab000-aaaac000 r-xp 00000000 00:2a 123 /usr/sbin/nginx
 ffff8000-ffff9000 r-xp 00000000 00:2a 456 /usr/lib/aarch64-linux-gnu/libssl.so.3
@@ -45,3 +45,20 @@ def test_config_and_default():
     c = "EV\tconf_cmd\t1\tx\tGroups=P-256\nEV\tctx_groups_list@conf\t1\tx\tP-256\n"
     assert summarize_events(parse_events(c))["groups_set_by"] == "config"
     assert summarize_events(parse_events("EV\tready\t0\t-\t-\n"))["groups_set_by"] == "unobserved"
+
+
+def test_pidns_filter():
+    out = ("EV\tready\t0\t-\t-\nEV\tctx_groups_list\t9/4026532001\tnginx\tprime256v1\n"
+           "EV\tctx_groups_list\t77/4026532999\tother\tX25519\n")
+    evs = parse_events(out)
+    assert evs[1]["pid"] == 9 and evs[1]["pidns"] == 4026532001
+    keep, dropped = only_target(evs, 4026532001)
+    assert dropped == 1 and summarize_events(keep)["app_group_lists"] == ["prime256v1"]
+
+
+def test_summarize_ig():
+    out = ('{"proc":{"comm":"nginx","pid":9},"operation":"SSL_do_handshake","libname":"libssl.so.3","buf":"zz"}\n'
+           'not json\n{"proc":{"comm":"nginx"},"operation":"SSL_write","libname":"libssl.so.3"}\n')
+    s = summarize_ig(out)
+    assert s["events"] == 2 and s["operations"] == {"SSL_do_handshake": 1, "SSL_write": 1}
+    assert s["libraries"] == {"libssl.so.3": 2} and s["comms"] == ["nginx"] and "zz" not in str(s)

@@ -12,20 +12,20 @@ BEGIN { printf("EV\tready\t0\t-\t-\n"); }
 uretprobe:{LIBSSL}:SSL_CTX_new  { delete(@in_new[tid]); }
 uretprobe:{LIBSSL}:SSL_CONF_cmd { delete(@in_conf[tid]); }
 uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 92/ {
-  printf("EV\tctx_groups_list%s\t%d\t%s\t%s\n", @in_conf[tid] ? "@conf" : (@in_new[tid] ? "@lib" : ""), pid, comm, str(arg3)); }
-uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 92/ { printf("EV\tssl_groups_list\t%d\t%s\t%s\n", pid, comm, str(arg3)); }
+  printf("EV\tctx_groups_list%s\t%d/%u\t%s\t%s\n", @in_conf[tid] ? "@conf" : (@in_new[tid] ? "@lib" : ""), pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, str(arg3)); }
+uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 92/ { printf("EV\tssl_groups_list\t%d/%u\t%s\t%s\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, str(arg3)); }
 // SSL_CTX_set1_groups / set1_curves (cmd 91): an array of NIDs, count in arg2
-uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 91/ { printf("EV\tctx_groups_nids%s\t%d\t%s\t%d %r\n", @in_conf[tid] ? "@conf" : (@in_new[tid] ? "@lib" : ""), pid, comm, arg2, buf(arg3, 32)); }
-uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 91/ { printf("EV\tssl_groups_nids\t%d\t%s\t%d %r\n", pid, comm, arg2, buf(arg3, 32)); }
+uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 91/ { printf("EV\tctx_groups_nids%s\t%d/%u\t%s\t%d %r\n", @in_conf[tid] ? "@conf" : (@in_new[tid] ? "@lib" : ""), pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, arg2, buf(arg3, 32)); }
+uprobe:{LIBSSL}:SSL_ctrl     /arg1 == 91/ { printf("EV\tssl_groups_nids\t%d/%u\t%s\t%d %r\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, arg2, buf(arg3, 32)); }
 // SSL_CTX_set_tmp_ecdh (cmd 4): the legacy single-curve call (PostgreSQL <= 17 ssl_ecdh_curve)
-uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 4/  { printf("EV\tctx_tmp_ecdh\t%d\t%s\t-\n", pid, comm); }
+uprobe:{LIBSSL}:SSL_CTX_ctrl /arg1 == 4/  { printf("EV\tctx_tmp_ecdh\t%d/%u\t%s\t-\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm); }
 // Config-file directives applied through SSL_CONF (openssl.cnf ssl_conf sections, crypto-policies)
-uprobe:{LIBSSL}:SSL_CONF_cmd { @in_conf[tid] = 1; printf("EV\tconf_cmd\t%d\t%s\t%s=%s\n", pid, comm, str(arg1), str(arg2)); }
-uprobe:{LIBSSL}:SSL_CTX_new  { @in_new[tid] = 1; printf("EV\tctx_new\t%d\t%s\t-\n", pid, comm); }
+uprobe:{LIBSSL}:SSL_CONF_cmd { @in_conf[tid] = 1; printf("EV\tconf_cmd\t%d/%u\t%s\t%s=%s\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, str(arg1), str(arg2)); }
+uprobe:{LIBSSL}:SSL_CTX_new  { @in_new[tid] = 1; printf("EV\tctx_new\t%d/%u\t%s\t-\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm); }
 // Which curve a legacy caller built (read with the set_tmp_ecdh that follows it), and which config file the library loaded
-uprobe:{LIBCRYPTO}:EC_KEY_new_by_curve_name { printf("EV\tec_key_curve\t%d\t%s\t%d\n", pid, comm, arg0); }
-uprobe:{LIBCRYPTO}:NCONF_load  { printf("EV\tconf_load\t%d\t%s\t%s\n", pid, comm, str(arg1)); }
-uprobe:{LIBCRYPTO}:CONF_modules_load_file_ex { printf("EV\tconf_modules\t%d\t%s\t%s\n", pid, comm, str(arg1)); }
+uprobe:{LIBCRYPTO}:EC_KEY_new_by_curve_name { printf("EV\tec_key_curve\t%d/%u\t%s\t%d\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, arg0); }
+uprobe:{LIBCRYPTO}:NCONF_load  { printf("EV\tconf_load\t%d/%u\t%s\t%s\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, str(arg1)); }
+uprobe:{LIBCRYPTO}:CONF_modules_load_file_ex { printf("EV\tconf_modules\t%d/%u\t%s\t%s\n", pid, curtask->nsproxy->pid_ns_for_children->ns.inum, comm, str(arg1)); }
 // One line per accepted handshake attempt, so events can be tied to the probes
 uprobe:{LIBSSL}:SSL_do_handshake { @hs[pid] = count(); }
 uprobe:{LIBSSL}:SSL_accept       { @hs[pid] = count(); }

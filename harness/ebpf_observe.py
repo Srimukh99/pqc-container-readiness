@@ -7,6 +7,8 @@ frozen probes (P1, P3, P6) and record what each observer saw next to the wire re
 
 Observers (privileged, --pid=host, in the Docker VM; the target itself keeps every lab restriction):
   bpftrace  -- harness/ebpf/groups.bt.tmpl: group-configuration calls, SSL_CONF directives, config files loaded
+  ig        -- optional (--ig-image): Inspektor Gadget's trace_ssl gadget, filtered to the target container; only
+               operation and library counts are kept (never buffers)
   ecapture  -- optional (--ecapture-image): pcapng on the network's bridge plus TLS secrets from the library's
                hooks; only the negotiated group is derived from it. Raw files stay outside the repository.
 Usage: python -m harness.ebpf_observe --corpus CSV --out JSONL --raw-dir DIR [--ecapture-image IMG] [--limit N]
@@ -68,8 +70,10 @@ def parse_events(text: str) -> list[dict]:
         if len(parts) < 5 or parts[0] != "EV":
             continue
         kind, _, origin = parts[1].partition("@")
-        pid, comm, val = parts[2], parts[3], "\t".join(parts[4:])
-        ev = {"kind": kind, "origin": origin, "pid": int(pid) if pid.isdigit() else pid, "comm": comm, "value": val}
+        pid, _, ns = parts[2].partition("/")
+        comm, val = parts[3], "\t".join(parts[4:])
+        ev = {"kind": kind, "origin": origin, "pid": int(pid) if pid.isdigit() else pid,
+              "pidns": int(ns) if ns.isdigit() else None, "comm": comm, "value": val}
         if kind.endswith("_groups_nids"):
             n_str, _, raw = val.partition(" ")
             raw_bytes = _unescape_buf(raw)
@@ -84,6 +88,15 @@ def parse_events(text: str) -> list[dict]:
 
 
 GROUP_KINDS = ("ctx_groups_list", "ssl_groups_list", "ctx_groups_nids", "ssl_groups_nids")
+
+
+def only_target(evs: list[dict], pidns: int | None) -> tuple[list[dict], int]:
+    """Keep the target container's events. Uprobes are bound to the library file, and image layers can share that
+    file, so another container started from the same base layer would fire them too; its pid namespace differs."""
+    if pidns is None:
+        return evs, 0
+    keep = [e for e in evs if e["pidns"] in (None, pidns)]
+    return keep, len(evs) - len(keep)
 
 
 def summarize_events(evs: list[dict]) -> dict:
@@ -149,12 +162,43 @@ def _sha256(p: Path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
 
 
+IG_GADGET = "trace_ssl:v0.59.1"
+
+
+def summarize_ig(text: str) -> dict:
+    """trace_ssl JSON lines -> counts by operation and by library/binary, plus the processes seen. Buffers dropped."""
+    ops, libs, comms, n = {}, {}, set(), 0
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        flat = {}
+        for k, v in ev.items():
+            if isinstance(v, dict):
+                flat.update({f"{k}.{kk}": vv for kk, vv in v.items()})
+            else:
+                flat[k] = v
+        n += 1
+        op = next((str(v) for k, v in flat.items() if k.lower().endswith("operation")), "?")
+        lib = next((str(v) for k, v in flat.items() if k.lower().split(".")[-1] in ("libname", "lib", "lib_type")), "?")
+        comm = next((str(v) for k, v in flat.items() if k.lower().endswith("comm")), None)
+        ops[op] = ops.get(op, 0) + 1
+        libs[lib] = libs.get(lib, 0) + 1
+        if comm:
+            comms.add(comm)
+    return {"events": n, "operations": ops, "libraries": libs, "comms": sorted(comms)}
+
+
 def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT_PROBE_IMAGE,
-            ecapture_image: str | None = None, start_s: int = 60) -> dict:
+            ecapture_image: str | None = None, ig_image: str | None = None, start_s: int = 60) -> dict:
     image, cond = row["image"], row.get("condition", "C0")
     run_args = expand_run_args(row.get("run_args", ""), certs)
     tag = uuid.uuid4().hex[:8]
-    network, bt_name, ec_name = f"pqcr-{tag}", f"pqcr-bt-{tag}", f"pqcr-ec-{tag}"
+    network, bt_name, ec_name, ig_name = f"pqcr-{tag}", f"pqcr-bt-{tag}", f"pqcr-ec-{tag}", f"pqcr-ig-{tag}"
     rec: dict = {"image": image, "condition": cond, "software": row.get("software"),
                  "started_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                  "harness_sha": _harness_sha(), "observer_image": f"{OBSERVER_IMAGE}@{d.image_identity(OBSERVER_IMAGE)[1]}",
@@ -192,8 +236,20 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
             _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
                 ecapture_image, *mod, "-m", "pcap", "-i", f"br-{netid}", f"--pcapfile=/raw/{tag}.pcapng")
             time.sleep(5)
+        if ig_image:
+            cname = d._docker("inspect", "--format", "{{.Name}}", cid).strip().lstrip("/")
+            _sh("docker", "run", "-d", "--name", ig_name, "--privileged", "--pid=host", "-v", "/:/host",
+                "-v", "/run/docker.sock:/run/docker.sock", "-v", "pqcr-ig-store:/var/lib/ig", ig_image,
+                "run", IG_GADGET, "-c", cname, "-o", "json")
+            _wait_log(ig_name, "{", 5)
+            time.sleep(20)   # gadget pull/attach on first use
         d._docker("restart", "-t", "10", cid)     # start-up configuration now happens under observation
         found = _wait_listeners(probe_image, network, cid, ports, start_s)
+        pid2 = int(d._docker("inspect", "--format", "{{.State.Pid}}", cid).strip() or 0)
+        ns_link = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "readlink", f"/proc/{pid2}/ns/pid").stdout
+        m = re.search(r"\[(\d+)\]", ns_link)
+        target_ns = int(m.group(1)) if m else None
+        rec["target_pidns"] = target_ns
         base = dict(image=image, platform="linux/arm64", condition=cond, probe_image=probe_image,
                     started_at=rec["started_at"], harness_sha=rec["harness_sha"], digest=rec["digest"])
         wire = []
@@ -207,7 +263,8 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         time.sleep(2)
         _sh("docker", "stop", "-t", "5", bt_name)
         out = _sh("docker", "logs", bt_name)
-        evs = parse_events(out.stdout)
+        evs, foreign = only_target(parse_events(out.stdout), target_ns)
+        rec["foreign_events_dropped"] = foreign
         rec["events"] = evs[:400]
         rec["observed"] = summarize_events(evs)
         rec["observer_warnings"] = sorted({l.strip() for l in out.stderr.splitlines() if "WARNING" in l})[:20]
@@ -216,6 +273,10 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
             pc = raw_dir / f"{tag}.pcapng"
             rec["ecapture"] = {"module": "tls" if "ssl" in libs else "gotls", "pcapng": pc.name,
                                "pcapng_sha256": _sha256(pc), "log_tail": _sh("docker", "logs", ec_name).stdout[-800:]}
+        if ig_image:
+            _sh("docker", "stop", "-t", "5", ig_name)
+            igl = _sh("docker", "logs", ig_name)
+            rec["ig"] = {"gadget": IG_GADGET, **summarize_ig(igl.stdout), "stderr_tail": igl.stderr[-400:]}
         rec["status"] = "observed" if found else "no_listener_after_restart"
         return rec
     except (d.DockerError, subprocess.SubprocessError, ValueError) as e:
@@ -223,7 +284,7 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         rec["error"] = str(e)[:800]
         return rec
     finally:
-        for n in (bt_name, ec_name):
+        for n in (bt_name, ec_name, ig_name):
             _sh("docker", "rm", "-f", n)
         d.cleanup(cid, network, image, prune=False)
 
@@ -236,6 +297,7 @@ def main() -> None:
     ap.add_argument("--certs", default=str(REPO / "results" / "certs"))
     ap.add_argument("--probe-image", default=DEFAULT_PROBE_IMAGE)
     ap.add_argument("--ecapture-image")
+    ap.add_argument("--ig-image")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     raw = Path(a.raw_dir).resolve()
@@ -250,7 +312,8 @@ def main() -> None:
     for row in rows:
         if (row["image"], row.get("condition", "C0")) in done:
             continue
-        rec = observe(row, certs, raw, probe_image=a.probe_image, ecapture_image=a.ecapture_image)
+        rec = observe(row, certs, raw, probe_image=a.probe_image, ecapture_image=a.ecapture_image,
+                      ig_image=a.ig_image)
         with open(a.out, "a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"{rec['image']} {rec.get('status')} {rec.get('observed', {}).get('groups_set_by')} "
