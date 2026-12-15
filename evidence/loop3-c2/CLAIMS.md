@@ -44,4 +44,9 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | Wave-1 C2 by publisher after the rerun (hybrid / X25519 / P-256 only), used in the manuscript's Figure 2 | Chainguard 7/0/0; other Docker Hub 25/5/1; Bitnami 8/12/2; Iron Bank 14/13/8 (95 servers) | `classify_v2` per image over `evidence/loop3-rerun/v3/results-v3-c2w1-w*.jsonl`, `publisher()` from `analysis/c2_summary.py` |
 | Second client (Go crypto/tls) on 255 C2 endpoints | 116 completed with the same group as OpenSSL P1, 0 with a different group; 77 neither completed; 7 Go-probe failures, all MySQL/MariaDB 3306 from a probe bug (fixed in 6b97719, rerun queued) | `evidence/loop3-rerun/g1/G1-COMPARE.json`, `COMPARISON.md` |
 
+| Server-side eBPF (bpftrace; Tetragon v1.7.0; eCapture v2.12.1), 53-row subset, predictions sealed before the run | 47 observed (6 no arm64 build); mechanism matches sealed prediction 43/47; Tetragon = bpftrace 42/42; eCapture ServerHello = probes 40/40, 0 disagree (7 no capture) | `evidence/loop3-ebpf/README.md`, `SUMMARY.md` |
+| ... PostgreSQL mechanism | 13-17: legacy single-curve call with prime256v1 (6/6); 18: server sets X25519:prime256v1 (3/3) | same |
+| ... MySQL mechanism | 8.0/8.4/9/Bitnami: server sets prime256v1:secp384r1:secp521r1, overriding the OS crypto policy; current `mysql:latest` sets a hybrid-first list and negotiates X25519MLKEM768 | same |
+| ... Chainguard | nginx and PostgreSQL 19 (OpenSSL 4): groups from Chainguard's openssl.cnf, post-quantum first | same |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".

@@ -1,0 +1,1155 @@
+{
+ "rows": [
+  {
+   "image": "pqcr-syn/nginx-trixie:test",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "pqcr-syn/nginx-bookworm:test",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "pqcr-syn/nginx-trixie-classical-override:test",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "X25519:prime256v1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "pqcr-syn/nginx-trixie-p256only:test",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "prime256v1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:1.29",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:1.27",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:1.25",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:1.29-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.3",
+    "ssl": "/usr/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "nginx:1.26-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/lib/libcrypto.so.3",
+    "ssl": "/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "cgr.dev/chainguard/nginx:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "config",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [
+    "MLKEM1024:SecP384r1MLKEM1024 /     X25519MLKEM768:SecP256r1MLKEM768 /     *secp384r1 /     secp521r1 /     x25519:secp256r1"
+   ],
+   "predicted": "library_default",
+   "mechanism": "miss",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.4",
+    "ssl": "/usr/lib/libssl.so.4"
+   },
+   "go": false
+  },
+  {
+   "image": "bitnamilegacy/nginx:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/nginx:1.27.5",
+   "status": "error",
+   "platform": null,
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "library_default",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/nginx/nginx:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "config",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [
+    "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192"
+   ],
+   "predicted": "library_default",
+   "mechanism": "miss",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib64/libcrypto.so.3.5.10",
+    "ssl": "/usr/lib64/libssl.so.3.5.10"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:13",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:14",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:15",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:16",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:17",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:18",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "X25519:prime256v1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "X25519:prime256v1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:18-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "X25519:prime256v1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.3",
+    "ssl": "/usr/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "postgres:16-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "legacy_ecdh",
+   "app_lists": [],
+   "legacy": [
+    "prime256v1"
+   ],
+   "conf_groups": [],
+   "predicted": "legacy_ecdh",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.3",
+    "ssl": "/usr/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "cgr.dev/chainguard/postgres:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "config",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [
+    "MLKEM1024:SecP384r1MLKEM1024 /     X25519MLKEM768:SecP256r1MLKEM768 /     *secp384r1 /     secp521r1 /     x25519:secp256r1"
+   ],
+   "predicted": "app",
+   "mechanism": "miss",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.4",
+    "ssl": "/usr/lib/libssl.so.4"
+   },
+   "go": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/postgres:16.6.0",
+   "status": "skipped_not_arm64",
+   "platform": "linux/amd64",
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "legacy_ecdh",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  },
+  {
+   "image": "mysql:8.0",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "prime256v1:secp384r1:secp521r1"
+   ],
+   "legacy": [],
+   "conf_groups": [
+    "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+   ],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib64/libcrypto.so.3.5.1",
+    "ssl": "/usr/lib64/libssl.so.3.5.1"
+   },
+   "go": false
+  },
+  {
+   "image": "mysql:8.4",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "prime256v1:secp384r1:secp521r1"
+   ],
+   "legacy": [],
+   "conf_groups": [
+    "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+   ],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib64/libcrypto.so.3.5.9",
+    "ssl": "/usr/lib64/libssl.so.3.5.9"
+   },
+   "go": false
+  },
+  {
+   "image": "mysql:9",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "prime256v1:secp384r1:secp521r1"
+   ],
+   "legacy": [],
+   "conf_groups": [
+    "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+   ],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib64/libcrypto.so.3.5.9",
+    "ssl": "/usr/lib64/libssl.so.3.5.9"
+   },
+   "go": false
+  },
+  {
+   "image": "mysql:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "?X25519MLKEM768:?secp384r1MLKEM1024:?secp256r1MLKEM768:?MLKEM512:?MLKEM768/?X25519:?secp384r1:?secp256r1:?secp521r1"
+   ],
+   "legacy": [],
+   "conf_groups": [
+    "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+   ],
+   "predicted": "app",
+   "mechanism": "miss",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib64/libcrypto.so.3.5.9",
+    "ssl": "/usr/lib64/libssl.so.3.5.9"
+   },
+   "go": false
+  },
+  {
+   "image": "bitnamilegacy/mysql:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "app",
+   "app_lists": [
+    "prime256v1:secp384r1:secp521r1"
+   ],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "app",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    23
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mariadb:10.6",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mariadb:11.4",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mariadb:11.8",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mariadb:12",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "redis:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "redis:7.4",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "redis:8-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.3",
+    "ssl": "/usr/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "redis:7.4-alpine",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/libcrypto.so.3",
+    "ssl": "/usr/lib/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "valkey/valkey:9",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "valkey/valkey:8.0",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/valkey-io/valkey:latest",
+   "status": "skipped_not_arm64",
+   "platform": "linux/amd64",
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "library_default",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  },
+  {
+   "image": "mongo:8.0",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mongo:7.0",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "mongo:6.0",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/mongodb:6.0.23",
+   "status": "error",
+   "platform": null,
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "library_default",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  },
+  {
+   "image": "rabbitmq:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "unobserved",
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": "match",
+   "tetragon_agrees": null,
+   "ecapture_agrees": "no_capture",
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/opt/openssl/lib/libcrypto.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "haproxy:3.2",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "library_default",
+   "app_lists": [],
+   "legacy": [],
+   "conf_groups": [],
+   "predicted": "library_default",
+   "mechanism": "match",
+   "tetragon_agrees": true,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {
+    "crypto": "/usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+    "ssl": "/usr/lib/aarch64-linux-gnu/libssl.so.3"
+   },
+   "go": false
+  },
+  {
+   "image": "traefik:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "unobserved",
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": "match",
+   "tetragon_agrees": null,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {},
+   "go": true
+  },
+  {
+   "image": "caddy:latest",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "unobserved",
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": "match",
+   "tetragon_agrees": null,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29,
+    4588
+   ],
+   "libs": {},
+   "go": true
+  },
+  {
+   "image": "consul:1.15.4",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "unobserved",
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": "match",
+   "tetragon_agrees": null,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {},
+   "go": true
+  },
+  {
+   "image": "vault:1.13.3",
+   "status": "observed",
+   "platform": "linux/arm64",
+   "groups_set_by": "unobserved",
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": "match",
+   "tetragon_agrees": null,
+   "ecapture_agrees": true,
+   "wire_groups": [
+    29
+   ],
+   "libs": {},
+   "go": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/hashicorp/consul:1.22.7-6055525",
+   "status": "skipped_not_arm64",
+   "platform": "linux/amd64",
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/traefik/traefik:latest",
+   "status": "skipped_not_arm64",
+   "platform": "linux/amd64",
+   "groups_set_by": null,
+   "app_lists": null,
+   "legacy": null,
+   "conf_groups": null,
+   "predicted": "unobserved",
+   "mechanism": null,
+   "tetragon_agrees": null,
+   "ecapture_agrees": null,
+   "wire_groups": [],
+   "libs": null,
+   "go": null
+  }
+ ],
+ "status": {
+  "observed": 47,
+  "skipped_not_arm64": 6
+ },
+ "mechanism": {
+  "match": 43,
+  "miss": 4,
+  "None": 6
+ },
+ "tetragon_agrees": {
+  "True": 42,
+  "None": 11
+ },
+ "ecapture_agrees": {
+  "True": 40,
+  "None": 6,
+  "no_capture": 7
+ }
+}

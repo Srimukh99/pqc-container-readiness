@@ -4,7 +4,7 @@ Per observed row:
   mechanism   bpftrace's groups_set_by (and list / legacy curve) vs PREDICTIONS.json
   tetragon    the set of cmd-92 group lists Tetragon saw == the set bpftrace saw (any origin), and both saw or both
               missed the legacy set_tmp_ecdh call
-  ecapture    the set of groups in completed ServerHellos eCapture captured (HelloRetryRequests excluded) == the set
+  ecapture    'no_capture' when eCapture recorded no ServerHello (no reading); otherwise the set of groups in completed ServerHellos eCapture captured (HelloRetryRequests excluded) == the set
               of groups the frozen probes completed with
 Usage: python -m analysis.ebpf_summary RESULTS.jsonl PREDICTIONS.json OUT_PREFIX
 """
@@ -53,8 +53,8 @@ def ecapture_agrees(rec: dict) -> bool | None:
         return None
     seen = {h["group"] for h in ec.get("server_hello_groups", []) if not h["hrr"] and h["group"] is not None}
     want = wire_groups(rec)
-    if not seen and not want:
-        return None
+    if not seen:
+        return "no_capture" if want else None   # eCapture recorded no ServerHello: no reading, not a disagreement
     return seen == want
 
 
@@ -64,7 +64,10 @@ def summarize(records: list[dict], predictions: dict) -> dict:
     for r in records:
         p = preds.get(r["image"], {})
         m, t, e = score_mechanism(r, p), tetragon_agrees(r), ecapture_agrees(r)
-        status[r.get("status")] += 1
+        st = r.get("status")
+        if st == "error" and "no matching manifest for linux/arm64" in (r.get("error") or ""):
+            st = "skipped_not_arm64"   # no arm64 build: the pull says so before anything runs
+        status[st] += 1
         mech[m] += 1
         tg[t] += 1
         ec[e] += 1

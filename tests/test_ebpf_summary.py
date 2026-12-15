@@ -34,3 +34,7 @@ def test_agreement_checks():
     ec = {"server_hello_groups": [{"port": 443, "group": 23, "hrr": True}, {"port": 443, "group": 23, "hrr": False}]}
     assert ecapture_agrees(rec(ecapture=ec)) is True
     assert ecapture_agrees(rec(ecapture={"server_hello_groups": [{"port": 443, "group": 29, "hrr": False}]})) is False
+
+
+def test_ecapture_no_capture():
+    assert ecapture_agrees(rec(ecapture={"server_hello_groups": []})) == "no_capture"
