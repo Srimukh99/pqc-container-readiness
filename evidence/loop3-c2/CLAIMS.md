@@ -41,6 +41,7 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | Frozen-harness rerun (v3) of all C2 and holdout servers | wave 1 now 95 TLS: 54 hybrid, 30 X25519, 11 P-256 only (+2 Grafana recovered by discovery v2); waves 2-5, proxies and holdout identical; holdout scores identical | `evidence/loop3-rerun/COMPARISON.md` |
 | Two readings in the rerun | 698 agree, 0 disagree | same |
+| Wave-1 C2 by publisher after the rerun (hybrid / X25519 / P-256 only), used in the manuscript's Figure 2 | Chainguard 7/0/0; other Docker Hub 25/5/1; Bitnami 8/12/2; Iron Bank 14/13/8 (95 servers) | `classify_v2` per image over `evidence/loop3-rerun/v3/results-v3-c2w1-w*.jsonl`, `publisher()` from `analysis/c2_summary.py` |
 | Second client (Go crypto/tls) on 255 C2 endpoints | 116 completed with the same group as OpenSSL P1, 0 with a different group; 77 neither completed; 7 Go-probe failures, all MySQL/MariaDB 3306 from a probe bug (fixed in 6b97719, rerun queued) | `evidence/loop3-rerun/g1/G1-COMPARE.json`, `COMPARISON.md` |
 
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
