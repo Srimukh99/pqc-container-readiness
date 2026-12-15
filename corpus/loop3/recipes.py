@@ -314,7 +314,7 @@ def m9_db(family, ref):
     if family == "scylladb":
         # https://docs.scylladb.com/manual/stable/operating-scylla/security/client-node-encryption.html
         return (f"{C} --memory 1536m --entrypoint scylla -- --options-file /certs/m9-scylla.yaml "
-                "--developer-mode 1 --overprovisioned --smp 1 --memory 1250M")
+                "--developer-mode 1 --overprovisioned --smp 1 --memory 450M")
     if family == "couchbase":
         # https://docs.couchbase.com/server/current/manage/manage-security/manage-console-access.html
         return C  # Built-in HTTPS console on 18091, node-generated certificate.

@@ -41,6 +41,24 @@ def no_ssh(*args, **kwargs):
 
 
 harness._probe_ssh = no_ssh
+# Retain local diagnostics for the target we started. Never publish raw container logs.
+cleanup = harness.d.cleanup
+
+
+def with_logs(cid, network, image, prune):
+    try:
+        if cid:
+            path = root / (image.split("@")[1].split(":")[1] + ".log")
+            with path.open("ab") as log:
+                subprocess.run(["docker", "logs", "--tail", "180", cid], stdout=log,
+                               stderr=subprocess.STDOUT, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        print("Container log unavailable", flush=True)
+    finally:
+        cleanup(cid, network, image, prune)
+
+
+harness.d.cleanup = with_logs
 out = root / "p3.jsonl"
 done = {json.loads(s)["digest"] for s in out.read_text().splitlines()} if out.exists() else set()
 # Only retry explicitly selected failures. Never repeat a completed positive.
