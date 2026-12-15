@@ -1,0 +1,995 @@
+{
+ "rechecked": 713,
+ "transitions": {
+  "no_listener -> exited": 4,
+  "no_listener -> no_listener": 153,
+  "no_listener -> no_tls_handshake": 77,
+  "no_listener -> ok": 3,
+  "no_listener -> timeout": 11,
+  "no_tls_handshake -> exited": 14,
+  "no_tls_handshake -> no_listener": 1,
+  "no_tls_handshake -> no_tls_handshake": 392,
+  "no_tls_handshake -> ok": 5,
+  "no_tls_handshake -> timeout": 53
+ },
+ "changes": [
+  {
+   "image": "amazon/aws-for-fluent-bit:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "atlassian/confluence-server:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/acmesolver:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/cadvisor:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/cassandra-exporter:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/configurable-http-proxy:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/couchdb:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/dremio:latest",
+   "first": "no_listener",
+   "v4": "exited"
+  },
+  {
+   "image": "bitnamilegacy/flink:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/harbor-adapter-trivy:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/hyperledger-fabric-ca:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/jaeger:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/jmx-exporter:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/kibana:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "bitnamilegacy/parse-dashboard:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "bitnamilegacy/prometheus-rsocket-proxy:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/redis-sentinel:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "bitnamilegacy/schema-registry:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/scylladb:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/spark:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "bitnamilegacy/valkey-sentinel:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "cgr.dev/chainguard/laravel:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "cgr.dev/chainguard/nginx:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "cgr.dev/chainguard/redis:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "cgr.dev/chainguard/tomcat:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "cgr.dev/chainguard/wordpress:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "cimg/redis:8.12.0",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "circleci/redis:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "consul:1.15.4",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "classical_x25519",
+   "ports": [
+    8503
+   ]
+  },
+  {
+   "image": "gazebo:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "grafana/promtail:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "hashicorp/consul:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    8503
+   ]
+  },
+  {
+   "image": "hashicorp/vault:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "inconclusive",
+   "ports": [
+    8201
+   ]
+  },
+  {
+   "image": "lightstreamer:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "n8nio/n8n:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "nginx/nginx-prometheus-exporter:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "orientdb:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "plone:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "redis:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "redislabs/redisearch:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/kibana-fips:9.3.2-6060815",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/misp-modules:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/misp/misp-modules:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/openbao/openbao:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "inconclusive",
+   "ports": [
+    8201
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/valkey/valkey:9.0.4-6055645",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afrl-dcgs/stream/controller:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afrl-dcgs/stream/wrangler-image-provider:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/apache/superset:4.0.1-6055052",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/aiml-notebook:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jaic-notebook:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jlab-dl:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jlab-eda:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jlab-geospatial:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jlab-network:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jlab-nlp:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jupyter_gpu_codeserver_proxy:4.118.0-5883649",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jupyterlab-gpu:4.5.7-cuda12.4-5883520",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jupyterlab-rsession-proxy:2.2.1-2-5611205",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/jupyter/jupyterlab:4.6.5-6060338",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/aiml/r/shiny:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/apache/superset:6.1.0-6054580",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/atlassian/bamboo-data-center/bamboo-server-lts:latest",
+   "first": "no_listener",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/atlassian/bitbucket-data-center/bitbucket-node-lts:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bdp/rda/shinyserver:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/beast-code/editors/services/component-editor-service:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/big-bang/sonarqube-9:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bigbang/cluster-auditor/opa-exporter:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-logstash:1.0.43_ubi9.6-5193280",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/blackduck/blackduck/blackduck-redis:2025.7.0_ubi9.6-5193534",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/blackduck/blackduck/rabbitmq:1.2.46_ubi9.6-5191389",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/cloudfit/ai/azure-function-container-v1:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/cloudfit/ai/enrichment-services-v1:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/coder/coder-enterprise/dashboard:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/collabora-code/collabora-code:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/confluent/zookeeper/cp-zookeeper-5.5.x:5.5.x",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/confluentinc/confluent-observer-container:3.4.0-6061361",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/cribl/cribl:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/elastic/package-registry/distribution:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/finassist/finassist-api:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/frontiertechnology/cortex-conductor/conductor-server:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-parse-aircraft:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-parse-munitions:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-parse-resupplies-transfers:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/frontiertechnology/cortex-functions/amp-transform-report:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/gradle/develocity/metrics-support:2025.3.3-4909285",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/gradle/develocity/metrics:2025.3.3-4908930",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/gradle/develocity/monitoring-mimir:2025.3.3-4910030",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/gradle/develocity/monitoring-promtail:2025.3.3-4909879",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/hpe/mldm/notebooks-user:v2.11.2-5451031",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/jfrog/artifactory/artifactory:latest",
+   "first": "no_tls_handshake",
+   "v4": "no_listener"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/jhu-apl/vortex/ui:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kcs/corestack/external-api:v2503-6060732",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kinetica/pathfinder/pathfinder:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kinetica/pathfinder/reveal:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubecost/kubecost-modeling:v0.2.3-5760776",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/katib-manager-rest-d06d5f7f7a7f:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/suggestion-grid-f254b775a9b1:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/suggestion-hyperband-7bed2cdbc7ad:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/suggestion-nasrl-57c6abf76193:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/suggestion-random-898462ec4f1a:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/katib/vizier-core-rest-dfd7c5cd1c1d:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kubeflow/metadata/ml_metadata_store_server-v0.21.1:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/fortify/wise:26.4.0.1-6060325",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/idol/dah:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/idol/dih:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/idol/mediaserver-speech:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/idol/mediaserver:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/microfocus/idol/qms:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/netwrix/changetracker/gen7hubservice:7.7.3",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/apache/active-mq-artemis:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/apache/atlas:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/apache/tika-tesseract:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/apache/tika:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/backstage/backstage:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/bigbang/podinfo:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/crossplane-contrib/provider-aws-efs:v2.9.4-6055912",
+   "first": "no_listener",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/elasticsearch-exporter:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/fluentd/fluentd-elasticsearch:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/grafana/mimir:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/grafana/tempo-query:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/harness/plugins/delegate:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/jenkins/jenkins:2.580.3-lts-6054610",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/jetstack/cert-manager-acmesolver:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/jupyter/jupyter_codeserver_proxy:4.118.0-ae.1-5883772",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/jupyter/jupyterlab:4.6.5-6059492",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kratos/difi/difi_validator:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/jaegertracing/all-in-one-1.9:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kubeflow-1.0.2/kdef/kiali/kiali-v0.16:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kubeflow/metadata-envoy:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kubeflow/ml-metadata-store-server:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/kubescape/host-scanner:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/mlflow/mlflow:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/moodle:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/nvidia/dcgm-exporter:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/owasp-zap/owasp-zap-stable:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "classical_x25519",
+   "ports": [
+    8080,
+    41815
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/prometheus/statsd-exporter:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/r/shiny:latest",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis6-alpine:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis6:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis7:7.2.17-6060900",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/traefik/traefik:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    80,
+    8080
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/ortussolutions/commandbox-adobe2018:1.2.1-6060087",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/ortussolutions/commandbox-lucee5:1.2.0-6060086",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/ortussolutions/commandbox:1.2.0-6059477",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pingdelegator:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    6443
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pingig:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pluralsh/plural/cloud-query:0.12.61-6061335",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pluralsh/plural/oci-auth:0.12.51-6061092",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/radiantone/zookeeper:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/radiusmethod/socketzero/receiver:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rancher-federal/rke2/coredns:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rancher-federal/rke2/defaultbackend-amd64:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/cert-manager-acmesolver:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mimir:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/podinfo:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/redis7:7.4.4",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/sentar/missionvalor/missionvalor-syslog-receiver:latest",
+   "first": "no_listener",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/soacloud/keip_route-webhook:0.11.0-6060492",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube8-developer:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube9-community:latest",
+   "first": "no_tls_handshake",
+   "v4": "exited"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-logstash:1.0.38_ubi9.3",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/synopsys/blackduck/blackduck-redis:2024.7.0_ubi9.3",
+   "first": "no_listener",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/synopsys/blackduck/rabbitmq:1.2.39_ubi9.3",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/tpc/tak/tak-server-fedhub:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/twistlock/console/console:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "p256_only",
+   "ports": [
+    8083,
+    8084
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/unified-platform/spark/spark-k8s:latest",
+   "first": "no_listener",
+   "v4": "no_tls_handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/usn-arms/coturn:latest",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/virtualitics/platform/telemetry:latest-122",
+   "first": "no_tls_handshake",
+   "v4": "timeout"
+  }
+ ],
+ "headline_c0": {
+  "wave1": {
+   "images": 805,
+   "status": {
+    "no_tls_handshake": 188,
+    "exited": 502,
+    "no_listener": 45,
+    "error": 23,
+    "timeout": 22,
+    "ok": 23,
+    "no_tls13": 2
+   }
+  },
+  "waves2_5": {
+   "images": 1808,
+   "status": {
+    "no_tls_handshake": 281,
+    "exited": 1283,
+    "error": 78,
+    "ok": 12,
+    "no_listener": 109,
+    "timeout": 42,
+    "no_tls13": 3
+   }
+  }
+ },
+ "newly_tls": [
+  {
+   "image": "consul:1.15.4",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "classical_x25519",
+   "ports": [
+    8503
+   ]
+  },
+  {
+   "image": "hashicorp/consul:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    8503
+   ]
+  },
+  {
+   "image": "hashicorp/vault:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "inconclusive",
+   "ports": [
+    8201
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/openbao/openbao:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "inconclusive",
+   "ports": [
+    8201
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/owasp-zap/owasp-zap-stable:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "classical_x25519",
+   "ports": [
+    8080,
+    41815
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/traefik/traefik:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    80,
+    8080
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pingdelegator:latest",
+   "first": "no_listener",
+   "v4": "ok",
+   "class": "hybrid_preferred",
+   "ports": [
+    6443
+   ]
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/twistlock/console/console:latest",
+   "first": "no_tls_handshake",
+   "v4": "ok",
+   "class": "p256_only",
+   "ports": [
+    8083,
+    8084
+   ]
+  }
+ ]
+}

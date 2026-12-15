@@ -27,3 +27,29 @@ Raw files: `g1/` (SHA256SUMS). Code: 2e19991 (Go probe offering X25519MLKEM768 t
 | Go client failed, P1 completed | 7 |
 
 **The 7 are all MySQL/MariaDB on port 3306 and are a bug in the Go probe, not the servers.** Its MySQL SSLRequest carried too few capability flags, so the server never switched to TLS ("first record does not look like a TLS handshake"). The fix is 6b97719: it sends OpenSSL's exact SSLRequest bytes, and it was checked against the stand-in listener. A rerun of the 18 MySQL/MariaDB/Percona rows with the fixed probe is queued.
+
+## C0 discovery re-check (harness v4)
+
+Raw files: `v4-disc/` (SHA256SUMS). Harness: `freeze/loop3-harness-v4` (3cb3e5e). Re-checked: the 713 C0 images that stayed up but showed no listener or no TLS on the old discovery (`corpus/loop3/rerun/c0-discovery-*.csv`). 104 images whose download failed in the main pass (Docker Hub and Registry1 network errors) were retried in a separate pass (`v4-disc-retry.csv`), and every retry downloaded. No image is left unmeasured. Scored by `analysis.disc_compare` (`v4-disc/DISC-COMPARE.json`).
+
+| First run → v4 | Images |
+|---|---|
+| unchanged | 545 (no TLS 392, no listener 153) |
+| no TLS or no listener → **timeout** (now inconclusive, never "no TLS") | 64 |
+| no listener → open port without TLS | 77 |
+| → **TLS found** | 8 |
+| → exited at start on this run | 18 |
+| no TLS → no listener | 1 |
+
+**The 8 newly found TLS servers** (discovery v2 waits for a stable set of listening sockets): hybrid: `hashicorp/consul:latest` (8503), Iron Bank Traefik (80, 8080), Iron Bank pingdelegator (6443); classical X25519: `consul:1.15.4` (8503), Iron Bank OWASP ZAP (8080, 41815); P-256 only: Iron Bank Twistlock console (8083, 8084); inconclusive: `hashicorp/vault:latest` and Iron Bank OpenBao on 8201, a cluster port that completes no handshake with an anonymous client.
+
+**C0 headline, per image, with the re-checked images' v4 status** (others keep the first run):
+
+| | TLS 1.3 up | open port, no TLS | no listener | timeout | exited | TLS without 1.3 | error (first run, not re-checked) |
+|---|---|---|---|---|---|---|---|
+| Wave 1 (805) | 23 | 188 | 45 | 22 | 502 | 2 | 23 |
+| Waves 2-5 (1,808) | 12 | 281 | 109 | 42 | 1,283 | 3 | 78 |
+
+## Second client, MySQL/MariaDB: root cause corrected
+
+The note above blamed the Go probe's SSLRequest bytes. That was wrong. The v2 rerun with OpenSSL's exact bytes (6b97719) still failed on all 12 MySQL/MariaDB 3306 endpoints (`g1/results-g1v2-mysql.jsonl`, `G1V2-MYSQL-COMPARE.json`). The real cause was in the harness: the Go client's pre-TLS step was chosen from the corpus row's STARTTLS override only, so a MySQL port with no override got none and sent a ClientHello straight into MySQL's greeting. OpenSSL's probe used the port map and was unaffected. Fixed in d0c1073 (the Go client now uses the same resolved protocol as OpenSSL, with a unit test). A rerun of the 35 MySQL, MariaDB, Percona and PostgreSQL rows is queued. No OpenSSL result changes: this affects only the second client.

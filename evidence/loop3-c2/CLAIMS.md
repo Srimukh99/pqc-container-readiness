@@ -42,11 +42,14 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | Frozen-harness rerun (v3) of all C2 and holdout servers | wave 1 now 95 TLS: 54 hybrid, 30 X25519, 11 P-256 only (+2 Grafana recovered by discovery v2); waves 2-5, proxies and holdout identical; holdout scores identical | `evidence/loop3-rerun/COMPARISON.md` |
 | Two readings in the rerun | 698 agree, 0 disagree | same |
 | Wave-1 C2 by publisher after the rerun (hybrid / X25519 / P-256 only), used in the manuscript's Figure 2 | Chainguard 7/0/0; other Docker Hub 25/5/1; Bitnami 8/12/2; Iron Bank 14/13/8 (95 servers) | `classify_v2` per image over `evidence/loop3-rerun/v3/results-v3-c2w1-w*.jsonl`, `publisher()` from `analysis/c2_summary.py` |
-| Second client (Go crypto/tls) on 255 C2 endpoints | 116 completed with the same group as OpenSSL P1, 0 with a different group; 77 neither completed; 7 Go-probe failures, all MySQL/MariaDB 3306 from a probe bug (fixed in 6b97719, rerun queued) | `evidence/loop3-rerun/g1/G1-COMPARE.json`, `COMPARISON.md` |
+| Second client (Go crypto/tls) on 255 C2 endpoints | 116 completed with the same group as OpenSSL P1, 0 with a different group; 77 neither completed; 7 Go-client failures, all MySQL/MariaDB 3306, from a harness bug (pre-TLS step chosen from the row override only; fixed in d0c1073, rerun queued); an earlier note blaming the probe's bytes was wrong | `evidence/loop3-rerun/g1/G1-COMPARE.json`, `COMPARISON.md` |
 
 | Server-side eBPF (bpftrace; Tetragon v1.7.0; eCapture v2.12.1), 53-row subset, predictions sealed before the run | 47 observed (6 no arm64 build); mechanism matches sealed prediction 43/47; Tetragon = bpftrace 42/42; eCapture ServerHello = probes 40/40, 0 disagree (7 no capture) | `evidence/loop3-ebpf/README.md`, `SUMMARY.md` |
 | ... PostgreSQL mechanism | 13-17: legacy single-curve call with prime256v1 (6/6); 18: server sets X25519:prime256v1 (3/3) | same |
 | ... MySQL mechanism | 8.0/8.4/9/Bitnami: server sets prime256v1:secp384r1:secp521r1, overriding the OS crypto policy; current `mysql:latest` sets a hybrid-first list and negotiates X25519MLKEM768 | same |
 | ... Chainguard | nginx and PostgreSQL 19 (OpenSSL 4): groups from Chainguard's openssl.cnf, post-quantum first | same |
+
+| C0 discovery re-check (v4) of 713 images | 8 newly found TLS servers (3 hybrid, 2 X25519, 1 P-256 only, 2 inconclusive); 64 now timeout (inconclusive); 77 no listener -> open port without TLS; every image measured after a retry pass | `evidence/loop3-rerun/v4-disc/DISC-COMPARE.json`, `COMPARISON.md` |
+| C0 headline per image after the re-check | wave 1 (805): TLS 1.3 up 23, no TLS 188, no listener 45, timeout 22, exited 502, no TLS 1.3 2, error 23; waves 2-5 (1,808): TLS 1.3 up 12, no TLS 281, no listener 109, timeout 42, exited 1,283, no TLS 1.3 3, error 78 | same |
 
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".
