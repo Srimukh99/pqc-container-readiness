@@ -7,7 +7,7 @@ NGINX_IMAGE=nginx:1.29@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9
 PROBE_IMAGE=alpine:3.22
 INGRESS_NGINX_IMAGE=registry.k8s.io/ingress-nginx/controller:v1.15.1
 TRAEFIK_IMAGE=traefik:v3.7
-ISTIO=istio/istioctl:latest
+ISTIO=istio/istioctl:1.31.0
 sub() { sed -e "s|NGINX_IMAGE|$NGINX_IMAGE|g; s|PROBE_IMAGE|$PROBE_IMAGE|g; s|INGRESS_NGINX_IMAGE|$INGRESS_NGINX_IMAGE|g; s|TRAEFIK_IMAGE|$TRAEFIK_IMAGE|g" "$1"; }
 D=$(cd "$(dirname "$0")" && pwd)
 {
