@@ -8,7 +8,7 @@ PROBE_IMAGE=alpine:3.22
 INGRESS_NGINX_IMAGE=registry.k8s.io/ingress-nginx/controller:v1.15.1
 TRAEFIK_IMAGE=traefik:v3.7
 ISTIO=istio/istioctl:1.31.0
-sub() { sed -e "s|NGINX_IMAGE|$NGINX_IMAGE|g; s|PROBE_IMAGE|$PROBE_IMAGE|g; s|INGRESS_NGINX_IMAGE|$INGRESS_NGINX_IMAGE|g; s|TRAEFIK_IMAGE|$TRAEFIK_IMAGE|g" "$1"; }
+sub() { sed -e "s|INGRESS_NGINX_IMAGE|$INGRESS_NGINX_IMAGE|g; s|TRAEFIK_IMAGE|$TRAEFIK_IMAGE|g; s|PROBE_IMAGE|$PROBE_IMAGE|g; s|NGINX_IMAGE|$NGINX_IMAGE|g" "$1"; }   # longest placeholder first
 D=$(cd "$(dirname "$0")" && pwd)
 {
 echo "== versions"; $K version 2>&1 | tail -2; docker run --rm $ISTIO version --remote=false 2>&1 | tail -1
