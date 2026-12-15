@@ -45,10 +45,13 @@ out = root / "p3.jsonl"
 done = {json.loads(s)["digest"] for s in out.read_text().splitlines()} if out.exists() else set()
 # Only retry explicitly selected failures. Never repeat a completed positive.
 if "--retry" in sys.argv:
-    prior = Path(sys.argv[sys.argv.index("--retry") + 1])
-    failures = {x["digest"] for x in map(json.loads, prior.read_text().splitlines())
-                if not x["passed"] and (x.get("error") or x["family"] in set(sys.argv[sys.argv.index("--retry")+2:]))}
-    rows = {k:v for k,v in rows.items() if k in failures}
+    previous = {}
+    for source in sys.argv[sys.argv.index("--retry")+1].split(","):
+        for x in map(json.loads, Path(source).read_text().splitlines()):
+            previous[x["digest"]] = x
+    families = set(sys.argv[sys.argv.index("--retry")+2:])
+    rows = {k:v for k,v in rows.items() if k in previous and not previous[k]["passed"]
+            and previous[k]["family"] in families}
 for i, (digest, r) in enumerate(sorted(rows.items(), key=lambda pair: pair[1]["image"].startswith("registry1.")), 1):
     if digest in done:
         continue

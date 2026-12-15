@@ -314,7 +314,7 @@ def m9_db(family, ref):
     if family == "scylladb":
         # https://docs.scylladb.com/manual/stable/operating-scylla/security/client-node-encryption.html
         return (f"{C} --memory 1536m --entrypoint scylla -- --options-file /certs/m9-scylla.yaml "
-                "--developer-mode 1 --overprovisioned --smp 1 --memory 750M")
+                "--developer-mode 1 --overprovisioned --smp 1 --memory 1250M")
     if family == "couchbase":
         # https://docs.couchbase.com/server/current/manage/manage-security/manage-console-access.html
         return C  # Built-in HTTPS console on 18091, node-generated certificate.
@@ -355,7 +355,7 @@ def m9_services(family, ref):
     if family == "postfix":
         # https://www.postfix.org/TLS_README.html#server_enable (wrapper mode per service)
         # https://www.postfix.org/postconf.1.html
-        return (f'{C} --user 0 --entrypoint sh -- -ec "postconf -e myhostname=target.lab '
+        return (f'{C} --user 0 --entrypoint sh -- -ec "postconf -e myhostname=target.lab inet_interfaces=all '
                 'smtpd_tls_cert_file=/certs/s.crt smtpd_tls_key_file=/certs/s.key && '
                 "postconf -M '465/inet=465 inet n - n - - smtpd -o smtpd_tls_wrappermode=yes "
                 "-o smtpd_tls_security_level=encrypt' && exec postfix start-fg\"")
@@ -423,7 +423,7 @@ def m9_java(family, ref):
         # https://pulsar.apache.org/docs/next/security-tls-transport/
         return "--memory 2g -e 'PULSAR_MEM=-Xms256m -Xmx768m -XX:MaxDirectMemorySize=512m' " + shell("cd /pulsar && printf '\\nwebServicePortTls=8443\\ntlsCertificateFilePath=/certs/s.crt"
                      "\\ntlsKeyFilePath=/certs/s.key\\ntlsTrustCertsFilePath=/certs/s.crt\\n' "
-                     ">> conf/standalone.conf && exec bin/pulsar standalone")
+                     ">> conf/standalone.conf && exec bin/pulsar standalone --no-functions-worker")
     if family == "activemq":
         # https://artemis.apache.org/components/artemis/documentation/latest/configuring-transports.html
         # https://artemis.apache.org/components/artemis/documentation/latest/docker.html
@@ -443,7 +443,7 @@ def m9_java(family, ref):
         # https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/
         # https://github.com/bitnami/containers/blob/main/bitnami/opensearch/README.md
         if "bitnami" in ref:
-            return (f"{C} --memory 2g -e OPENSEARCH_SECURITY_NODES_DN=CN=target -e OPENSEARCH_SECURITY_ADMIN_DN=CN=admin -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
+            return (f"{C} --memory 2g -e OPENSEARCH_SECURITY_NODES_DN=CN=target -e OPENSEARCH_SECURITY_ADMIN_DN=CN=admin -e OPENSEARCH_SECURITY_ADMIN_CERT_LOCATION=/certs/s.crt -e OPENSEARCH_SECURITY_ADMIN_KEY_LOCATION=/certs/s.key -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
                     f"-e OPENSEARCH_PASSWORD={PW}Z9! -e OPENSEARCH_KEYSTORE_LOCATION=/certs/s.p12 "
                     "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/s.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
                     "-e OPENSEARCH_TRUSTSTORE_PASSWORD=changeit")

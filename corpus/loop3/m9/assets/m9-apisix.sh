@@ -1,6 +1,7 @@
 set -eu
 if [ -d /opt/bitnami/apisix/conf ]; then
     cd /opt/bitnami/apisix
+    mkdir -p logs
 else
     cd /usr/local/apisix
 fi
