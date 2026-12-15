@@ -298,7 +298,7 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         libs = mapped_libs(maps)
         rec.update(libs_mapped=libs, exe=exe, openssl_static=not libs)
         go = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "sh", "-c",
-                 f"grep -c 'Go buildinf' /proc/{pid}/root{exe} || true").stdout.strip() not in ("", "0")
+                 f"readelf -S /proc/{pid}/root{exe} 2>&1 | grep -c go.buildinfo || true").stdout.strip() not in ("", "0")
         rec["go_binary"] = go
         hooked = "ssl" in libs   # bpftrace and Tetragon hook libssl; without it they have nothing to observe
         if hooked:
@@ -341,7 +341,7 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
                        ).stdout.strip()
             lib2 = libs.get("ssl")
             mod = (["tls", f"--libssl=/proc/{pid2}/root{lib2}"] if lib2 else
-                   ["gotls", f"--elfpath=/proc/{pid2}/root{exe}"] if go else None)
+                   ["gotls", f"--elfpath=/proc/{pid2}/root{exe}"])   # not Go: eCapture fails and says so
         if ecapture_image and found and mod:
             _sh("docker", "run", "-d", "--name", ec_name, *PRIV, "--network", "host", "-v", f"{raw_dir}:/raw",
                 ecapture_image, *mod, "-m", "pcap", "-i", veth or "eth0", f"--pcapfile=/raw/{tag}.pcapng")
