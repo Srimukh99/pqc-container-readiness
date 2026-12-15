@@ -63,4 +63,6 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | Kubernetes termination point (same nginx:1.29 backend; in-cluster OpenSSL 3.5 client; ClusterIP only) | app TLS: hybrid; app P-256-only: P-256; ingress-nginx v1.15.1 (also in front of the P-256-only app): hybrid; Traefik v3.7: hybrid; Istio 1.31 ingress gateway: X25519 (hybrid-only offer fails); Istio 1.31 sidecar STRICT mTLS: X25519 via HelloRetryRequest (hybrid-only fails) | `evidence/loop3-k8s/README.md`, `results.jsonl`, `mesh-direct.txt` |
 
+| Istio 1.31 causal test: meshConfig.tlsDefaults.ecdhCurves=[X25519MLKEM768, X25519], then reverted | ingress gateway: X25519 -> X25519MLKEM768 -> X25519 (hybrid-alone offer: fails -> completes -> fails); sidecar STRICT mTLS: X25519 in all three runs; all sealed predictions met | `evidence/loop3-k8s/README.md` (M10b), `istio-causal/` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".

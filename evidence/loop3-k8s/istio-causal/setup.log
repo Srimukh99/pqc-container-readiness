@@ -1,0 +1,69 @@
+19904a19905,19908
+>     tlsDefaults:
+>       ecdhCurves:
+>       - X25519MLKEM768
+>       - X25519
+22934c22938,22944
+<         "enablePrometheusMerge": true
+---
+>         "enablePrometheusMerge": true,
+>         "tlsDefaults": {
+>           "ecdhCurves": [
+>             "X25519MLKEM768",
+>             "X25519"
+>           ]
+>         }
+23019a23030,23037
+>       "meshConfig": {
+>         "tlsDefaults": {
+>           "ecdhCurves": [
+>             "X25519MLKEM768",
+>             "X25519"
+>           ]
+>         }
+>       },
+namespace/pqc-k8s created
+namespace/istio-system created
+namespace/pqc-mesh created
+secret/lab-tls created
+secret/lab-tls created
+secret/lab-tls created
+pod/probe created
+deployment "istiod" successfully rolled out
+deployment "istio-ingressgateway" successfully rolled out
+Warning: resource namespaces/pqc-mesh is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/pqc-mesh configured
+peerauthentication.security.istio.io/strict created
+deployment.apps/backend-http created
+service/backend-http created
+pod/mesh-client created
+gateway.networking.istio.io/lab-gw created
+virtualservice.networking.istio.io/lab-vs created
+Waiting for deployment "backend-http" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend-http" successfully rolled out
+pod/probe condition met
+deployment.apps/istiod restarted
+deployment.apps/istio-ingressgateway restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+deployment "istio-ingressgateway" successfully rolled out
+deployment.apps/backend-http restarted
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+deployment "backend-http" successfully rolled out
+tlsDefaults:
+  ecdhCurves:
+  - X25519MLKEM768
+  - X25519
+deployment.apps/istiod restarted
+deployment.apps/istio-ingressgateway restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+deployment "istio-ingressgateway" successfully rolled out
+deployment.apps/backend-http restarted
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+deployment "backend-http" successfully rolled out
+0

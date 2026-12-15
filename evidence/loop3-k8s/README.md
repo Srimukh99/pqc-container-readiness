@@ -52,3 +52,27 @@ An in-pod packet capture of sidecar-to-sidecar traffic captured nothing (`mesh-s
 **Limits.**
 - One node, one backend product, one release of each front layer, default settings only.
 - ingress-nginx v1.15.1 is the project's final release. It was retired in March 2026 but is still widely deployed.
+
+## M10b: turning the hybrid on in Istio (causal test)
+
+**Method.** One Istio setting changed, with predictions sealed first (`ISTIO-CAUSAL-PREDICTIONS.md`):
+`meshConfig.tlsDefaults.ecdhCurves = [X25519MLKEM768, X25519]`, applied with istioctl 1.31.0 and then reverted.
+- Order: default → set → default again.
+- Same cluster, images, backend and probes.
+- The group is read from each ServerHello (`-trace`).
+- Raw files: `istio-causal/` (SHA256SUMS). The setting's presence and removal are recorded in `setup.log`.
+
+| Target | Offer | Default | ecdhCurves set | Default again |
+|---|---|---|---|---|
+| Ingress gateway | hybrid first | X25519 | **X25519MLKEM768** | X25519 |
+| Ingress gateway | classical | X25519 | X25519 | X25519 |
+| Ingress gateway | hybrid alone | no handshake | **X25519MLKEM768** | no handshake |
+| Sidecar, STRICT mTLS | hybrid first | X25519 | X25519 | X25519 |
+| Sidecar, STRICT mTLS | hybrid alone | no handshake | no handshake | no handshake |
+
+**All predictions were met.**
+- **Gateway:** the one mesh-wide setting turns the hybrid on at the ingress gateway, and reverting it turns it off.
+- **Mesh:** the same setting leaves sidecar-to-sidecar mutual TLS classical. That matches its documented scope
+  (non-mesh TLS only).
+- **Consequence:** on Istio 1.31, traffic inside the mesh stays classical even when the operator has turned on
+  post-quantum key exchange for the mesh's ingress.
