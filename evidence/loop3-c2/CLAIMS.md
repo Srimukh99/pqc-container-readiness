@@ -61,4 +61,6 @@ Every C2 number used in the paper, README or messages must appear here, produced
 
 | CBOM key-exchange claim by layer vs 179 C2 images (NOT blind: rules written after measurement) | released tools 0 covered; library only 128/168 correct, 37 false PQ; + config v1 122/170; + app v1 130/161; + config v2 145/171; + config v2 + app 149/162 (92%), 7 false PQ, 6 false classical, 17 unknown | `evidence/loop3-m6/README.md`, `LAYERS.json` |
 
+| Kubernetes termination point (same nginx:1.29 backend; in-cluster OpenSSL 3.5 client; ClusterIP only) | app TLS: hybrid; app P-256-only: P-256; ingress-nginx v1.15.1 (also in front of the P-256-only app): hybrid; Traefik v3.7: hybrid; Istio 1.31 ingress gateway: X25519 (hybrid-only offer fails); Istio 1.31 sidecar STRICT mTLS: X25519 via HelloRetryRequest (hybrid-only fails) | `evidence/loop3-k8s/README.md`, `results.jsonl`, `mesh-direct.txt` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".

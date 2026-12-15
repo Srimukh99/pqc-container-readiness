@@ -1,0 +1,18 @@
+{"scenario":"app-tls","target":"backend-tls.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519MLKEM768:X25519","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"app-tls","target":"backend-tls.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519:secp256r1","completed":1,"group":"X25519"}
+{"scenario":"app-tls","target":"backend-tls.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519MLKEM768","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"app-tls-p256","target":"backend-p256.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519MLKEM768:X25519","completed":0,"group":""}
+{"scenario":"app-tls-p256","target":"backend-p256.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519:secp256r1","completed":1,"group":"ECDH prime256v1"}
+{"scenario":"app-tls-p256","target":"backend-p256.pqc-k8s.svc.cluster.local","sni":"backend","offer":"X25519MLKEM768","completed":0,"group":""}
+{"scenario":"ingress-nginx-to-http","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-http.lab","offer":"X25519MLKEM768:X25519","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"ingress-nginx-to-http","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-http.lab","offer":"X25519:secp256r1","completed":1,"group":"X25519"}
+{"scenario":"ingress-nginx-to-http","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-http.lab","offer":"X25519MLKEM768","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"ingress-nginx-to-p256-app","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-p256.lab","offer":"X25519MLKEM768:X25519","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"ingress-nginx-to-p256-app","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-p256.lab","offer":"X25519:secp256r1","completed":1,"group":"X25519"}
+{"scenario":"ingress-nginx-to-p256-app","target":"ingress-nginx.pqc-ingress.svc.cluster.local","sni":"nginx-p256.lab","offer":"X25519MLKEM768","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"traefik-to-http","target":"traefik.pqc-ingress.svc.cluster.local","sni":"traefik-http.lab","offer":"X25519MLKEM768:X25519","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"traefik-to-http","target":"traefik.pqc-ingress.svc.cluster.local","sni":"traefik-http.lab","offer":"X25519:secp256r1","completed":1,"group":"X25519"}
+{"scenario":"traefik-to-http","target":"traefik.pqc-ingress.svc.cluster.local","sni":"traefik-http.lab","offer":"X25519MLKEM768","completed":1,"group":"X25519MLKEM768"}
+{"scenario":"istio-gateway-to-http","target":"istio-ingressgateway.istio-system.svc.cluster.local","sni":"istio.lab","offer":"X25519MLKEM768:X25519","completed":1,"group":"X25519"}
+{"scenario":"istio-gateway-to-http","target":"istio-ingressgateway.istio-system.svc.cluster.local","sni":"istio.lab","offer":"X25519:secp256r1","completed":1,"group":"X25519"}
+{"scenario":"istio-gateway-to-http","target":"istio-ingressgateway.istio-system.svc.cluster.local","sni":"istio.lab","offer":"X25519MLKEM768","completed":0,"group":""}

@@ -1,0 +1,82 @@
+== versions
+Kustomize Version: v5.8.1
+Server Version: v1.36.1
+client version: 1.31.0
+namespace/pqc-k8s created
+configmap/nginx-tls created
+configmap/nginx-tls-p256 created
+deployment.apps/backend-tls created
+deployment.apps/backend-p256 created
+deployment.apps/backend-http created
+service/backend-tls created
+service/backend-p256 created
+service/backend-http created
+pod/probe created
+secret/lab-tls created
+namespace/pqc-ingress created
+secret/lab-tls created
+namespace/pqc-mesh created
+secret/lab-tls created
+namespace/istio-system created
+secret/lab-tls created
+Warning: resource namespaces/pqc-ingress is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/pqc-ingress configured
+serviceaccount/ingress created
+clusterrole.rbac.authorization.k8s.io/pqc-ingress created
+clusterrolebinding.rbac.authorization.k8s.io/pqc-ingress created
+ingressclass.networking.k8s.io/nginx created
+ingressclass.networking.k8s.io/traefik created
+deployment.apps/ingress-nginx created
+service/ingress-nginx created
+deployment.apps/traefik created
+service/traefik created
+0
+deployment "istiod" successfully rolled out
+deployment "istio-ingressgateway" successfully rolled out
+ingress.networking.k8s.io/via-nginx-http created
+ingress.networking.k8s.io/via-nginx-p256 created
+ingress.networking.k8s.io/via-traefik-http created
+Warning: resource namespaces/pqc-mesh is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/pqc-mesh configured
+peerauthentication.security.istio.io/strict created
+deployment.apps/backend-http created
+service/backend-http created
+pod/mesh-client created
+gateway.networking.istio.io/lab-gw created
+virtualservice.networking.istio.io/lab-vs created
+deployment "backend-tls" successfully rolled out
+deployment "backend-p256" successfully rolled out
+deployment "backend-http" successfully rolled out
+deployment "ingress-nginx" successfully rolled out
+deployment "traefik" successfully rolled out
+Waiting for deployment "backend-http" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend-http" successfully rolled out
+pod/probe condition met
+pod/mesh-client condition met
+== services (all must be ClusterIP)
+default kubernetes ClusterIP
+istio-system istio-ingressgateway ClusterIP
+istio-system istiod ClusterIP
+kube-system kube-dns ClusterIP
+pqc-ingress ingress-nginx ClusterIP
+pqc-ingress traefik ClusterIP
+pqc-k8s backend-http ClusterIP
+pqc-k8s backend-p256 ClusterIP
+pqc-k8s backend-tls ClusterIP
+pqc-mesh backend-http ClusterIP
+== image digests
+docker.io/istio/pilot:1.31.0 docker.io/istio/pilot@sha256:1192eb50869b4024d7fbebded9c58daf351d3f9bf675bb89f7e9016598653716
+docker.io/istio/proxyv2:1.31.0 docker.io/istio/proxyv2@sha256:e3b973cce2442c2883188d8cf839dff8a21075fab0e00e5079df6ef28c9caf17
+docker.io/kindest/kindnetd:v20260528-9350166c sha256:f2ede2b789a61a39eac89ac5e6eeebd80acc122fdc106d71035dafe754edc5d0
+docker.io/kindest/local-path-provisioner:v20260521-9fb22683 sha256:3501a03785a84b6253f61a2afca39659be40c654c4536df30c15ec81cb9ac452
+docker.io/library/alpine:3.22 docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+docker.io/library/traefik:v3.7 docker.io/library/traefik@sha256:bf60d74737622fa3afae634d6d438eb3504befd8c31ea0d89728455e66f57cc2
+registry.k8s.io/coredns/coredns:v1.14.2 sha256:fe81a497e85f174f8d7d5739d14f5184141f4e80596977ff8f838d7062fecf02
+registry.k8s.io/etcd:3.6.8-0 sha256:6da6ea097b38456d060e6abd1a262e031a62a7fc7b8d8ea29ac2c76e49ac188b
+registry.k8s.io/ingress-nginx/controller:v1.15.1 registry.k8s.io/ingress-nginx/controller@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+registry.k8s.io/kube-apiserver-arm64:v1.36.1 docker.io/library/import-2026-06-02@sha256:e323e9cc96bda6e0b3d49bc2558a6d4af30273a256e18fe69c970f549ca18192
+registry.k8s.io/kube-controller-manager-arm64:v1.36.1 docker.io/library/import-2026-06-02@sha256:ebf066f959e8e672ecbe20fbc4d48c8e0534b1c4074c7b7c840189e96984c9ba
+registry.k8s.io/kube-proxy-arm64:v1.36.1 docker.io/library/import-2026-06-02@sha256:83e4c9a1483100194e929e8075ed88e1634b784538579805b81f61bef00cc6ae
+registry.k8s.io/kube-scheduler-arm64:v1.36.1 docker.io/library/import-2026-06-02@sha256:611443e0c4043c8aed8ce2284f7058830427df365a336718d070238dcb5ddd74
+sha256:8524ce6c9242ecdadb2974f0924ce4dd02f04d46915d5a0076eeccc0208cd6f8 docker.io/library/nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+docker.io/istio/pilot:1.31.0

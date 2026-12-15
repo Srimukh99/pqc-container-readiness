@@ -1,0 +1,28 @@
+== istio objects
+NAMESPACE   NAME                                 AGE
+pqc-mesh    gateway.networking.istio.io/lab-gw   25m
+
+NAMESPACE   NAME                                        GATEWAYS     HOSTS           AGE
+pqc-mesh    virtualservice.networking.istio.io/lab-vs   ["lab-gw"]   ["istio.lab"]   25m
+
+NAMESPACE   NAME                                          MODE     AGE
+pqc-mesh    peerauthentication.security.istio.io/strict   STRICT   25m
+== gateway proxy listeners
+2026-12-15T10:30:46.099191Z	info	Starting proxy agent
+2026-12-15T10:30:46.099235Z	info	Envoy command: [-c etc/istio/proxy/envoy-rev.json --drain-time-s 45 --drain-strategy immediate --local-address-ip-version v4 --file-flush-interval-msec 1000 --disable-hot-restart --allow-unknown-static-fields -l warning --component-log-level misc:error --skip-deprecated-logs --concurrency 2]
+2026-12-15T10:30:46.099965Z	info	sds	Starting SDS grpc server
+2026-12-15T10:30:46.099985Z	info	sds	Starting SDS server for workload certificates, will listen on "var/run/secrets/workload-spiffe-uds/socket"
+2026-12-15T10:30:46.145355Z	info	xdsproxy	connected to delta upstream XDS server: istiod.istio-system.svc:15012	id=1
+2026-12-15T10:30:46.152815Z	info	ads	ADS: new connection for node:1
+2026-12-15T10:30:46.153082Z	info	ads	ADS: new connection for node:2
+2026-12-15T10:30:46.159057Z	info	cache	generated new workload certificate	resourceName=default latency=59.276333ms ttl=23h59m59.840944154s
+2026-12-15T10:30:46.159075Z	info	cache	Root cert has changed, start rotating root cert
+2026-12-15T10:30:46.159089Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.840911154s
+2026-12-15T10:30:46.159095Z	info	cache	returned workload certificate from cache	ttl=23h59m59.840904946s
+2026-12-15T10:30:46.159196Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.840803904s
+2026-12-15T10:30:46.159255Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.840744821s
+2026-12-15T10:30:46.278563Z	info	Readiness succeeded in 386.247542ms
+2026-12-15T10:30:46.278778Z	info	Envoy proxy is ready
+== mesh pods (sidecar present?)
+backend-http-766dd9df48-m2ql8 nginx,
+mesh-client client,

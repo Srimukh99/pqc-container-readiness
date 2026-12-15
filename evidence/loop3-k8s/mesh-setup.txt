@@ -1,0 +1,14 @@
+namespace/pqc-mesh not labeled
+mutatingwebhookconfiguration.admissionregistration.k8s.io/istio-sidecar-injector
+deployment.apps/backend-http restarted
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-http" rollout to finish: 1 old replicas are pending termination...
+deployment "backend-http" successfully rolled out
+pod "mesh-client" deleted from pqc-mesh namespace
+pod/mesh-client created
+pod/mesh-client condition met
+== mesh pods
+backend-http-cf5c668f-2wl9n nginx,
+mesh-client client,
+== proxy image
+docker.io/library/alpine:3.22 docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f

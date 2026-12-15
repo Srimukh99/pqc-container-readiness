@@ -1,0 +1,87 @@
+### app-tls X25519MLKEM768:X25519
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### app-tls X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### app-tls X25519MLKEM768
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### app-tls-p256 X25519MLKEM768:X25519
+203D23B4FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
+Negotiated TLS1.3 group: <NULL>
+New, (NONE), Cipher is (NONE)
+### app-tls-p256 X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: ECDH, prime256v1, 256 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### app-tls-p256 X25519MLKEM768
+20DD70BDFFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
+Negotiated TLS1.3 group: <NULL>
+New, (NONE), Cipher is (NONE)
+### ingress-nginx-to-http X25519MLKEM768:X25519
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### ingress-nginx-to-http X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### ingress-nginx-to-http X25519MLKEM768
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### ingress-nginx-to-p256-app X25519MLKEM768:X25519
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### ingress-nginx-to-p256-app X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### ingress-nginx-to-p256-app X25519MLKEM768
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### traefik-to-http X25519MLKEM768:X25519
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+### traefik-to-http X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+### traefik-to-http X25519MLKEM768
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+### istio-gateway-to-http X25519MLKEM768:X25519
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### istio-gateway-to-http X25519:secp256r1
+verify error:num=18:self-signed certificate
+Peer Temp Key: X25519, 253 bits
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+### istio-gateway-to-http X25519MLKEM768
+20BDB3A1FFFF0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
+Negotiated TLS1.3 group: <NULL>
+New, (NONE), Cipher is (NONE)
