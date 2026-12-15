@@ -409,9 +409,10 @@ def m9_java(family, ref):
             return (f"{C} -e ALLOW_ANONYMOUS_LOGIN=yes -e ZOO_TLS_CLIENT_ENABLE=yes "
                     "-e ZOO_TLS_CLIENT_KEYSTORE_TYPE=PKCS12 -e ZOO_TLS_CLIENT_TRUSTSTORE_TYPE=PKCS12 "
                     "-e ZOO_TLS_PORT_NUMBER=8443 -e ZOO_TLS_CLIENT_KEYSTORE_FILE=/certs/s.p12 "
-                    "-e ZOO_TLS_CLIENT_KEYSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_TRUSTSTORE_FILE=/certs/s.p12 "
+                    "-e ZOO_TLS_CLIENT_KEYSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_TRUSTSTORE_FILE=/certs/m9-trust.p12 "
                     "-e ZOO_TLS_CLIENT_TRUSTSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_AUTH=none")
-        return UPSTREAM["zookeeper"]
+        return UPSTREAM["zookeeper"].replace("ssl.trustStore.location=/certs/s.p12",
+                                             "ssl.trustStore.location=/certs/m9-trust.p12")
     if family == "kafka":
         # https://kafka.apache.org/40/configuration/broker-configs/
         # https://kafka.apache.org/39/operations/kraft/
@@ -430,6 +431,8 @@ def m9_java(family, ref):
         if "artemis" in ref:
             return f"{C} -v {{CERTS}}/m9-artemis.xml:/var/lib/artemis-instance/etc-override/broker.xml:ro"
         # https://activemq.apache.org/components/classic/documentation/how-do-i-use-ssl
+        if ref.startswith("registry1."):
+            return shell("exec /apache-activemq/bin/activemq console xbean:file:/certs/m9-activemq.xml")
         return shell('exec "${ACTIVEMQ_HOME:-/opt/apache-activemq}/bin/activemq" console xbean:file:/certs/m9-activemq.xml')
     if family == "wildfly":
         # https://docs.wildfly.org/26/WildFly_Elytron_Security.html (applicationKS, applicationSSC)
@@ -445,7 +448,7 @@ def m9_java(family, ref):
         if "bitnami" in ref:
             return (f"{C} --memory 2g -e OPENSEARCH_SECURITY_NODES_DN=CN=target -e OPENSEARCH_SECURITY_ADMIN_DN=CN=admin -e OPENSEARCH_SECURITY_ADMIN_CERT_LOCATION=/certs/s.crt -e OPENSEARCH_SECURITY_ADMIN_KEY_LOCATION=/certs/s.key -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
                     f"-e OPENSEARCH_PASSWORD={PW}Z9! -e OPENSEARCH_KEYSTORE_LOCATION=/certs/s.p12 "
-                    "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/s.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
+                    "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/m9-trust.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
                     "-e OPENSEARCH_TRUSTSTORE_PASSWORD=changeit")
         # Vendor demo security plugin generates its own lab TLS configuration.
         return f"--memory 2g -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' -e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9!"

@@ -88,7 +88,7 @@ for i, (digest, r) in enumerate(sorted(rows.items(), key=lambda pair: pair[1]["i
         record["passed"] = any(_verdict(x, "P3").startswith("selected:") for x in results)
         record["results"] = [json.loads(x.to_json()) for x in results]
     except (harness.d.DockerError, subprocess.SubprocessError, RuntimeError) as e:
-        record["error"] = str(e)[:500]
+        record["error"] = str(e).split("?", 1)[0][:240]
     print("pass" if record["passed"] else record.get("error", "review"), flush=True)
     with out.open("a") as f:
         print(json.dumps(record), file=f, flush=True)
