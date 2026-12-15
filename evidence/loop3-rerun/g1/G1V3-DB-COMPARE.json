@@ -1,0 +1,9 @@
+{
+ "records": 42,
+ "images": 35,
+ "categories": {
+  "both_no_handshake": 23,
+  "agree": 18
+ },
+ "to_explain": []
+}
