@@ -295,6 +295,8 @@ def m9_metrics(family, ref):
         if family == "tempo":
             return C + " -- -config.file=/certs/m9-tempo.yml"
         cfg = " -config.file=/etc/loki/local-config.yaml" if family == "loki" else ""
+        if family == "loki" and ref.startswith("registry1."):
+            cfg = " -config.file=/certs/m9-loki.yaml"
         return C + " -w /tmp --" + cfg + " -server.http-tls-cert-path=/certs/s.crt -server.http-tls-key-path=/certs/s.key"
 
 
@@ -365,7 +367,7 @@ def m9_services(family, ref):
     if family == "apisix":
         # https://apisix.apache.org/docs/apisix/deployment-modes/#standalone
         # https://apisix.apache.org/docs/apisix/FAQ/ (fallback_sni)
-        return C + (" --user 0" if "bitnami" in ref else "") + " --entrypoint sh -- /certs/m9-apisix.sh"
+        return C + (" --user 0" if "bitnami" in ref or "dcs-apisix" in ref else "") + " --entrypoint sh -- /certs/m9-apisix.sh"
     if family == "fluent":
         # https://docs.fluentbit.io/manual/administration/transport-security
         binary = "fluent-bit" if "bitnamilegacy/" in ref else "/fluent-bit/bin/fluent-bit"
@@ -451,6 +453,10 @@ def m9_java(family, ref):
                     "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/m9-trust.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
                     "-e OPENSEARCH_TRUSTSTORE_PASSWORD=changeit")
         # Vendor demo security plugin generates its own lab TLS configuration.
+        if "malcolm/opensearch" in ref:
+            return ("--memory 2g --user 1000 --entrypoint /usr/share/opensearch/opensearch-docker-entrypoint.sh "
+                    f"-e discovery.type=single-node -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' "
+                    f"-e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9! -- opensearch")
         return f"--memory 2g -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' -e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9!"
     if family == "emqx":
         # https://docs.emqx.com/en/emqx/latest/network/emqx-mqtt-tls.html

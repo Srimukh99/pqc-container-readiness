@@ -4,6 +4,8 @@ if [ -d /opt/bitnami/apisix/conf ]; then
     mkdir -p logs
 else
     cd /usr/local/apisix
+    mkdir -p conf logs
+    export PATH="$PWD/bin:$PATH"
 fi
 cat > conf/config.yaml <<'YAML'
 apisix:
