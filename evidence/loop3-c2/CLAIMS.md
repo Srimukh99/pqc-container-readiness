@@ -52,4 +52,7 @@ Every C2 number used in the paper, README or messages must appear here, produced
 | C0 discovery re-check (v4) of 713 images | 8 newly found TLS servers (3 hybrid, 2 X25519, 1 P-256 only, 2 inconclusive); 64 now timeout (inconclusive); 77 no listener -> open port without TLS; every image measured after a retry pass | `evidence/loop3-rerun/v4-disc/DISC-COMPARE.json`, `COMPARISON.md` |
 | C0 headline per image after the re-check | wave 1 (805): TLS 1.3 up 23, no TLS 188, no listener 45, timeout 22, exited 502, no TLS 1.3 2, error 23; waves 2-5 (1,808): TLS 1.3 up 12, no TLS 281, no listener 109, timeout 42, exited 1,283, no TLS 1.3 3, error 78 | same |
 
+| M4 causal test (same image, library, certificate and probes; one setting changed, then reverted; eBPF on every run) | PostgreSQL 18 and 18-alpine: X25519 -> X25519MLKEM768 with ssl_groups=X25519MLKEM768:X25519:prime256v1 -> X25519 on revert; nginx 1.29: hybrid -> P-256 only with ssl_ecdh_curve prime256v1 -> hybrid on revert; 9 of 9 PostgreSQL-18/nginx runs as predicted | `evidence/loop3-m4/RESULTS.md` |
+| ... PostgreSQL 16 and 17 | cannot be configured to the hybrid or to X25519: the server refuses to start (FATAL "unrecognized curve name" / "could not create key"); secp384r1 starts. Prediction for X25519 was wrong (predicted it would work) | same, `results/m4-pglogs.txt` |
+
 Corrections to numbers given earlier in conversation: "21 P-256-only images" was a partial count during the run; the full count is 25 (21 Iron Bank). The CNSA count is 29 endpoints with P5 (13 also P4), not "16 hybrid + 13 pure".

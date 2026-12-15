@@ -1,0 +1,8 @@
+code=74818c2cb146e868ea1c5739a09c72b7efcc8851 start=2026-12-15T05:11:23Z
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/riitlpi7wb46c6xunwik07pta
+bpftrace v0.23.3
+sha256:ac328c1de5f13e991d2092ff86bc895b5b1d0e4580c220f664633b6382b179d5
+docker.io/gojue/ecapture@sha256:1cec6b9cc0932f18162e09e128b051e4385a5471a27be46184262a7972dfb80c
+quay.io/cilium/tetragon@sha256:deda51c3f88e4d26b4d76c99ea207f2b05f9e40c210e0f04a37ca632ab7bf527
+eCapture version:	linux_arm64:v2.12.1:7.0.0-1018-aws
+Darwin Srimukhs-MacBook-Air.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:03 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8132 x86_64
