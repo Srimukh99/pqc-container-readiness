@@ -1,0 +1,245 @@
+{
+ "rule_doc": "Loop 3 M8: predictions for the eBPF observation, sealed before the run.\n\nWhat each server tells the TLS library about key-exchange groups (groups_set_by), from each product's documented\nbehaviour, not from the wire results:\n  nginx      ssl_ecdh_curve defaults to \"auto\" since 1.11.0 -> no group call -> library_default\n  PostgreSQL <= 17: ssl_ecdh_curve (default prime256v1) applied with SSL_CTX_set_tmp_ecdh -> legacy_ecdh [prime256v1]\n             >= 18: ssl_groups (default \"X25519:prime256v1\") applied with SSL_CTX_set1_groups_list -> app\n  MySQL      the server sets its own group list (no X25519) -> app, list without X25519\n  MariaDB, Redis, Valkey, MongoDB, HAProxy (no curves/groups option in our recipes) -> library_default\n  RabbitMQ   TLS runs in Erlang's ssl application, not libssl -> unobserved\n  Go servers (Traefik, Caddy, Consul, Vault) crypto/tls in the binary, no libssl -> unobserved; eCapture's ServerHello\n             group must equal the wire P1 group\n  controls   from controls-loop3.csv expectations\nAgreement predictions for every observed row: Tetragon's cmd-92 group lists == bpftrace's (all origins), and\neCapture's ServerHello group == the frozen probe's P1 group.",
+ "agreement": {
+  "tetragon_lists_equal_bpftrace": true,
+  "ecapture_serverhello_equals_wire_p1": true
+ },
+ "predictions": {
+  "pqcr-syn/nginx-trixie:test": {
+   "groups_set_by": "library_default",
+   "basis": "control expectation"
+  },
+  "pqcr-syn/nginx-bookworm:test": {
+   "groups_set_by": "library_default",
+   "basis": "control expectation"
+  },
+  "pqcr-syn/nginx-trixie-classical-override:test": {
+   "groups_set_by": "app",
+   "app_group_list": "X25519:prime256v1",
+   "basis": "control expectation"
+  },
+  "pqcr-syn/nginx-trixie-p256only:test": {
+   "groups_set_by": "app",
+   "app_group_list": "prime256v1",
+   "basis": "control expectation"
+  },
+  "nginx:latest@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "nginx:1.29@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "nginx:1.27@sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "nginx:1.25@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "nginx:1.26-alpine@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "cgr.dev/chainguard/nginx:latest@sha256:0116459d97c4e1556bd987c32075802d49d4b64b90e4f4f0acf9c438fe20953f": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "bitnamilegacy/nginx:latest@sha256:fb10fc2fe49fd24a4e86b59b76b48cc054cd857fde663a5f4bf48ac97492445c": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "registry1.dso.mil/ironbank/nginx:1.27.5@sha256:25afdb82f6b804fd1379da39fd5c7ada714b49728b020daccbc28b34dce2fd89": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "registry1.dso.mil/ironbank/opensource/nginx/nginx:latest@sha256:2e260a62b5d6ce220f0992489a57b9dae9e5a564f93d3c3fd2592d11f083ee41": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "postgres:13@sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "postgres:15@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328": {
+   "groups_set_by": "app",
+   "app_group_list": "X25519:prime256v1",
+   "basis": "PG18 ssl_groups default"
+  },
+  "postgres:latest@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e": {
+   "groups_set_by": "app",
+   "app_group_list": "X25519:prime256v1",
+   "basis": "PG18 ssl_groups default"
+  },
+  "postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58": {
+   "groups_set_by": "app",
+   "app_group_list": "X25519:prime256v1",
+   "basis": "PG18 ssl_groups default"
+  },
+  "postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "cgr.dev/chainguard/postgres:latest@sha256:5d1bd682cf87aedf577e8ed387f8980ac36dc2de3efbb73951e4dd2818cdb134": {
+   "groups_set_by": "app",
+   "app_group_list": "X25519:prime256v1",
+   "basis": "PG18 ssl_groups default"
+  },
+  "registry1.dso.mil/ironbank/bitnami/postgres:16.6.0@sha256:cb763f292afb88715d9ec98133de51c54fbd5357f67c1f320e2e0bd0a47a2620": {
+   "groups_set_by": "legacy_ecdh",
+   "legacy_curve": "prime256v1",
+   "basis": "PG<=17 ssl_ecdh_curve default"
+  },
+  "mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b": {
+   "groups_set_by": "app",
+   "list_has_x25519": false,
+   "basis": "MySQL server sets its own group list"
+  },
+  "mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378": {
+   "groups_set_by": "app",
+   "list_has_x25519": false,
+   "basis": "MySQL server sets its own group list"
+  },
+  "mysql:9@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb": {
+   "groups_set_by": "app",
+   "list_has_x25519": false,
+   "basis": "MySQL server sets its own group list"
+  },
+  "mysql:latest@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e": {
+   "groups_set_by": "app",
+   "list_has_x25519": false,
+   "basis": "MySQL server sets its own group list"
+  },
+  "bitnamilegacy/mysql:latest@sha256:56b4ab359df98e90914222cc5af7cc5031502c9556f5b609db48849108d94cdd": {
+   "groups_set_by": "app",
+   "list_has_x25519": false,
+   "basis": "MySQL server sets its own group list"
+  },
+  "mariadb:10.6@sha256:75079c0fb96894284d00d035bc4bef94234814f6f6c28b79877bc69d3285d760": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mariadb:12@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "redis:latest@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "redis:7.4@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "valkey/valkey:9@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "valkey/valkey:8.0@sha256:c09bb4e75c4e5eef48b288b897055a0f93d8e3b693d1c85eb337f84243f612b2": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "registry1.dso.mil/ironbank/opensource/valkey-io/valkey:latest@sha256:bdba45b66d838fdfb6c3cbbdd4624287428c4d61fe4fe8f48ddab4cbaeb0cef6": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mongo:8.0@sha256:a41c17abd625b1417858c7c316906cf295f219a8d2fa19340b96be04b3233908": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mongo:7.0@sha256:3210401160ca092340cc794e2c26a428032b9b7b17cefc96a7e347d894bb1e02": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "mongo:6.0@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "registry1.dso.mil/ironbank/mongodb:6.0.23@sha256:8ff91591a05fea5858b506802ed6a8e98b994e260f1fddfc330cbcb0e4f6e769": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "rabbitmq:latest@sha256:101603b0ffd8ab0ccd537394aeb96521c5f35bc1ac794114658c430cbcde3fc1": {
+   "groups_set_by": "unobserved",
+   "basis": "Erlang ssl application, not libssl"
+  },
+  "haproxy:3.2@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f": {
+   "groups_set_by": "library_default",
+   "basis": "no group option set by the product or our recipe"
+  },
+  "traefik:latest@sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  },
+  "caddy:latest@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  },
+  "consul:1.15.4@sha256:10084bbbed746968b0b9f8edab2f8552e44f117e35b88153a5e0a3ad1e15aa1a": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  },
+  "vault:1.13.3@sha256:f98ac9dd97b0612746630033771bc7a8c86408a44a056f3f4be47fc576ec3744": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  },
+  "registry1.dso.mil/ironbank/hashicorp/consul:1.22.7-6055525@sha256:817a34da9a5b6affd2372646efda536c0d99fb46c1d2828ab8a46f7b578c5391": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  },
+  "registry1.dso.mil/ironbank/opensource/traefik/traefik:latest@sha256:7efc02d8dbf823e7caa5f1ea0f89001990db3bfaffe41bdaafea8bd79db71fd1": {
+   "groups_set_by": "unobserved",
+   "ecapture_matches_wire": true,
+   "basis": "Go crypto/tls, no libssl"
+  }
+ }
+}
