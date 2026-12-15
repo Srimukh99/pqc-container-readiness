@@ -15,7 +15,7 @@ gen --set 'meshConfig.tlsDefaults.ecdhCurves[0]=X25519MLKEM768' --set 'meshConfi
 diff "$OUT/istio-A.yaml" "$OUT/istio-B.yaml"
 $K create ns pqc-k8s; $K create ns istio-system; $K create ns pqc-mesh
 for ns in pqc-k8s istio-system pqc-mesh; do $K -n $ns create secret tls lab-tls --cert=$C/s.crt --key=$C/s.key; done
-sub $D/base.yaml | awk 'BEGIN{RS="---\n"; ORS="---\n"} /name: probe/ || /kind: Namespace/' | $K apply -f -
+$K -n pqc-k8s run probe --image=$PROBE_IMAGE --restart=Never --command -- sh -c "apk add --no-cache openssl >/dev/null && sleep 86400"
 $K apply -f "$OUT/istio-A.yaml" >/dev/null 2>&1; sleep 20; $K apply -f "$OUT/istio-A.yaml" >/dev/null
 $K -n istio-system rollout status deploy/istiod --timeout=300s; $K -n istio-system rollout status deploy/istio-ingressgateway --timeout=300s
 $K apply -f <(sub $D/mesh.yaml); $K -n pqc-mesh rollout status deploy/backend-http --timeout=300s
