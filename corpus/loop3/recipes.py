@@ -334,7 +334,7 @@ def m9_db(family, ref):
                 "-e QDB_TLS_PRIVATE_KEY_PATH=/certs/s.key")
     if family == "surrealdb":
         # https://surrealdb.com/docs/reference/server/environment-variables
-        return f"{C} -- start --bind 0.0.0.0:8000 --web-crt /certs/s.crt --web-key /certs/s.key memory"
+        return C + (" --entrypoint surreal" if ref.startswith("registry1.") else "") + " -- start --bind 0.0.0.0:8000 --web-crt /certs/s.crt --web-key /certs/s.key memory"
     if family == "zabbix":
         # https://www.zabbix.com/documentation/8.0/en/manual/concepts/proxy/proxy_params
         # Passive proxy. Certificate authentication can require a client certificate.
@@ -387,7 +387,7 @@ def m9_services(family, ref):
     if family == "jaeger":
         if "jaeger-query" in ref:
             # https://www.jaegertracing.io/docs/1.76/deployment/cli/
-            return (f"{C} -e SPAN_STORAGE_TYPE=memory -- --query.http-server.host-port=:8443 "
+            return (f"{C} -e SPAN_STORAGE_TYPE=memory -- "
                     "--query.http.tls.enabled --query.http.tls.cert=/certs/s.crt --query.http.tls.key=/certs/s.key")
         # https://github.com/jaegertracing/jaeger/blob/main/cmd/jaeger/config.yaml
         # Jaeger v2 uses the OpenTelemetry Collector OTLP receiver.
@@ -413,17 +413,21 @@ def m9_java(family, ref):
                     "-e ZOO_TLS_PORT_NUMBER=8443 -e ZOO_TLS_CLIENT_KEYSTORE_FILE=/certs/s.p12 "
                     "-e ZOO_TLS_CLIENT_KEYSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_TRUSTSTORE_FILE=/certs/m9-trust.p12 "
                     "-e ZOO_TLS_CLIENT_TRUSTSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_AUTH=none")
+        if "/debian/zookeeper:" in ref:
+            return "-e ZOO_DATA_DIR=/tmp/zkdata -e ZOO_DATA_LOG_DIR=/tmp/zklog " + UPSTREAM["zookeeper"].replace("ssl.trustStore.location=/certs/s.p12", "ssl.trustStore.location=/certs/m9-trust.p12")
         return UPSTREAM["zookeeper"].replace("ssl.trustStore.location=/certs/s.p12",
                                              "ssl.trustStore.location=/certs/m9-trust.p12")
     if family == "kafka":
         # https://kafka.apache.org/40/configuration/broker-configs/
         # https://kafka.apache.org/39/operations/kraft/
         base = "/opt/bitnami/kafka" if "bitnami" in ref else "/opt/kafka"
-        return shell('cd "${KAFKA_HOME:-' + base + '}" && '
+        return ("--memory 2g -e 'KAFKA_HEAP_OPTS=-Xms128m -Xmx512m' " if ref.startswith("registry1.") else "") + shell('cd "${KAFKA_HOME:-' + base + '}" && '
                      'bin/kafka-storage.sh format -t "$(bin/kafka-storage.sh random-uuid)" '
                      '-c /certs/m9-kafka.properties && exec bin/kafka-server-start.sh /certs/m9-kafka.properties')
     if family == "pulsar":
         # https://pulsar.apache.org/docs/next/security-tls-transport/
+        if ref.startswith("registry1."):
+            return "--memory 3g -e 'PULSAR_MEM=-Xms128m -Xmx512m -XX:MaxDirectMemorySize=256m' -e 'JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2' " + shell("cd /pulsar && printf '\nwebServicePortTls=8443\ntlsCertificateFilePath=/certs/s.crt\ntlsKeyFilePath=/certs/s.key\n' >> conf/standalone.conf && exec bin/pulsar standalone --no-functions-worker")
         return "--memory 2g -e 'PULSAR_MEM=-Xms256m -Xmx768m -XX:MaxDirectMemorySize=512m' " + shell("cd /pulsar && printf '\\nwebServicePortTls=8443\\ntlsCertificateFilePath=/certs/s.crt"
                      "\\ntlsKeyFilePath=/certs/s.key\\ntlsTrustCertsFilePath=/certs/s.crt\\n' "
                      ">> conf/standalone.conf && exec bin/pulsar standalone --no-functions-worker")
