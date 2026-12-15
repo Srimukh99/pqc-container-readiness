@@ -1,0 +1,14 @@
+cluster_name: m9
+workdir: /tmp/scylla
+listen_address: 127.0.0.1
+rpc_address: 0.0.0.0
+broadcast_rpc_address: 127.0.0.1
+seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+      - seeds: "127.0.0.1"
+native_transport_port_ssl: 9142
+client_encryption_options:
+  enabled: true
+  certificate: /certs/s.crt
+  keyfile: /certs/s.key

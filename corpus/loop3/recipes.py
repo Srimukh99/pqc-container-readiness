@@ -268,3 +268,189 @@ def base_server(software: str) -> str | None:
         return None
     hits = [_ALIAS.get(t, t) for t in parts if _ALIAS.get(t, t) in keys]
     return hits[-1] if hits else None
+
+
+
+
+# M9 stays outside the original dispatch tables so the eligible draw is unchanged.
+def m9_metrics(family, ref):
+    bitnami = "bitnami" in ref
+    # https://prometheus.io/docs/alerting/latest/https/
+    # https://github.com/prometheus/pushgateway#tls-and-basic-authentication
+    if family in ("alertmanager", "pushgateway"):
+        entry = f" --entrypoint {family}" if bitnami else ""
+        config = " --config.file=/certs/m9-alert.yml --storage.path=/tmp/data" if family == "alertmanager" else ""
+        return C + entry + " -- --web.config.file=/certs/m9-web.yml" + config
+    # https://thanos.io/tip/components/query.md/
+    if family == "thanos":
+        return C + (" --entrypoint thanos" if bitnami else "") + " -- query --http.config=/certs/m9-web.yml"
+    # https://docs.victoriametrics.com/victoriametrics/ and https://docs.victoriametrics.com/vmalert.html
+    if family == "victoriametrics":
+        prefix = " --entrypoint vmalert -- -datasource.url=http://127.0.0.1:8428 -notifier.blackhole" if "vmalert" in ref else " -- -storageDataPath=/tmp/data"
+        return C + prefix + " -tls -tlsCertFile=/certs/s.crt -tlsKeyFile=/certs/s.key"
+    # https://grafana.com/docs/loki/latest/configure/
+    # https://grafana.com/docs/mimir/latest/configure/configuration-parameters/
+    # https://grafana.com/docs/tempo/latest/configuration/network/tls/
+    if family in ("mimir", "loki", "tempo"):
+        if family == "tempo":
+            return C + " -- -config.file=/certs/m9-tempo.yml"
+        cfg = " -config.file=/etc/loki/local-config.yaml" if family == "loki" else ""
+        return C + " -w /tmp --" + cfg + " -server.http-tls-cert-path=/certs/s.crt -server.http-tls-key-path=/certs/s.key"
+
+
+
+
+def m9_db(family, ref):
+    if family == "arangodb":
+        # https://docs.arango.ai/arangodb/stable/components/arangodb-server/options/
+        flags = "--server.endpoint ssl://0.0.0.0:8529 --ssl.keyfile /certs/s.pem"
+        if "bitnami" in ref:
+            return f"{C} -e ARANGODB_ROOT_PASSWORD={PW} -e ARANGODB_EXTRA_FLAGS='{flags}'"
+        return f"{C} -e ARANGO_ROOT_PASSWORD={PW} -- arangod {flags}"
+    if family == "rethinkdb":
+        # https://rethinkdb.com/docs/config-file/ (admin HTTPS, 8080)
+        return (f"{C} --entrypoint rethinkdb -- --bind all --http-tls-key /certs/s.key "
+                "--http-tls-cert /certs/s.crt")
+    if family == "scylladb":
+        # https://docs.scylladb.com/manual/stable/operating-scylla/security/client-node-encryption.html
+        return (f"{C} --entrypoint scylla -- --options-file /certs/m9-scylla.yaml "
+                "--developer-mode 1 --overprovisioned --smp 1 --memory 750M")
+    if family == "couchbase":
+        # https://docs.couchbase.com/server/current/manage/manage-security/manage-console-access.html
+        return C  # Built-in HTTPS console on 18091, node-generated certificate.
+    if family == "cockroachdb":
+        # https://www.cockroachlabs.com/docs/stable/create-security-certificates-custom-ca
+        # Use Cockroach's own lab CA and node identity for the DB Console (8080).
+        return ("--entrypoint sh -- -ec 'cd /tmp && mkdir certs && "
+                "cockroach cert create-ca --certs-dir=certs --ca-key=ca.key && "
+                "cockroach cert create-node localhost 127.0.0.1 --certs-dir=certs --ca-key=ca.key && "
+                "exec cockroach start-single-node --certs-dir=certs --advertise-addr=localhost "
+                "--http-addr=0.0.0.0:8080 --store=type=mem,size=640MiB'")
+    if family == "questdb":
+        # https://questdb.com/docs/configuration/tls/ (Enterprise only, verify edition with P3)
+        return (f"{C} -e QDB_TLS_ENABLED=true -e QDB_TLS_CERT_PATH=/certs/s.crt "
+                "-e QDB_TLS_PRIVATE_KEY_PATH=/certs/s.key")
+    if family == "surrealdb":
+        # https://surrealdb.com/docs/reference/server/environment-variables
+        return f"{C} -- start --bind 0.0.0.0:8000 --web-crt /certs/s.crt --web-key /certs/s.key memory"
+    if family == "zabbix":
+        # https://www.zabbix.com/documentation/8.0/en/manual/concepts/proxy/proxy_params
+        # Passive proxy. Certificate authentication can require a client certificate.
+        return (f"{C} -v {{CERTS}}:/var/lib/zabbix/enc:ro -e ZBX_PROXYMODE=1 "
+                "-e ZBX_SERVER_HOST=0.0.0.0/0 -e ZBX_TLSACCEPT=cert -e ZBX_TLSCAFILE=s.crt "
+                "-e ZBX_TLSCERTFILE=s.crt -e ZBX_TLSKEYFILE=s.key")
+    if family == "neuvector":
+        # https://open-docs.neuvector.com/next/deploying/production/details/
+        return "-e CTRL_SERVER_IP=127.0.0.1"  # Manager HTTPS defaults to 8443.
+    if family == "temporal":
+        # https://github.com/temporalio/temporal/blob/main/config/development-sqlite.yaml
+        # https://github.com/temporalio/temporal/blob/main/docker/config_template.yaml
+        return f"{C} --entrypoint temporal-server -- --config /certs --env m9-temporal start"
+    return None
+
+
+
+def m9_services(family, ref):
+    """M9 server listeners. All configs are mounted with the lab certificate."""
+    if family == "postfix":
+        # https://www.postfix.org/TLS_README.html#server_enable (wrapper mode per service)
+        # https://www.postfix.org/postconf.1.html
+        return (f'{C} --user 0 --entrypoint sh -- -ec "postconf -e myhostname=target.lab '
+                'smtpd_tls_cert_file=/certs/s.crt smtpd_tls_key_file=/certs/s.key && '
+                "postconf -M '465/inet=465 inet n - n - - smtpd -o smtpd_tls_wrappermode=yes "
+                "-o smtpd_tls_security_level=encrypt' && exec postfix start-fg\"")
+    if family == "exim":
+        # https://www.exim.org/exim-html-current/doc/html/spec_html/ch-starting_the_daemon_and_the_use_of_network_interfaces.html
+        return f"{C} --user 0 --entrypoint sh -- -ec 'exec $(command -v exim || command -v exim4) -C /certs/exim.conf -bdf'"
+    if family == "apisix":
+        # https://apisix.apache.org/docs/apisix/deployment-modes/#standalone
+        # https://apisix.apache.org/docs/apisix/FAQ/ (fallback_sni)
+        return f"{C} --entrypoint sh -- /certs/m9-apisix.sh"
+    if family == "fluent":
+        # https://docs.fluentbit.io/manual/administration/transport-security
+        binary = "fluent-bit" if "bitnamilegacy/" in ref else "/fluent-bit/bin/fluent-bit"
+        return f"{C} --entrypoint {binary} -- -c /certs/m9-bit.conf"
+    if family == "fluentd":
+        # https://docs.fluentd.org/configuration/transport-section
+        return f"{C} --entrypoint fluentd -- -c /certs/m9-fluentd.conf"
+    if family == "vector":
+        # https://vector.dev/docs/reference/configuration/sources/http_server/
+        return f"{C} -- --config /certs/m9-vector.yaml"
+    if family == "dex":
+        # https://github.com/dexidp/dex/blob/master/examples/config-dev.yaml
+        return f"{C} --entrypoint dex -- serve /certs/m9-dex.yaml"
+    if family == "opentelemetry":
+        # https://opentelemetry.io/docs/collector/configuration/
+        return f"{C} -- --config=/certs/m9-otel.yaml"
+    if family == "jaeger":
+        if "jaeger-query" in ref:
+            # https://www.jaegertracing.io/docs/1.76/deployment/cli/
+            return (f"{C} -e SPAN_STORAGE_TYPE=memory -- --query.http-server.host-port=:8443 "
+                    "--query.http.tls.enabled --query.http.tls.cert=/certs/s.crt --query.http.tls.key=/certs/s.key")
+        # https://github.com/jaegertracing/jaeger/blob/main/cmd/jaeger/config.yaml
+        # Jaeger v2 uses the OpenTelemetry Collector OTLP receiver.
+        return f"{C} -- --config=/certs/m9-jaeger.yaml"
+    return None
+
+
+
+
+def m9_java(family, ref):
+    """M9 broker and JVM recipes. Packaging-specific paths are checked at P3."""
+    import shlex
+
+    def shell(cmd):
+        return f"{C} --entrypoint sh -- -ec " + shlex.quote(cmd)
+
+    if family == "zookeeper":
+        # https://zookeeper.apache.org/doc/current/zookeeperAdmin.html#sc_configuration
+        # https://github.com/bitnami/containers/blob/main/bitnami/zookeeper/README.md
+        if "bitnami" in ref:
+            return (f"{C} -e ALLOW_ANONYMOUS_LOGIN=yes -e ZOO_TLS_CLIENT_ENABLE=yes "
+                    "-e ZOO_TLS_CLIENT_KEYSTORE_TYPE=PKCS12 -e ZOO_TLS_CLIENT_TRUSTSTORE_TYPE=PKCS12 "
+                    "-e ZOO_TLS_PORT_NUMBER=8443 -e ZOO_TLS_CLIENT_KEYSTORE_FILE=/certs/s.p12 "
+                    "-e ZOO_TLS_CLIENT_KEYSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_TRUSTSTORE_FILE=/certs/s.p12 "
+                    "-e ZOO_TLS_CLIENT_TRUSTSTORE_PASSWORD=changeit -e ZOO_TLS_CLIENT_AUTH=none")
+        return UPSTREAM["zookeeper"]
+    if family == "kafka":
+        # https://kafka.apache.org/40/configuration/broker-configs/
+        # https://kafka.apache.org/39/operations/kraft/
+        base = "/opt/bitnami/kafka" if "bitnami" in ref else "/opt/kafka"
+        return shell('cd "${KAFKA_HOME:-' + base + '}" && '
+                     'bin/kafka-storage.sh format -t "$(bin/kafka-storage.sh random-uuid)" '
+                     '-c /certs/m9-kafka.properties && exec bin/kafka-server-start.sh /certs/m9-kafka.properties')
+    if family == "pulsar":
+        # https://pulsar.apache.org/docs/next/security-tls-transport/
+        return shell("cd /pulsar && printf '\\nwebServicePortTls=8443\\ntlsCertificateFilePath=/certs/s.crt"
+                     "\\ntlsKeyFilePath=/certs/s.key\\ntlsTrustCertsFilePath=/certs/s.crt\\n' "
+                     ">> conf/standalone.conf && exec bin/pulsar standalone")
+    if family == "activemq":
+        # https://artemis.apache.org/components/artemis/documentation/latest/configuring-transports.html
+        # https://artemis.apache.org/components/artemis/documentation/latest/docker.html
+        if "artemis" in ref:
+            return f"{C} -v {{CERTS}}/m9-artemis.xml:/var/lib/artemis-instance/etc-override/broker.xml:ro"
+        # https://activemq.apache.org/components/classic/documentation/how-do-i-use-ssl
+        return shell('exec "${ACTIVEMQ_HOME:-/opt/apache-activemq}/bin/activemq" console xbean:file:/certs/m9-activemq.xml')
+    if family == "wildfly":
+        # https://docs.wildfly.org/26/WildFly_Elytron_Security.html (applicationKS, applicationSSC)
+        base = "/opt/bitnami/wildfly" if "bitnami" in ref else "/opt/jboss/wildfly"
+        return shell('cd "${JBOSS_HOME:-' + base + '}" && '
+                     'keytool -importkeystore -noprompt -srckeystore /certs/s.p12 -srcstoretype PKCS12 '
+                     '-srcstorepass changeit -destkeystore standalone/configuration/application.keystore '
+                     '-deststoretype JKS -deststorepass password -destkeypass password && '
+                     'exec bin/standalone.sh -b 0.0.0.0')
+    if family == "opensearch":
+        # https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/
+        # https://github.com/bitnami/containers/blob/main/bitnami/opensearch/README.md
+        if "bitnami" in ref:
+            return (f"{C} -e OPENSEARCH_ENABLE_SECURITY=yes -e OPENSEARCH_ENABLE_REST_TLS=yes "
+                    f"-e OPENSEARCH_PASSWORD={PW}Z9! -e OPENSEARCH_KEYSTORE_LOCATION=/certs/s.p12 "
+                    "-e OPENSEARCH_TRUSTSTORE_LOCATION=/certs/s.p12 -e OPENSEARCH_KEYSTORE_PASSWORD=changeit "
+                    "-e OPENSEARCH_TRUSTSTORE_PASSWORD=changeit")
+        # Vendor demo security plugin generates its own lab TLS configuration.
+        return f"-e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD={PW}Z9!"
+    if family == "emqx":
+        # https://docs.emqx.com/en/emqx/latest/network/emqx-mqtt-tls.html
+        return (f"{C} -e EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CERTFILE=/certs/s.crt "
+                "-e EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__KEYFILE=/certs/s.key")
+    return None

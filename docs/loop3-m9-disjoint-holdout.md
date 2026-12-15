@@ -42,3 +42,22 @@ corrected predictor needs products it has never seen.
 ## Predictor freeze
 
 Frozen on `freeze/loop3-predictor-v2` at `6a4a6ccd7949e8510908a53d57eb7c50e3317d61` before M9 pulls. The entry point is `analysis.m9_predict.predict_image`. Both claims predict hybrid by default, classical, or unknown. The Go rule matches the executable or family basename, including wrapped servers. M6 policy evidence and application rule references are recorded with the prediction.
+
+## Analysis clarification before P3
+
+Retain the source list verbatim. Use the first row per digest for validation and paired
+analysis. The two Vector rows repeat one reference and the two Iron Bank fluent/fluent-bit
+tags resolve to the same digest. Report reference counts and distinct digest counts separately.
+Never count an image pull failure, TLS startup failure, incomplete handshake or timeout as classical.
+Log all validation attempts. P3 uses harness v4 with SSH dispatch disabled in the caller.
+Keep built-in server certificates where the image supplies TLS by default.
+
+The frozen prediction is binary (hybrid versus classical), with unknown allowed. The three
+negotiated classes remain descriptive. Report coverage and accuracy among answered predictions,
+including false hybrid claims. For each paired comparison show the common answered and
+conclusive denominator and both directions of discordant correctness. Keep the original
+two-sided exact McNemar tests and 15-discordance threshold. Report Wilson intervals for accuracy.
+Also report correct predictions over all conclusive images with unknown counted as unanswered.
+As a sensitivity analysis, average within-family paired accuracy differences with equal family
+weight and report the range after leaving out each family in turn. This does not change the
+primary endpoint. A nonsignificant comparison cannot establish equivalence or impossibility.

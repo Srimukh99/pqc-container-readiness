@@ -1,0 +1,8 @@
+<configuration xmlns="urn:activemq">
+  <core xmlns="urn:activemq:core">
+    <persistence-enabled>false</persistence-enabled>
+    <acceptors>
+      <acceptor name="tls">tcp://0.0.0.0:8443?sslEnabled=true;keyStoreType=PKCS12;keyStorePath=/certs/s.p12;keyStorePassword=changeit</acceptor>
+    </acceptors>
+  </core>
+</configuration>

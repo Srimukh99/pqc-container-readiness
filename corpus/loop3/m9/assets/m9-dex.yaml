@@ -1,0 +1,8 @@
+issuer: https://target:8443
+storage:
+  type: memory
+web:
+  https: 0.0.0.0:8443
+  tlsCert: /certs/s.crt
+  tlsKey: /certs/s.key
+enablePasswordDB: true

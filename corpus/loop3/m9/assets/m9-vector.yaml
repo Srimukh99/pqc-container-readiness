@@ -1,0 +1,12 @@
+sources:
+  lab:
+    type: http_server
+    address: "0.0.0.0:8443"
+    tls:
+      enabled: true
+      crt_file: /certs/s.crt
+      key_file: /certs/s.key
+sinks:
+  discard:
+    type: blackhole
+    inputs: [lab]

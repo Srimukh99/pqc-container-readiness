@@ -1,0 +1,23 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:8443
+        tls:
+          cert_file: /certs/s.crt
+          key_file: /certs/s.key
+extensions:
+  jaeger_storage:
+    backends:
+      lab:
+        memory:
+          max_traces: 100
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: lab
+service:
+  extensions: [jaeger_storage]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [jaeger_storage_exporter]

@@ -1,0 +1,11 @@
+server:
+  http_tls_config:
+    cert_file: /certs/s.crt
+    key_file: /certs/s.key
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /tmp/wal
+    local:
+      path: /tmp/traces

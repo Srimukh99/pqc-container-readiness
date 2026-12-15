@@ -1,0 +1,44 @@
+log: {stdout: true, level: info}
+persistence:
+  defaultStore: primary
+  visibilityStore: visibility
+  numHistoryShards: 1
+  datastores:
+    primary:
+      sql: &sqlite
+        pluginName: sqlite
+        databaseName: default
+        connectAddr: localhost
+        connectProtocol: tcp
+        connectAttributes: {mode: memory, cache: private}
+        maxConns: 1
+        maxIdleConns: 1
+    visibility:
+      sql: *sqlite
+global:
+  membership: {maxJoinDuration: 30s, broadcastAddress: 127.0.0.1}
+  tls:
+    frontend:
+      server: {certFile: /certs/s.crt, keyFile: /certs/s.key}
+      client:
+        rootCaFiles: [/certs/s.crt]
+        disableHostVerification: true
+services:
+  frontend:
+    rpc: {grpcPort: 7233, membershipPort: 6933, bindOnIP: 0.0.0.0}
+  history:
+    rpc: {grpcPort: 7234, membershipPort: 6934, bindOnLocalHost: true}
+  matching:
+    rpc: {grpcPort: 7235, membershipPort: 6935, bindOnLocalHost: true}
+  worker:
+    rpc: {grpcPort: 7239, membershipPort: 6939, bindOnLocalHost: true}
+clusterMetadata:
+  failoverVersionIncrement: 10
+  masterClusterName: active
+  currentClusterName: active
+  clusterInformation:
+    active:
+      enabled: true
+      initialFailoverVersion: 1
+      rpcName: frontend
+      rpcAddress: localhost:7233
