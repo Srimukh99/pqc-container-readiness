@@ -14,3 +14,16 @@ Raw rerun files: `v3/` (SHA256SUMS). Harness: `freeze/loop3-harness-v3` (c3520bc
 **Two independent readings in the rerun:** packet capture vs OpenSSL log agree on all 698 completed TLS 1.3 handshakes, 0 disagree (`analysis.cross_check`).
 
 Wave-1 C2 headline from here on (rerun, frozen harness): **95 servers: 54 hybrid, 30 classical X25519, 11 P-256 only.**
+
+## Second client (Go crypto/tls) on the C2 servers
+
+Raw files: `g1/` (SHA256SUMS). Code: 2e19991 (Go probe offering X25519MLKEM768 then X25519, TLS 1.3 only). 192 images, 255 endpoints; 55 endpoints had no second-client reading (STARTTLS protocols the Go probe does not speak). Scored by `analysis.g1_compare` against the OpenSSL P1 probe, counting P1 only when its handshake completed (`g1/G1-COMPARE.json`):
+
+| Category | Endpoints |
+|---|---|
+| Both completed, **same group** | **116** |
+| Both completed, different group | **0** |
+| Neither completed (port without TLS, or no shared group, e.g. P-256-only servers) | 77 |
+| Go client failed, P1 completed | 7 |
+
+**The 7 are all MySQL/MariaDB on port 3306 and are a bug in the Go probe, not the servers.** Its MySQL SSLRequest carried too few capability flags, so the server never switched to TLS ("first record does not look like a TLS handshake"). The fix is 6b97719: it sends OpenSSL's exact SSLRequest bytes, and it was checked against the stand-in listener. A rerun of the 18 MySQL/MariaDB/Percona rows with the fixed probe is queued.

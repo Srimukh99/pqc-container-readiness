@@ -1,0 +1,67 @@
+{
+ "records": 255,
+ "images": 192,
+ "categories": {
+  "both_no_handshake": 77,
+  "agree": 116,
+  "go_failed_p1_ok": 7
+ },
+ "to_explain": [
+  {
+   "image": "mysql:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 4588,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "bitnamilegacy/mariadb-galera:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 29,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "cgr.dev/chainguard/mariadb:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 4588,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/mariadb/mariadb-galera:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 4588,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "bitnamisecure/mariadb:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 4588,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "bitnamilegacy/mariadb:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 29,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  },
+  {
+   "image": "mariadb:latest",
+   "port": 3306,
+   "category": "go_failed_p1_ok",
+   "p1_group": 4588,
+   "go_group": 0,
+   "go_error": "tls: first record does not look like a TLS handshake"
+  }
+ ]
+}
