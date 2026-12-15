@@ -1,0 +1,50 @@
+{
+ "released_tools": {
+  "images": 179,
+  "covered": 0,
+  "unknown": 179,
+  "correct": 0,
+  "false_pq_claims": 0,
+  "false_classical_claims": 0
+ },
+ "L": {
+  "images": 179,
+  "covered": 168,
+  "unknown": 11,
+  "correct": 128,
+  "false_pq_claims": 37,
+  "false_classical_claims": 3
+ },
+ "L+C": {
+  "images": 179,
+  "covered": 170,
+  "unknown": 9,
+  "correct": 122,
+  "false_pq_claims": 36,
+  "false_classical_claims": 12
+ },
+ "L+C+A": {
+  "images": 179,
+  "covered": 161,
+  "unknown": 18,
+  "correct": 130,
+  "false_pq_claims": 20,
+  "false_classical_claims": 11
+ },
+ "L+C v2": {
+  "images": 179,
+  "covered": 171,
+  "unknown": 8,
+  "correct": 145,
+  "false_pq_claims": 19,
+  "false_classical_claims": 7
+ },
+ "L+C v2+A": {
+  "images": 179,
+  "covered": 162,
+  "unknown": 17,
+  "correct": 149,
+  "false_pq_claims": 7,
+  "false_classical_claims": 6
+ }
+}

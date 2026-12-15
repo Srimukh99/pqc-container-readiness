@@ -10,7 +10,9 @@ A claim may be "unknown". Scored against the measured class (hybrid_preferred = 
 covered, false "post-quantum" claims, false "classical" claims.
 NOT blind: the application rules were written after these products were measured. The blind tests are the holdout
 (evidence/loop3-holdout) and the product-disjoint holdout. This table shows what each layer adds.
-Usage: python -m analysis.cbom_layers OUT.json RESULTS.jsonl...
+  L+C v2, L+C v2+A  the same with the v2 static pass (symlinks followed, continuation lines joined, Java backport):
+         --v2 evidence/loop3-m6/results-restatic-c2.jsonl
+Usage: python -m analysis.cbom_layers OUT.json [--v2 RESTATIC.jsonl] RESULTS.jsonl...
 """
 from __future__ import annotations
 
@@ -63,14 +65,23 @@ def score(pairs: list[tuple[bool | None, bool]]) -> dict:
 
 
 def main() -> None:
+    args = sys.argv[2:]
+    v2 = {}
+    if args and args[0] == "--v2":
+        for line in open(args[1]):
+            if line.strip():
+                x = json.loads(line)
+                if x.get("protocol") == "tls":
+                    v2[x["image"]] = x.get("label")
+        args = args[2:]
     by = defaultdict(list)
-    for path in sys.argv[2:]:
+    for path in args:
         for line in open(path):
             if line.strip():
                 r = json.loads(line)
                 if str(r.get("condition", "")).startswith("C2"):
                     by[r["image"]].append(r)
-    variants = {"released_tools": [], "L": [], "L+C": [], "L+C+A": []}
+    variants = {"released_tools": [], "L": [], "L+C": [], "L+C+A": [], "L+C v2": [], "L+C v2+A": []}
     for img, recs in by.items():
         ok = [r for r in recs if r.get("status") == "ok"]
         if not ok:
@@ -86,7 +97,11 @@ def main() -> None:
         variants["L"].append((claim_library(st), obs))
         variants["L+C"].append((lc, obs))
         variants["L+C+A"].append((lc if a == "defer" else a, obs))
-    out = {k: score(v) for k, v in variants.items()}
+        if v2:
+            l2 = v2.get(img)
+            variants["L+C v2"].append((l2, obs))
+            variants["L+C v2+A"].append((l2 if a == "defer" else a, obs))
+    out = {k: score(v) for k, v in variants.items() if v}
     json.dump(out, open(sys.argv[1], "w"), indent=1)
     print(json.dumps(out, indent=1))
 
