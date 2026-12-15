@@ -1,4 +1,4 @@
-from harness.ebpf_observe import parse_server_hellos, summarize_tetragon, tetragon_policy, mapped_libs, summarize_ig, only_target, parse_events, render, summarize_events
+from harness.ebpf_observe import parse_procs, pick_tls_process, parse_server_hellos, summarize_tetragon, tetragon_policy, mapped_libs, summarize_ig, only_target, parse_events, render, summarize_events
 
 MAPS = """aaaab000-aaaac000 r-xp 00000000 00:2a 123 /usr/sbin/nginx
 ffff8000-ffff9000 r-xp 00000000 00:2a 456 /usr/lib/aarch64-linux-gnu/libssl.so.3
@@ -84,3 +84,13 @@ def test_parse_server_hellos():
     t = "443\t4588\t\n443\t\t0x0017\n\n5432\t29\t\n"
     assert parse_server_hellos(t) == [{"port": 443, "group": 4588, "hrr": False},
                                       {"port": 443, "group": 23, "hrr": True}, {"port": 5432, "group": 29, "hrr": False}]
+
+
+def test_survey_parse_and_pick():
+    out = ("P 100 /usr/bin/dumb-init\nG 0\nP 101 /bin/consul\nG 1\n"
+           "P 200 /usr/sbin/nginx\nL /usr/lib/aarch64-linux-gnu/libssl.so.3\nL /usr/lib/aarch64-linux-gnu/libcrypto.so.3\nG 0\n")
+    procs = parse_procs(out)
+    assert [p["pid"] for p in procs] == [100, 101, 200] and procs[1]["go"] and procs[2]["libs"]["ssl"].endswith("libssl.so.3")
+    assert pick_tls_process(procs)["pid"] == 200
+    assert pick_tls_process(procs[:2])["pid"] == 101
+    assert pick_tls_process(procs[:1])["pid"] == 100 and pick_tls_process([]) is None

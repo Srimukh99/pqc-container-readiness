@@ -51,6 +51,46 @@ def mapped_libs(maps_text: str) -> dict[str, str]:
     return libs
 
 
+def parse_procs(text: str) -> list[dict]:
+    """Observer survey 'P pid exe' / 'L lib' / 'G n' lines -> [{pid, exe, libs, go}] in container process order."""
+    procs = []
+    for line in text.splitlines():
+        tag, _, rest = line.partition(" ")
+        if tag == "P":
+            pid, _, exe = rest.partition(" ")
+            procs.append({"pid": int(pid), "exe": exe.strip(), "libs": {}, "go": False})
+        elif tag == "L" and procs:
+            m = LIB_RE.search(" " + rest.strip())
+            if m and m.group(2) not in procs[-1]["libs"]:
+                procs[-1]["libs"][m.group(2)] = m.group(1)
+        elif tag == "G" and procs:
+            procs[-1]["go"] = rest.strip() not in ("", "0")
+    return procs
+
+
+def pick_tls_process(procs: list[dict]) -> dict | None:
+    """The process that does TLS: the first that maps libssl, else the first Go binary, else the first process
+    (an init or wrapper such as dumb-init or a shell may be PID 1 of the container)."""
+    for test in (lambda p: "ssl" in p["libs"], lambda p: p["go"], lambda p: True):
+        for p in procs:
+            if test(p):
+                return p
+    return None
+
+
+SURVEY = ("for p in {pids}; do [ -e /proc/$p/exe ] || continue; e=$(readlink /proc/$p/exe); echo \"P $p $e\"; "
+          "grep -oE '/[^ ]*lib(ssl|crypto)[^ ]*[.]so[^ ]*' /proc/$p/maps 2>/dev/null | sort -u | sed 's/^/L /'; "
+          "echo \"G $(readelf -S /proc/$p/root$e 2>/dev/null | grep -c go.buildinfo)\"; done")
+
+
+def survey(cid: str) -> list[dict]:
+    pids = _sh("docker", "top", cid, "-eo", "pid").stdout.split()[1:]
+    if not pids:
+        return []
+    out = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "sh", "-c", SURVEY.format(pids=" ".join(pids))).stdout
+    return parse_procs(out)
+
+
 def render(template: str, pid: int, libs: dict[str, str], exe: str) -> str:
     """Fill the frozen template. A server with OpenSSL linked statically (no libssl mapping) is probed on its own
     binary; missing symbols are skipped by bpftrace (missing_probes = warn) and reported as unobservable."""
@@ -292,14 +332,14 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
         if not _wait_listeners(probe_image, network, cid, ports, start_s):
             rec["status"] = "no_listener_first_start"
             return rec
-        pid = int(d._docker("inspect", "--format", "{{.State.Pid}}", cid).strip())
-        maps = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "cat", f"/proc/{pid}/maps").stdout
-        exe = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "readlink", f"/proc/{pid}/exe").stdout.strip()
-        libs = mapped_libs(maps)
-        rec.update(libs_mapped=libs, exe=exe, openssl_static=not libs)
-        go = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "sh", "-c",
-                 f"readelf -S /proc/{pid}/root{exe} 2>&1 | grep -c go.buildinfo || true").stdout.strip() not in ("", "0")
-        rec["go_binary"] = go
+        procs = survey(cid)
+        tp = pick_tls_process(procs)
+        if tp is None:
+            rec["status"] = "no_process"
+            return rec
+        pid, exe, libs, go = tp["pid"], tp["exe"], tp["libs"], tp["go"]
+        rec.update(libs_mapped=libs, exe=exe, openssl_static=not libs, go_binary=go,
+                   processes=[{"exe": p["exe"], "libs": p["libs"], "go": p["go"]} for p in procs][:12])
         hooked = "ssl" in libs   # bpftrace and Tetragon hook libssl; without it they have nothing to observe
         if hooked:
             script = render(TEMPLATE.read_text(), pid, libs, exe)
@@ -325,7 +365,8 @@ def observe(row: dict, certs: Path, raw_dir: Path, *, probe_image: str = DEFAULT
             time.sleep(20)   # gadget pull/attach on first use
         d._docker("restart", "-t", "10", cid)     # start-up configuration now happens under observation
         found = _wait_listeners(probe_image, network, cid, ports, start_s)
-        pid2 = int(d._docker("inspect", "--format", "{{.State.Pid}}", cid).strip() or 0)
+        tp2 = pick_tls_process(survey(cid)) or {"pid": 0}
+        pid2 = tp2["pid"]
         ns_link = _sh("docker", "run", "--rm", *PRIV, OBSERVER_IMAGE, "readlink", f"/proc/{pid2}/ns/pid").stdout
         m = re.search(r"\[(\d+)\]", ns_link)
         target_ns = int(m.group(1)) if m else None
