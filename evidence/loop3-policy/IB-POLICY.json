@@ -1,0 +1,631 @@
+{
+ "images": 59,
+ "class_by_policy": {
+  "DEFAULT | classical_x25519": 2,
+  "FIPS | classical_x25519": 11,
+  "FIPS | hybrid_preferred": 10,
+  "FIPS | p256_only": 18,
+  "FIPS:STIG | hybrid_preferred": 5,
+  "no crypto policy | classical_x25519": 3,
+  "no crypto policy | hybrid_preferred": 2,
+  "no crypto policy | p256_only": 1,
+  "openssl.cnf fips=yes, no crypto-policies | classical_x25519": 5,
+  "openssl.cnf fips=yes, no crypto-policies | p256_only": 2
+ },
+ "groups_by_policy": {
+  "openssl.cnf fips=yes, no crypto-policies": {
+   "-": 5,
+   "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 2
+  },
+  "FIPS": {
+   "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 23,
+   "-": 7,
+   "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 6,
+   "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192": 2,
+   "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 1
+  },
+  "no crypto policy": {
+   "-": 5,
+   "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 1
+  },
+  "DEFAULT": {
+   "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 1,
+   "-": 1
+  },
+  "FIPS:STIG": {
+   "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192": 5
+  }
+ },
+ "per_image": [
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/nginx/nginx-alpine:latest",
+   "publisher": "iron_bank",
+   "product": "nginx",
+   "class": "classical_x25519",
+   "base": "alpine 3.25.0 / OpenSSL 3.5.10",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": null,
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/nginx:1.27.5",
+   "publisher": "iron_bank",
+   "product": "nginx",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/memcached/memcached:latest",
+   "publisher": "iron_bank",
+   "product": "memcached",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/postgres/postgresql-alpine:latest",
+   "publisher": "iron_bank",
+   "product": "postgres",
+   "class": "classical_x25519",
+   "base": "alpine 3.24.4 / OpenSSL 3.5.10",
+   "policy": "no crypto policy",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/mongodb:latest",
+   "publisher": "iron_bank",
+   "product": "mongo",
+   "class": "classical_x25519",
+   "base": "rhel 8.9 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/mongodb:6.0.23",
+   "publisher": "iron_bank",
+   "product": "mongo",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/afdco/mariadb/mariadb-galera:latest",
+   "publisher": "iron_bank",
+   "product": "mariadb",
+   "class": "hybrid_preferred",
+   "base": "debian 13 / OpenSSL 3.5.10",
+   "policy": "no crypto policy",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/hashicorp/vault/vault:latest",
+   "publisher": "iron_bank",
+   "product": "vault",
+   "class": "classical_x25519",
+   "base": "rhel 8.7 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/keycloak/keycloak:latest",
+   "publisher": "iron_bank",
+   "product": "keycloak",
+   "class": "classical_x25519",
+   "base": "rhel 9.9 / OpenSSL none",
+   "policy": "DEFAULT",
+   "policy_groups": "*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/kong/kong/kong:3.9.3-6054183",
+   "publisher": "iron_bank",
+   "product": "kong",
+   "class": "classical_x25519",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/coredns/coredns:latest",
+   "publisher": "iron_bank",
+   "product": "coredns",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnmai/openldap:latest",
+   "publisher": "iron_bank",
+   "product": "openldap",
+   "class": "classical_x25519",
+   "base": "rhel 9.3 / OpenSSL 3.0.7",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/nginx/nginx:latest",
+   "publisher": "iron_bank",
+   "product": "nginx",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/security-compass/sd-elements/memcached:latest",
+   "publisher": "iron_bank",
+   "product": "memcached",
+   "class": "classical_x25519",
+   "base": "rhel 8.7 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/postgres:16.6.0",
+   "publisher": "iron_bank",
+   "product": "postgres",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/redis:latest",
+   "publisher": "iron_bank",
+   "product": "redis",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.1 / OpenSSL 3.5.1",
+   "policy": "FIPS",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/mongodb/mongodb:latest",
+   "publisher": "iron_bank",
+   "product": "mongo",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/rabbitmq:latest",
+   "publisher": "iron_bank",
+   "product": "rabbitmq",
+   "class": "classical_x25519",
+   "base": "debian 12 / OpenSSL 3.0.17",
+   "policy": "no crypto policy",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/mariadb/mariadb:11.8.9-6055394",
+   "publisher": "iron_bank",
+   "product": "mariadb",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/grafana/grafana:latest",
+   "publisher": "iron_bank",
+   "product": "grafana",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/hashicorp/vault:1.21.4-6054801",
+   "publisher": "iron_bank",
+   "product": "vault",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/synadia/nats-server:latest",
+   "publisher": "iron_bank",
+   "product": "nats",
+   "class": "hybrid_preferred",
+   "base": "debian 13 / OpenSSL none",
+   "policy": "no crypto policy",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/minio/minio:latest",
+   "publisher": "iron_bank",
+   "product": "minio",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.7 / OpenSSL 3.5.1",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/etcd/etcd:latest",
+   "publisher": "iron_bank",
+   "product": "etcd",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/traefik/traefik:latest",
+   "publisher": "iron_bank",
+   "product": "traefik",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rancher-federal/rke2/coredns:latest",
+   "publisher": "iron_bank",
+   "product": "coredns",
+   "class": "classical_x25519",
+   "base": "sles 15.5 / OpenSSL 1.1.1",
+   "policy": "DEFAULT",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/bitnami/openldap:latest",
+   "publisher": "iron_bank",
+   "product": "openldap",
+   "class": "classical_x25519",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/nginx:latest",
+   "publisher": "iron_bank",
+   "product": "nginx",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL none",
+   "policy": "FIPS:STIG",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/memcached:latest",
+   "publisher": "iron_bank",
+   "product": "memcached",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL none",
+   "policy": "FIPS:STIG",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/postgres/postgresql:latest",
+   "publisher": "iron_bank",
+   "product": "postgres",
+   "class": "classical_x25519",
+   "base": "rhel 10.3 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/hashicorp/consul:1.22.7-6055525",
+   "publisher": "iron_bank",
+   "product": "consul",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.8 / OpenSSL 3.5.8",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/vault:1.21.4-6057026",
+   "publisher": "iron_bank",
+   "product": "vault",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL none",
+   "policy": "FIPS:STIG",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/neo4j/neo4j:latest",
+   "publisher": "iron_bank",
+   "product": "neo4j",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/etcd:v3.6.0",
+   "publisher": "iron_bank",
+   "product": "etcd",
+   "class": "classical_x25519",
+   "base": "rhel 9.6 / OpenSSL none",
+   "policy": "no crypto policy",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/valkey-io/valkey:latest",
+   "publisher": "iron_bank",
+   "product": "valkey",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/postgres/postgresql12:latest",
+   "publisher": "iron_bank",
+   "product": "postgresql12",
+   "class": "p256_only",
+   "base": "rhel 9.7 / OpenSSL 3.5.1",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis7:7.2.17-6060900",
+   "publisher": "iron_bank",
+   "product": "redis7",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/redis7:7.4.4",
+   "publisher": "iron_bank",
+   "product": "redis7",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "no crypto policy",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/big-bang/grafana/grafana-plugins:latest",
+   "publisher": "iron_bank",
+   "product": "grafana-plugins",
+   "class": "hybrid_preferred",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis6-alpine:latest",
+   "publisher": "iron_bank",
+   "product": "redis6",
+   "class": "classical_x25519",
+   "base": "alpine 3.25.0 / OpenSSL 3.5.10",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": null,
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis6:latest",
+   "publisher": "iron_bank",
+   "product": "redis6",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/apache/solr-9:latest",
+   "publisher": "iron_bank",
+   "product": "solr-9",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/mongodb/mongodb_8.x:latest",
+   "publisher": "iron_bank",
+   "product": "mongodb_8.x",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8-slim:latest",
+   "publisher": "iron_bank",
+   "product": "redis8",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL none",
+   "policy": "FIPS:STIG",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8:latest",
+   "publisher": "iron_bank",
+   "product": "redis8",
+   "class": "hybrid_preferred",
+   "base": "rhel 10.3 / OpenSSL none",
+   "policy": "FIPS:STIG",
+   "policy_groups": "*?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:latest",
+   "publisher": "iron_bank",
+   "product": "redis8",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/redis/redis8:latest",
+   "publisher": "iron_bank",
+   "product": "redis8",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-appdb-database:latest",
+   "publisher": "iron_bank",
+   "product": "mongodb-enterprise-appdb-database",
+   "class": "classical_x25519",
+   "base": "rhel 8.10 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/mongodb/mongodb_7.x:latest",
+   "publisher": "iron_bank",
+   "product": "mongodb_7.x",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/haproxy/haproxy22:latest",
+   "publisher": "iron_bank",
+   "product": "haproxy22",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/diat/aap-mongo:latest",
+   "publisher": "iron_bank",
+   "product": "aap-mongo",
+   "class": "classical_x25519",
+   "base": "rhel 8.4 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/solr/solr-8:latest",
+   "publisher": "iron_bank",
+   "product": "solr-8",
+   "class": "classical_x25519",
+   "base": "rhel 8.10 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/docker/registry-v2:latest",
+   "publisher": "iron_bank",
+   "product": "registry-v2",
+   "class": "classical_x25519",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/haproxy/haproxy24:latest",
+   "publisher": "iron_bank",
+   "product": "haproxy24",
+   "class": "p256_only",
+   "base": "rhel 9.6 / OpenSSL 3.2.2",
+   "policy": "FIPS",
+   "policy_groups": "secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/security-compass/sd-elements/postgres-bespoke:latest",
+   "publisher": "iron_bank",
+   "product": "postgres-bespoke",
+   "class": "p256_only",
+   "base": "rhel 8.10 / OpenSSL none",
+   "policy": "FIPS",
+   "policy_groups": null,
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/haproxy/haproxy32:latest",
+   "publisher": "iron_bank",
+   "product": "haproxy32",
+   "class": "classical_x25519",
+   "base": "alpine 3.24.4 / OpenSSL 3.5.10",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": null,
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/soacloud/ddf-solr:3.1.0-solr-v9.8.1-6060490",
+   "publisher": "iron_bank",
+   "product": "ddf-solr",
+   "class": "p256_only",
+   "base": "rhel 9.9 / OpenSSL 3.5.10",
+   "policy": "FIPS",
+   "policy_groups": "*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+   "fips_properties": false
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/opensource/swaggerapi/swaggerui-nginx:latest",
+   "publisher": "iron_bank",
+   "product": "swaggerui-nginx",
+   "class": "classical_x25519",
+   "base": "alpine 3.24.2 / OpenSSL 3.5.9",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": null,
+   "fips_properties": true
+  },
+  {
+   "image": "registry1.dso.mil/ironbank/pluralsh/plural/registry-nginx:stable-alpine3.20-slim-6061334",
+   "publisher": "iron_bank",
+   "product": "registry-nginx",
+   "class": "classical_x25519",
+   "base": "alpine 3.25.0 / OpenSSL 3.5.10",
+   "policy": "openssl.cnf fips=yes, no crypto-policies",
+   "policy_groups": null,
+   "fips_properties": true
+  }
+ ]
+}

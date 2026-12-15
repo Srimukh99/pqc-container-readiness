@@ -1,0 +1,487 @@
+{
+ "images": 179,
+ "per_publisher": {
+  "bitnami": {
+   "n": 23,
+   "hybrid_preferred": 8,
+   "classical_x25519": 12,
+   "p256_only": 3,
+   "p256_share_ci95": [
+    0.045,
+    0.321
+   ],
+   "hybrid_share_ci95": [
+    0.188,
+    0.551
+   ]
+  },
+  "chainguard": {
+   "n": 7,
+   "hybrid_preferred": 7,
+   "classical_x25519": 0,
+   "p256_only": 0,
+   "p256_share_ci95": [
+    0.0,
+    0.354
+   ],
+   "hybrid_share_ci95": [
+    0.646,
+    1.0
+   ]
+  },
+  "docker_hub_other": {
+   "n": 90,
+   "hybrid_preferred": 51,
+   "classical_x25519": 28,
+   "p256_only": 11,
+   "p256_share_ci95": [
+    0.07,
+    0.206
+   ],
+   "hybrid_share_ci95": [
+    0.464,
+    0.664
+   ]
+  },
+  "iron_bank": {
+   "n": 59,
+   "hybrid_preferred": 17,
+   "classical_x25519": 21,
+   "p256_only": 21,
+   "p256_share_ci95": [
+    0.246,
+    0.483
+   ],
+   "hybrid_share_ci95": [
+    0.188,
+    0.414
+   ]
+  }
+ },
+ "matched_products": {
+  "consul": {
+   "docker_hub_other": {
+    "classical_x25519": 1
+   },
+   "iron_bank": {
+    "hybrid_preferred": 1
+   }
+  },
+  "etcd": {
+   "iron_bank": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 1
+   },
+   "bitnami": {
+    "classical_x25519": 1
+   }
+  },
+  "grafana": {
+   "docker_hub_other": {
+    "hybrid_preferred": 2
+   },
+   "bitnami": {
+    "hybrid_preferred": 1
+   },
+   "iron_bank": {
+    "hybrid_preferred": 1
+   }
+  },
+  "kong": {
+   "iron_bank": {
+    "classical_x25519": 1
+   },
+   "bitnami": {
+    "classical_x25519": 1
+   },
+   "docker_hub_other": {
+    "classical_x25519": 1
+   }
+  },
+  "mariadb": {
+   "chainguard": {
+    "hybrid_preferred": 1
+   },
+   "iron_bank": {
+    "hybrid_preferred": 1,
+    "p256_only": 1
+   },
+   "bitnami": {
+    "classical_x25519": 2,
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 5
+   }
+  },
+  "memcached": {
+   "iron_bank": {
+    "p256_only": 1,
+    "classical_x25519": 1,
+    "hybrid_preferred": 1
+   },
+   "bitnami": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 2
+   }
+  },
+  "mongo": {
+   "iron_bank": {
+    "classical_x25519": 1,
+    "p256_only": 2
+   },
+   "bitnami": {
+    "classical_x25519": 1,
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 4
+   }
+  },
+  "nats": {
+   "iron_bank": {
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 1
+   }
+  },
+  "neo4j": {
+   "docker_hub_other": {
+    "hybrid_preferred": 1
+   },
+   "iron_bank": {
+    "p256_only": 1
+   }
+  },
+  "nginx": {
+   "bitnami": {
+    "classical_x25519": 1,
+    "hybrid_preferred": 1
+   },
+   "iron_bank": {
+    "classical_x25519": 1,
+    "p256_only": 1,
+    "hybrid_preferred": 2
+   },
+   "chainguard": {
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 5,
+    "classical_x25519": 4
+   }
+  },
+  "openldap": {
+   "iron_bank": {
+    "classical_x25519": 2
+   },
+   "bitnami": {
+    "classical_x25519": 1
+   }
+  },
+  "postgres": {
+   "bitnami": {
+    "p256_only": 1
+   },
+   "iron_bank": {
+    "classical_x25519": 2,
+    "p256_only": 1
+   },
+   "docker_hub_other": {
+    "classical_x25519": 3,
+    "p256_only": 7
+   },
+   "chainguard": {
+    "hybrid_preferred": 1
+   }
+  },
+  "rabbitmq": {
+   "docker_hub_other": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 4
+   },
+   "iron_bank": {
+    "classical_x25519": 1
+   },
+   "bitnami": {
+    "classical_x25519": 1
+   }
+  },
+  "redis": {
+   "bitnami": {
+    "classical_x25519": 1,
+    "hybrid_preferred": 1
+   },
+   "chainguard": {
+    "hybrid_preferred": 1
+   },
+   "iron_bank": {
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 3,
+    "classical_x25519": 3
+   }
+  },
+  "traefik": {
+   "iron_bank": {
+    "hybrid_preferred": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 6,
+    "classical_x25519": 1
+   }
+  },
+  "valkey": {
+   "chainguard": {
+    "hybrid_preferred": 1
+   },
+   "bitnami": {
+    "hybrid_preferred": 1,
+    "classical_x25519": 1
+   },
+   "iron_bank": {
+    "p256_only": 1
+   },
+   "docker_hub_other": {
+    "hybrid_preferred": 4
+   }
+  },
+  "vault": {
+   "iron_bank": {
+    "classical_x25519": 1,
+    "hybrid_preferred": 2
+   },
+   "docker_hub_other": {
+    "classical_x25519": 1
+   }
+  }
+ },
+ "matched_pooled": {
+  "iron_bank": {
+   "n": 31,
+   "p256_only": 8,
+   "ci95": [
+    0.137,
+    0.432
+   ]
+  },
+  "others": {
+   "n": 85,
+   "p256_only": 8,
+   "ci95": [
+    0.048,
+    0.175
+   ]
+  },
+  "fisher_p": 0.0334
+ },
+ "base_clusters": {
+  "bitnami": {
+   "clusters": 3,
+   "classical_x25519": 2,
+   "hybrid_preferred": 1
+  },
+  "chainguard": {
+   "clusters": 1,
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other": {
+   "clusters": 29,
+   "hybrid_preferred": 15,
+   "classical_x25519": 10,
+   "p256_only": 4
+  },
+  "iron_bank": {
+   "clusters": 21,
+   "classical_x25519": 12,
+   "p256_only": 2,
+   "hybrid_preferred": 7
+  }
+ },
+ "bases": {
+  "bitnami | debian 12 / OpenSSL 3.0.16": {
+   "classical_x25519": 11,
+   "p256_only": 3,
+   "hybrid_preferred": 1
+  },
+  "bitnami | debian 12 / OpenSSL none": {
+   "classical_x25519": 1
+  },
+  "bitnami | photon 5.0 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 7
+  },
+  "chainguard | wolfi 20230201 / OpenSSL 4.0.4": {
+   "hybrid_preferred": 7
+  },
+  "docker_hub_other | ? ? / OpenSSL none": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.15.11 / OpenSSL 1.1.1": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | alpine 3.18.6 / OpenSSL 3.1.4": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | alpine 3.20.6 / OpenSSL 3.3.3": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | alpine 3.21.3 / OpenSSL 3.3.3": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | alpine 3.22.1 / OpenSSL 3.5.1": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.22.2 / OpenSSL 3.5.4": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.22.8 / OpenSSL 3.5.9": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.23.3 / OpenSSL 3.5.5": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.23.4 / OpenSSL 3.5.6": {
+   "hybrid_preferred": 2
+  },
+  "docker_hub_other | alpine 3.23.8 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.24.1 / OpenSSL 3.5.7": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | alpine 3.24.4 / OpenSSL 3.5.9": {
+   "hybrid_preferred": 6
+  },
+  "docker_hub_other | alpine 3.25.0 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 6,
+   "p256_only": 2,
+   "classical_x25519": 1
+  },
+  "docker_hub_other | debian 12 / OpenSSL 3.0.11": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | debian 12 / OpenSSL 3.0.15": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | debian 12 / OpenSSL 3.0.16": {
+   "classical_x25519": 1
+  },
+  "docker_hub_other | debian 12 / OpenSSL 3.0.22": {
+   "p256_only": 1,
+   "classical_x25519": 3
+  },
+  "docker_hub_other | debian 13 / OpenSSL 3.5.1": {
+   "p256_only": 1
+  },
+  "docker_hub_other | debian 13 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 10
+  },
+  "docker_hub_other | debian 13 / OpenSSL 3.5.5": {
+   "hybrid_preferred": 2
+  },
+  "docker_hub_other | debian 13 / OpenSSL 3.5.7": {
+   "p256_only": 1
+  },
+  "docker_hub_other | debian 13 / OpenSSL 3.5.9": {
+   "classical_x25519": 3,
+   "hybrid_preferred": 7,
+   "p256_only": 3
+  },
+  "docker_hub_other | ol 9.7 / OpenSSL 3.5.1": {
+   "p256_only": 1
+  },
+  "docker_hub_other | ol 9.9 / OpenSSL 3.5.9": {
+   "hybrid_preferred": 1,
+   "p256_only": 2
+  },
+  "docker_hub_other | rhel 9.9 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 1
+  },
+  "docker_hub_other | ubuntu 22.04 / OpenSSL 3.0.2": {
+   "classical_x25519": 4
+  },
+  "docker_hub_other | ubuntu 24.04 / OpenSSL 3.0.13": {
+   "hybrid_preferred": 2,
+   "classical_x25519": 10
+  },
+  "docker_hub_other | ubuntu 26.04 / OpenSSL 3.5.5": {
+   "hybrid_preferred": 7
+  },
+  "iron_bank | alpine 3.24.2 / OpenSSL 3.5.9": {
+   "classical_x25519": 1
+  },
+  "iron_bank | alpine 3.24.4 / OpenSSL 3.5.10": {
+   "classical_x25519": 2
+  },
+  "iron_bank | alpine 3.25.0 / OpenSSL 3.5.10": {
+   "classical_x25519": 3
+  },
+  "iron_bank | debian 12 / OpenSSL 3.0.17": {
+   "classical_x25519": 1
+  },
+  "iron_bank | debian 13 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 1
+  },
+  "iron_bank | debian 13 / OpenSSL none": {
+   "hybrid_preferred": 1
+  },
+  "iron_bank | rhel 10.1 / OpenSSL 3.5.1": {
+   "hybrid_preferred": 1
+  },
+  "iron_bank | rhel 10.3 / OpenSSL 3.5.10": {
+   "hybrid_preferred": 1,
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 10.3 / OpenSSL none": {
+   "hybrid_preferred": 5
+  },
+  "iron_bank | rhel 8.10 / OpenSSL none": {
+   "classical_x25519": 2,
+   "p256_only": 1
+  },
+  "iron_bank | rhel 8.4 / OpenSSL none": {
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 8.7 / OpenSSL none": {
+   "classical_x25519": 2
+  },
+  "iron_bank | rhel 8.9 / OpenSSL none": {
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 9.3 / OpenSSL 3.0.7": {
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 9.6 / OpenSSL 3.2.2": {
+   "p256_only": 7,
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 9.6 / OpenSSL none": {
+   "classical_x25519": 1
+  },
+  "iron_bank | rhel 9.7 / OpenSSL 3.5.1": {
+   "hybrid_preferred": 1,
+   "p256_only": 1
+  },
+  "iron_bank | rhel 9.8 / OpenSSL 3.5.8": {
+   "hybrid_preferred": 1
+  },
+  "iron_bank | rhel 9.9 / OpenSSL 3.5.10": {
+   "p256_only": 12,
+   "classical_x25519": 2,
+   "hybrid_preferred": 6
+  },
+  "iron_bank | rhel 9.9 / OpenSSL none": {
+   "classical_x25519": 1
+  },
+  "iron_bank | sles 15.5 / OpenSSL 1.1.1": {
+   "classical_x25519": 1
+  }
+ }
+}

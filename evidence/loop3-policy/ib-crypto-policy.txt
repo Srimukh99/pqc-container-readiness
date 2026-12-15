@@ -1,0 +1,1064 @@
+=== registry1.dso.mil/ironbank/opensource/nginx/nginx-alpine:latest@sha256:069edd5b44f7737b8ba7a2cc684e62f8d953129529e2e984d0bff0dfafa92b80
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/nginx:1.27.5@sha256:25afdb82f6b804fd1379da39fd5c7ada714b49728b020daccbc28b34dce2fd89
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/opensource/memcached/memcached:latest@sha256:3e93a7754bff7ac6fcf5512718fba99c2c4f0c4f39df244980c1bc89a763c5cb
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/postgres/postgresql-alpine:latest@sha256:5b66a4d1120fa7ae065405d4686250478b68a7be81ef83b40a63b9b01a7a9a95
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+=== registry1.dso.mil/ironbank/bitnami/mongodb:latest@sha256:fdc14bdc031e63865ea385d0fc495370cd9cd6ce1787f5dea685451d6bc5d52b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/mongodb:6.0.23@sha256:8ff91591a05fea5858b506802ed6a8e98b994e260f1fddfc330cbcb0e4f6e769
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/afdco/mariadb/mariadb-galera:latest@sha256:e519e6b0d5ab0b36dde7494e01439ea757c8d125645b9fd13b2eebe728b25304
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+=== registry1.dso.mil/ironbank/hashicorp/vault/vault:latest@sha256:65d07ae71101c9ab6d04c570b3e7cf5fe73456881007dae21a17fd9b5a9f688b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/keycloak/keycloak:latest@sha256:9c6cd6c5f859ef5739c6c046fdbc202ae0ddc72ba2772031ad5be2424a2c3b5f
+--- /etc/crypto-policies/config
+DEFAULT
+--- /etc/crypto-policies/state/current
+DEFAULT
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/kong/kong/kong:3.9.3-6054183@sha256:1fcc3a0e0ce1041e0580a2ea4eb6459c7e6d37ab160b1f7a6688431e512a514b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/coredns/coredns:latest@sha256:4ddc679fd52cb70e21655b0cbb9d5bb26cab3439b917f2e128a01c14b78ddf63
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/bitnmai/openldap:latest@sha256:b11d4d818b268d36164880fb8a3c20132b75790d846388bea7adf2dd5b3d05e9
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/nginx/nginx:latest@sha256:2e260a62b5d6ce220f0992489a57b9dae9e5a564f93d3c3fd2592d11f083ee41
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/security-compass/sd-elements/memcached:latest@sha256:c6c7637cf7289a461f19a183d7937835bdc67dfd2ff5382471790c7d71479712
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/bitnami/postgres:16.6.0@sha256:cb763f292afb88715d9ec98133de51c54fbd5357f67c1f320e2e0bd0a47a2620
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/bitnami/redis:latest@sha256:7806f520d84196dcc47f7859d6fccc12c48f21104bcdf4aad9607bdc25d9d7e5
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/mongodb/mongodb:latest@sha256:7b7d19c58f3aad9880f699ccb28d2defdc236c87dba61dde57e13a2a3edc6b7d
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/bitnami/rabbitmq:latest@sha256:444d1dfd1ab714d01bfc01fc8b8c8b2cfdf6e16ecf63a50ae4100506df2c24ec
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/opensource/mariadb/mariadb:11.8.9-6055394@sha256:03c6cfc8054ffafdb944c84bfda2035290bc5e417aff74443c660eb378dc73ec
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/grafana/grafana:latest@sha256:9e8b9af81df04d1b25e1e5598d745793af0dd106b8831e98ae90fbee806c1203
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/hashicorp/vault:1.21.4-6054801@sha256:c66a0dc4f671a1206975603121884ca01a358ab59336079eac405cbe20c94916
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/synadia/nats-server:latest@sha256:cd28c03ba6f54a47aa796a18f828dc037e403ed3abaa62459151f6d2adfe9dee
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/minio/minio:latest@sha256:839070a7366cb02bdb78b9e8aa005817720bb997893e763e58b4fda9e625d034
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/etcd/etcd:latest@sha256:e92733cdb01ce22dffad5c6bc390b320511e84739e56b95693a84965a81a5aa2
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/traefik/traefik:latest@sha256:7efc02d8dbf823e7caa5f1ea0f89001990db3bfaffe41bdaafea8bd79db71fd1
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/rancher-federal/rke2/coredns:latest@sha256:d2e3f1fb4659e73a3798b7fa73a59ab0e9bda2310ddd8bae59bf2710c121b78e
+--- /etc/crypto-policies/config
+DEFAULT
+--- /etc/crypto-policies/state/current
+DEFAULT
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf 		= openssl_init
+.include /etc/ssl/engines.d
+.include /etc/ssl/engdef.d
+=== registry1.dso.mil/ironbank/bitnami/openldap:latest@sha256:711458508b0d8fea5adbeb007a9250b6a587452a49cfd25da5132a0426a4c33c
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/nginx:latest@sha256:55004d420fb9f4330f076cda0fbea8de3345dd9ad8a6a1bf3beda1d0bda70384
+--- /etc/crypto-policies/config
+FIPS:STIG
+--- /etc/crypto-policies/state/current
+FIPS:STIG
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/memcached:latest@sha256:0ee318431135b79e11596c24346ba620abdf747ff98407f8aeda9523f5e018f3
+--- /etc/crypto-policies/config
+FIPS:STIG
+--- /etc/crypto-policies/state/current
+FIPS:STIG
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/opensource/postgres/postgresql:latest@sha256:0cf1161519dc6a4645ea3de1024bea17315ca4c4e3f9a0536ea972e3d4370503
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?secp256r1:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/hashicorp/consul:1.22.7-6055525@sha256:817a34da9a5b6affd2372646efda536c0d99fb46c1d2828ab8a46f7b578c5391
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/vault:1.21.4-6057026@sha256:928c7c150ba7198e57e68fe237dfdc762952586f1f773a9df19f1227b77bea49
+--- /etc/crypto-policies/config
+FIPS:STIG
+--- /etc/crypto-policies/state/current
+FIPS:STIG
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/opensource/neo4j/neo4j:latest@sha256:20c24627458e4993857e7f72cc64ddc73b6534575d87e506b0d2397d676fad9b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/etcd:v3.6.0@sha256:2be7653aeed62485abab7edfcdf0692c116d742820dea01416e142e9950b8ddc
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/valkey-io/valkey:latest@sha256:bdba45b66d838fdfb6c3cbbdd4624287428c4d61fe4fe8f48ddab4cbaeb0cef6
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/postgres/postgresql12:latest@sha256:3b14a44babbb58eceab1a4cf20be6d4ee4cf1f72befd401ac04478467b129316
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/opensource/redis/redis7:7.2.17-6060900@sha256:f4d4633dc8760ab7869bc7148d7e13d69f8f3ff83eec6b82c0634af1e05a039a
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/redis7:7.4.4@sha256:eafba3a7149fe8ea52f739bb1442961df144e4f1db869e7662185129abf63051
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/big-bang/grafana/grafana-plugins:latest@sha256:dd0aaf36a75d91569894f47dbeee3b8c18eb5358b84993a64c1fd0eb4f6eca3c
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/redis/redis6-alpine:latest@sha256:6ce84cde9538fce01ca20428b9cf062c93210b9923c5cb49ed66fcf46b214b2f
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/opensource/redis/redis6:latest@sha256:52681e9a7dd2cc856a28933a217ee6f50c789f1fc3945557a80dfb2a0d66eadc
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/apache/solr-9:latest@sha256:741be6b58dee5ac83af9719f03315023c4a74b2dacbf071766e753205b439c49
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/mongodb/mongodb_8.x:latest@sha256:85748de345245665933973e9cc59e2318a86dfc8d5e0dbd3f49dac8cc6386bcd
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8-slim:latest@sha256:d75854595df6d012535908321b0ff623a4589cd725a4556a15ca27cd4c10d953
+--- /etc/crypto-policies/config
+FIPS:STIG
+--- /etc/crypto-policies/state/current
+FIPS:STIG
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/redis8:latest@sha256:07634f2db26b342c8f649d0cf5d6634931d266aa90f4fdc015177fa70dae9ed8
+--- /etc/crypto-policies/config
+FIPS:STIG
+--- /etc/crypto-policies/state/current
+FIPS:STIG
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *?SecP256r1MLKEM768:?p256_mlkem768:?X25519MLKEM768:?x25519_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule3.cnf
+fips = fips_sect
+=== registry1.dso.mil/ironbank/opensource/redis/redis8-slim:latest@sha256:28053288a46812b2dda4e7295730dc36baa323af3412c4ab66e99cf13073a68e
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/redis/redis8:latest@sha256:7cf0991163b3a8dc1dbfa0ec5411c96b7bec03fab079b9785c4c2ff863bbe072
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/mongodb/mongodb-enterprise/mongodb-enterprise-appdb-database:latest@sha256:fd615229ba40dd340fba2723a9f9ec7cc276a3429f6be81a109a16a597392464
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/mongodb/mongodb_7.x:latest@sha256:636fed62b551c4de456a642a958cc5b83478ba972ebde5daf7855030d46eabe3
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/haproxy/haproxy22:latest@sha256:0e2237f8fd00a1732631e929eaf91dda1dc2cb4d65c4bce732f44ab4a5fbe8f7
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/diat/aap-mongo:latest@sha256:cd1ea9df0fb10cc82aeba425a02a4de15800861e45fd2bfdb52275bb23e2ab2b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/openssl.config
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/solr/solr-8:latest@sha256:bad53412bb450c3302dc5af2a1341cc466fbeed60e59dd7f5776e4ad4cca20d1
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/docker/registry-v2:latest@sha256:4fea98fa9fc5e25fa127fa2038d16a57dc337c790b654025ef0137b964679438
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/haproxy/haproxy24:latest@sha256:5a4e9ea0a02cdb4d99a1a43e834370405ba036d517826cdfa242fc6bbc294693
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/security-compass/sd-elements/postgres-bespoke:latest@sha256:8a5ff069274f6ac622543849ffb53b692fdad400db63b23b5cdf617104e06d5b
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = default_modules
+ssl_conf = ssl_module
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+=== registry1.dso.mil/ironbank/opensource/haproxy/haproxy32:latest@sha256:806269cd72f3779c3f8b51171fcf8cecc630d52f5f599211bc1b999c4665f23d
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/soacloud/ddf-solr:3.1.0-solr-v9.8.1-6060490@sha256:20cec96345176873c00dace5c79d31897ab5a0032f61c15dc8a4bc8303381905
+--- /etc/crypto-policies/config
+FIPS
+--- /etc/crypto-policies/state/current
+FIPS
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+--- /etc/pki/tls/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+ssl_conf = ssl_module
+.include /etc/pki/tls/openssl.d
+system_default = crypto_policy
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+=== registry1.dso.mil/ironbank/opensource/swaggerapi/swaggerui-nginx:latest@sha256:be159662437b28473e69f2f796add6a2adc1b481eb5730e2680a391d112c5881
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+default_properties = fips=yes
+=== registry1.dso.mil/ironbank/pluralsh/plural/registry-nginx:stable-alpine3.20-slim-6061334@sha256:6a493b79a537de3e253c712b4d56114f1bb807076cd2469388f977e9f4d36f82
+--- /etc/crypto-policies/config
+--- /etc/crypto-policies/state/current
+--- /etc/system-fips
+--- /etc/crypto-policies/back-ends/opensslcnf.config
+--- /etc/pki/tls/openssl.cnf
+--- /etc/ssl/openssl.cnf
+openssl_conf = openssl_init
+.include /etc/ssl/fipsmodule.cnf
+fips = fips_sect
+default_properties = fips=yes
+=== done 2026-12-15T06:08:49Z
