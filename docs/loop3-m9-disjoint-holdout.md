@@ -38,3 +38,7 @@ corrected predictor needs products it has never seen.
 7. **Reporting.** Accuracy, kappa, McNemar against always-classical and against the library rule, per-product
    results, and every miss with its cause. Misses are not used to change the predictor before reporting.
 8. **Validation of the run.** Same frozen harness (v4), same controls first, eBPF observer on arm64 images.
+
+## Predictor freeze
+
+Frozen on `freeze/loop3-predictor-v2` at `6a4a6ccd7949e8510908a53d57eb7c50e3317d61` before M9 pulls. The entry point is `analysis.m9_predict.predict_image`. Both claims predict hybrid by default, classical, or unknown. The Go rule matches the executable or family basename, including wrapped servers. M6 policy evidence and application rule references are recorded with the prediction.
