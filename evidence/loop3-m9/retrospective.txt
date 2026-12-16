@@ -1,0 +1,11 @@
+M6 images 179 columns: answered, correct, false hybrid, false classical
+L [168, 128, 37, 3]
+L+C v2 [171, 145, 19, 7]
+L+C v2+A [162, 149, 7, 6]
+Common answers 159 library [159, 123, 33, 3] layered [159, 146, 7, 6]
+Paired correctness (library, layered) Counter({(True, True): 117, (False, True): 29, (False, False): 7, (True, False): 6})
+Library false hybrid outcomes Counter({'correct': 27, 'wrong': 6, 'abstain': 4})
+M9 rows 89 digests 87 non-deferred app rules 0
+per_endpoint {'n': 59, 'correct': 50, 'baseline_correct': 33, 'discordant': [26, 9], 'mcnemar_p': 0.006, 'kappa': 0.702, 'unpredicted_endpoints': 0}
+vs_library_baseline {'n': 59, 'library_baseline_correct': 47, 'discordant_vs_library': [3, 0], 'mcnemar_p_vs_library': 0.25, 'products': 15, 'products_all_correct': 14}
+Blind wins versus library Counter({'mysql': 3}) all predictor misses Counter({'postgres': 9})

@@ -1,0 +1,2433 @@
+{
+  "scores": {
+    "v2": {
+      "n": 67,
+      "conclusive": 67,
+      "answered": 62,
+      "correct": 48,
+      "unknown": 5,
+      "false_hybrid": 9,
+      "false_classical": 5,
+      "correct_over_conclusive": 0.7164179104477612,
+      "accuracy": 0.7741935483870968,
+      "wilson95": [
+        0.6559437908464204,
+        0.8604481696141172
+      ],
+      "kappa": 0.5426765015806112
+    },
+    "library": {
+      "n": 67,
+      "conclusive": 67,
+      "answered": 62,
+      "correct": 45,
+      "unknown": 5,
+      "false_hybrid": 15,
+      "false_classical": 2,
+      "correct_over_conclusive": 0.6716417910447762,
+      "accuracy": 0.7258064516129032,
+      "wilson95": [
+        0.6040746035801103,
+        0.8211893638579796
+      ],
+      "kappa": 0.4339419978517723
+    },
+    "classical": {
+      "n": 67,
+      "conclusive": 67,
+      "answered": 67,
+      "correct": 31,
+      "unknown": 0,
+      "false_hybrid": 0,
+      "false_classical": 36,
+      "correct_over_conclusive": 0.4626865671641791,
+      "accuracy": 0.4626865671641791,
+      "wilson95": [
+        0.3485844371949035,
+        0.580835423953701
+      ],
+      "kappa": 0.0
+    }
+  },
+  "paired": {
+    "library": {
+      "n": 62,
+      "v2_only": 8,
+      "baseline_only": 5,
+      "discordant": 13,
+      "exact_p": 0.5810546875,
+      "families": 30,
+      "equal_family_delta": 0.10555555555555556,
+      "leave_one_family_out_range": [
+        0.07471264367816091,
+        0.1264367816091954
+      ],
+      "v2": {
+        "n": 62,
+        "conclusive": 62,
+        "answered": 62,
+        "correct": 48,
+        "unknown": 0,
+        "false_hybrid": 9,
+        "false_classical": 5,
+        "correct_over_conclusive": 0.7741935483870968,
+        "accuracy": 0.7741935483870968,
+        "wilson95": [
+          0.6559437908464204,
+          0.8604481696141172
+        ],
+        "kappa": 0.5426765015806112
+      },
+      "comparator": {
+        "n": 62,
+        "conclusive": 62,
+        "answered": 62,
+        "correct": 45,
+        "unknown": 0,
+        "false_hybrid": 15,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.7258064516129032,
+        "accuracy": 0.7258064516129032,
+        "wilson95": [
+          0.6040746035801103,
+          0.8211893638579796
+        ],
+        "kappa": 0.4339419978517723
+      }
+    },
+    "classical": {
+      "n": 62,
+      "v2_only": 28,
+      "baseline_only": 9,
+      "discordant": 37,
+      "exact_p": 0.0025632079923525453,
+      "families": 30,
+      "equal_family_delta": 0.23055555555555557,
+      "leave_one_family_out_range": [
+        0.20402298850574713,
+        0.27298850574712646
+      ],
+      "v2": {
+        "n": 62,
+        "conclusive": 62,
+        "answered": 62,
+        "correct": 48,
+        "unknown": 0,
+        "false_hybrid": 9,
+        "false_classical": 5,
+        "correct_over_conclusive": 0.7741935483870968,
+        "accuracy": 0.7741935483870968,
+        "wilson95": [
+          0.6559437908464204,
+          0.8604481696141172
+        ],
+        "kappa": 0.5426765015806112
+      },
+      "comparator": {
+        "n": 62,
+        "conclusive": 62,
+        "answered": 62,
+        "correct": 29,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 33,
+        "correct_over_conclusive": 0.46774193548387094,
+        "accuracy": 0.46774193548387094,
+        "wilson95": [
+          0.34908832973334164,
+          0.5901596749183599
+        ],
+        "kappa": -1.0429367807084804e-16
+      }
+    }
+  },
+  "underpowered": true,
+  "classes": {
+    "classical_x25519": 22,
+    "hybrid_preferred": 36,
+    "p256_only": 7,
+    "hybrid_supported_not_preferred": 2
+  },
+  "observer": {
+    "observed": 45,
+    "no_listener_after_restart": 3,
+    "no_listener_first_start": 1
+  },
+  "by_family": {
+    "activemq": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "wilson95": [
+          0.061491944720396215,
+          0.7923403991979523
+        ],
+        "kappa": -0.5000000000000001
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": 0.39999999999999986
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": -3.3306690738754706e-16
+      }
+    },
+    "alertmanager": {
+      "v2": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 4,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "kappa": 1.0
+      },
+      "library": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 4,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "kappa": 1.0
+      },
+      "classical": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 3,
+        "correct_over_conclusive": 0.25,
+        "accuracy": 0.25,
+        "wilson95": [
+          0.045587260809700575,
+          0.6993581574175981
+        ],
+        "kappa": 0.0
+      }
+    },
+    "apisix": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      }
+    },
+    "arangodb": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "cockroachdb": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      }
+    },
+    "couchbase": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "dex": {
+      "v2": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 4,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.75,
+        "accuracy": 0.75,
+        "wilson95": [
+          0.3006418425824019,
+          0.9544127391902995
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 4,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "kappa": 0.0
+      }
+    },
+    "emqx": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 2,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 2,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "exim": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "fluent": {
+      "v2": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 1,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.75,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": 1.0
+      },
+      "library": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 1,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": 0.39999999999999986
+      },
+      "classical": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "kappa": 0.0
+      }
+    },
+    "jaeger": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      }
+    },
+    "kafka": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": -3.3306690738754706e-16
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": -3.3306690738754706e-16
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "loki": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 3,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          4.8683609171202235e-17,
+          0.5614970317550455
+        ],
+        "kappa": 0.0
+      }
+    },
+    "mimir": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 3,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          4.8683609171202235e-17,
+          0.5614970317550455
+        ],
+        "kappa": 0.0
+      }
+    },
+    "neuvector": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "opensearch": {
+      "v2": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.75,
+        "accuracy": 0.75,
+        "wilson95": [
+          0.3006418425824019,
+          0.9544127391902995
+        ],
+        "kappa": 0.5
+      },
+      "classical": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "kappa": 0.0
+      }
+    },
+    "opentelemetry": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 1,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 1,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      }
+    },
+    "postfix": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 2,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 2,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "pulsar": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 2,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "pushgateway": {
+      "v2": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": 0.39999999999999986
+      },
+      "library": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 3,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.4385029682449545,
+          1.0
+        ],
+        "kappa": 1.0
+      },
+      "classical": {
+        "n": 3,
+        "conclusive": 3,
+        "answered": 3,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "wilson95": [
+          0.20765960080204768,
+          0.9385080552796037
+        ],
+        "kappa": -3.3306690738754706e-16
+      }
+    },
+    "rethinkdb": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "scylladb": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "surrealdb": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 1,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 1,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.5,
+        "accuracy": 0.5,
+        "wilson95": [
+          0.09453120573423071,
+          0.9054687942657693
+        ],
+        "kappa": 0.0
+      }
+    },
+    "tempo": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      }
+    },
+    "temporal": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      }
+    },
+    "thanos": {
+      "v2": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 4,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 4,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 4,
+        "conclusive": 4,
+        "answered": 4,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 4,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "kappa": 0.0
+      }
+    },
+    "vector": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 1,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      }
+    },
+    "victoriametrics": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 2,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "kappa": 0.0
+      }
+    },
+    "zabbix": {
+      "v2": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "library": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 0,
+        "unknown": 0,
+        "false_hybrid": 1,
+        "false_classical": 0,
+        "correct_over_conclusive": 0.0,
+        "accuracy": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "kappa": 0.0
+      },
+      "classical": {
+        "n": 1,
+        "conclusive": 1,
+        "answered": 1,
+        "correct": 1,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.20654931437723742,
+          1.0
+        ],
+        "kappa": null
+      }
+    },
+    "zookeeper": {
+      "v2": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "library": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      },
+      "classical": {
+        "n": 2,
+        "conclusive": 2,
+        "answered": 2,
+        "correct": 2,
+        "unknown": 0,
+        "false_hybrid": 0,
+        "false_classical": 0,
+        "correct_over_conclusive": 1.0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.3423802275066531,
+          1.0
+        ],
+        "kappa": null
+      }
+    }
+  },
+  "misses": [
+    {
+      "image": "apache/activemq-artemis:latest-alpine@sha256:1bce124d2324faeb1253e2db4bb68d64decf46412ecfd8d9ef46c08b1b4af5b4",
+      "family": "activemq",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "OpenSSL 3.5.4 default groups",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "apache/apisix:latest@sha256:b26691e4862d48cc8a01707391e5a3cd134b0373a711d2f2f85cef84e77be79e",
+      "family": "apisix",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred",
+      "reason": "OpenSSL 3.0.13 default groups",
+      "trace": "library_default",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "apache/kafka:latest@sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837",
+      "family": "kafka",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "OpenSSL 3.5.7 default groups",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "apachepulsar/pulsar:latest@sha256:4507075d8c11b34629f3a0b41f48e3c659951e601538562ee0c088cd2c737ec0",
+      "family": "pulsar",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "OpenSSL 3.5.9 default groups",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "arangodb:latest@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec",
+      "family": "arangodb",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only",
+      "reason": "Go 1.26.11 crypto/tls default (usr/bin/arangodb)",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "bitnamilegacy/pushgateway:latest@sha256:1ea9e065c6204b2877a393fc5c0045d5a9ad053b098839f2b98d9a8d05160d24",
+      "family": "pushgateway",
+      "v2": true,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "Go 1.24.4 crypto/tls default (opt/bitnami/pushgateway/bin/pushgateway)",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "boky/postfix:latest@sha256:0632783c64183446c4edeae9092a2e015fdc0c4e8a3976bdf8878a7fc2146361",
+      "family": "postfix",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "OpenSSL 3.5.7 default groups",
+      "trace": "app",
+      "diagnosis": "Model assumed library defaults. Observer found application group calls. Exact controlling call unresolved."
+    },
+    {
+      "image": "emqx/emqx:latest@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900",
+      "family": "emqx",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "hybrid_supported_not_preferred",
+      "reason": "OpenSSL 3.5.7 default groups",
+      "trace": "unobserved",
+      "diagnosis": "Hybrid supported but not selected under the primary offer. Cause of preference unresolved."
+    },
+    {
+      "image": "emqx:latest@sha256:4337e8705d960d3b7d86506ef23332dab256b6bd165e664f3aad568b81d0826b",
+      "family": "emqx",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519",
+      "reason": "OpenSSL 3.5.9 default groups",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "opensearchproject/opensearch:latest@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464",
+      "family": "opensearch",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred",
+      "reason": "OpenSSL 3.5.8; Groups=*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192 [etc/crypto-policies/back-ends/opensslcnf.config]",
+      "trace": "unobserved",
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/afdco/malcolm/opensearch:latest@sha256:e5e25a7148b49a19b9a78e8b5200d50d6a143635097841566d91184f0c3573f9",
+      "family": "opensearch",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred",
+      "reason": "OpenSSL 3.5.10; Groups=*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192 [etc/crypto-policies/back-ends/opensslcnf.config]",
+      "trace": null,
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/apache/activemq:latest@sha256:c5aea3388be547ba0e55aadad3a8fe5a634090c2b1b29749efa59796ab82881e",
+      "family": "activemq",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred",
+      "reason": "OpenSSL 3.5.10; Groups=*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192 [etc/crypto-policies/back-ends/opensslcnf.config]",
+      "trace": null,
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/cockroachdb/cockroachdb:latest@sha256:5c88ad4713d02d8071f10f6f73e5e70f48dfacf2e12f90ab3eae267cf1ab0d93",
+      "family": "cockroachdb",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred",
+      "reason": "OpenSSL 3.5.9; Groups=*secp256r1:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192 [etc/crypto-policies/back-ends/opensslcnf.config]",
+      "trace": null,
+      "diagnosis": "Unresolved. The inventory inference disagreed with the completed handshake."
+    },
+    {
+      "image": "zabbix/zabbix-proxy-sqlite3:latest@sha256:4f32a4a1c20fffe685949a10ee95275e3ed4aca5e80656029528bbaf8ebce9a6",
+      "family": "zabbix",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only",
+      "reason": "Go 1.27.4 crypto/tls default (usr/bin/docker-entrypoint)",
+      "trace": "app",
+      "diagnosis": "Model selected a Go entrypoint. Observer recorded an application P-256 list."
+    }
+  ],
+  "rows": [
+    {
+      "image": "apache/activemq-artemis:latest-alpine@sha256:1bce124d2324faeb1253e2db4bb68d64decf46412ecfd8d9ef46c08b1b4af5b4",
+      "family": "activemq",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "apache/activemq-classic:latest@sha256:75852a6d357991028e58e7c32a7dd190cb36802568236cf3cd189d2350033be1",
+      "family": "activemq",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "apache/apisix:latest@sha256:b26691e4862d48cc8a01707391e5a3cd134b0373a711d2f2f85cef84e77be79e",
+      "family": "apisix",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "apache/kafka:latest@sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837",
+      "family": "kafka",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "apachepulsar/pulsar:latest@sha256:4507075d8c11b34629f3a0b41f48e3c659951e601538562ee0c088cd2c737ec0",
+      "family": "pulsar",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "arangodb:latest@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec",
+      "family": "arangodb",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "bitnamilegacy/alertmanager:latest@sha256:4dacf75e2fc584899956415256015368e96175d15c096b03ae5b01333cc2589c",
+      "family": "alertmanager",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/arangodb:latest@sha256:ef7250651a3be9a5d2c7902f12f2ecda0cea27427d619d76dc48fe2cb5f33693",
+      "family": "arangodb",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "bitnamilegacy/dex:latest@sha256:9d3aaa0938887bbfa090cbb4448265bf729d88f5fa82dea6168e100c31dc8a18",
+      "family": "dex",
+      "v2": true,
+      "library": false,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "bitnamilegacy/fluent-bit:latest@sha256:a5d0cab7898b2b94e66e2ca06b42f22ca217ee62ad13a2f27339125341a38588",
+      "family": "fluent",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/kafka:latest@sha256:f45d5b813412e1ef7ce67b467309a84e4c6dc03d7626a0b6da867db9b69bd107",
+      "family": "kafka",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/opensearch:latest@sha256:cc5d88ddb698cc6db8774eb733744043fe27c221d41277e084bf3bb0c2de996a",
+      "family": "opensearch",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/pushgateway:latest@sha256:1ea9e065c6204b2877a393fc5c0045d5a9ad053b098839f2b98d9a8d05160d24",
+      "family": "pushgateway",
+      "v2": true,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/scylladb:latest@sha256:fd4cd3f5aded51372c1ccf775f5702cfb65d30a80ceb2326d9c28c796186cebe",
+      "family": "scylladb",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "bitnamilegacy/thanos:latest@sha256:b6979faa25b8c2442852320e1edde290e951ebe70180ed8a33d5106fb1b48f86",
+      "family": "thanos",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "bitnamilegacy/victoriametrics-vmalert:1.124.0@sha256:560b4999a91678db43a2f535d793f513ed754ae6bbccf02525fc7d3d0c995459",
+      "family": "victoriametrics",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "bitnamilegacy/zookeeper:latest@sha256:46d5bcbdf4434f40b7a453a7f53e6ea436a770981433c173ab782c0b13a5fb87",
+      "family": "zookeeper",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "boky/postfix:latest@sha256:0632783c64183446c4edeae9092a2e015fdc0c4e8a3976bdf8878a7fc2146361",
+      "family": "postfix",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "cockroachdb/cockroach:latest@sha256:ad63ef3bd0c6ff6bd85755200c21a17b0efad83ac063981172dd7865fbbc3ea7",
+      "family": "cockroachdb",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "couchbase:latest@sha256:41fa862e1cf0fd6614a72bdffdc5b3afeab2d56378edadc3d4bfccc2287a8bb1",
+      "family": "couchbase",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "hybrid_supported_not_preferred"
+    },
+    {
+      "image": "dexidp/dex:latest@sha256:1232fc2674a683b3b84b262fcc7e83509a885eadcb2f3e95df24e59c03f1f45c",
+      "family": "dex",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "emqx/emqx:latest@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900",
+      "family": "emqx",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "hybrid_supported_not_preferred"
+    },
+    {
+      "image": "emqx:latest@sha256:4337e8705d960d3b7d86506ef23332dab256b6bd165e664f3aad568b81d0826b",
+      "family": "emqx",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "fluent/fluent-bit:latest@sha256:eea52a2acac36efb36a1c19b14adce3b739ac2fe75aaa1a2cb6947a314db4caa",
+      "family": "fluent",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "grafana/loki:latest@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+      "family": "loki",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "grafana/mimir:latest@sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6",
+      "family": "mimir",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "grafana/tempo:latest@sha256:1ce31d6d7ffab62189685e8c47881d4a561c5d38bd0dbd66e40ca83cef07923d",
+      "family": "tempo",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "jaegertracing/jaeger:latest@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+      "family": "jaeger",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "opensearchproject/opensearch:latest@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464",
+      "family": "opensearch",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "otel/opentelemetry-collector-contrib:latest@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0",
+      "family": "opentelemetry",
+      "v2": null,
+      "library": null,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "prom/alertmanager:latest@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+      "family": "alertmanager",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "prom/pushgateway:latest@sha256:7332ee96119c0b927a3e64971189d884718939b6102c3e9e047bc11e83715d6f",
+      "family": "pushgateway",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "quay.io/thanos/thanos:v0.39.2@sha256:1d022ef4b8eff056a0e3b7822f953d931c5704d068413f2d7ce5266aa96c9e80",
+      "family": "thanos",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/afdco/malcolm/opensearch:latest@sha256:e5e25a7148b49a19b9a78e8b5200d50d6a143635097841566d91184f0c3573f9",
+      "family": "opensearch",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/afrl-dcgs/stream/opensearch-project/opensearch:latest@sha256:eef09050858dd26e7a4c32925b7d64351f15f80b4211ba105fc0990f28acef16",
+      "family": "opensearch",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/bitnami/kafka:4.0.0@sha256:51a9169976bdb3470c56858a4bf456ce1e0c4600cca22f2eec2db4e219a658b3",
+      "family": "kafka",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/neuvector/neuvector/manager:latest@sha256:7194b6f801c0d523e7c07ce47f98d9fae5acf6dd3e6ea9a71455d3621c22d6bf",
+      "family": "neuvector",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/apache-pulsar/pulsar-all:latest@sha256:c9225e0d167465ad531947a213cc868386484e30fa504217400916686377482b",
+      "family": "pulsar",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/apache/activemq:latest@sha256:c5aea3388be547ba0e55aadad3a8fe5a634090c2b1b29749efa59796ab82881e",
+      "family": "activemq",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/cockroachdb/cockroachdb:latest@sha256:5c88ad4713d02d8071f10f6f73e5e70f48dfacf2e12f90ab3eae267cf1ab0d93",
+      "family": "cockroachdb",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/dexidp/dex:latest@sha256:e925e8b36b83030c49b1fd90a33e7b87ad5ef8a95bcc052e3b72d1e4cc0749b0",
+      "family": "dex",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:latest@sha256:bc4a484ec7e9bc0d14fc7e123623a350866bbaa536f17287581d61934a72697f",
+      "family": "fluent",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/grafana/loki:latest@sha256:88e2de4d19ba0766afb1fa4991c549bd6f1a7495a0616b24e6b212c4c92dec53",
+      "family": "loki",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/grafana/mimir:latest@sha256:a70f0c6c19958e6fc426344efa34a4131256eb60eede0e40fd15c9d78dbd672c",
+      "family": "mimir",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.2@sha256:997da59e5e80564843b58b37c6279ecd94469fa29875edaae261cc92c174a784",
+      "family": "tempo",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/opentelemetry/opentelemetry-collector:latest@sha256:1dcd5e7e35a4246fa5345c271a6472fc4b07a6b9589b6440dd1413f7e9eadc4d",
+      "family": "opentelemetry",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/postfix:latest@sha256:4bc3ca9954ae67eb750d35c45b9c6d4ac1e71cab2aaaa52a001e003eab386cd2",
+      "family": "postfix",
+      "v2": null,
+      "library": null,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:latest@sha256:22976386a4c8824f41411bc5076c803c0e756cfc8b78155ab382d1b10875cca1",
+      "family": "alertmanager",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/prometheus/pushgateway:latest@sha256:a6efae9b901fa37a4507a4efa9b0dc78a46511351f01c9ae6465d0d06483fee1",
+      "family": "pushgateway",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/surrealdb/surrealdb:latest@sha256:171b8d7e58ff15d0b0a3eb026cd0f1474906c5386ee0977a88eb44f932cb5daa",
+      "family": "surrealdb",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/opensource/thanos/thanos:latest@sha256:85a25588bda3610c53042680cf2bb16c9fbd9c21c2d54c7d7a42f03da71bf59e",
+      "family": "thanos",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/alertmanager:latest@sha256:ca54ac71a5fc779ea7c0027b880a7c9a14ea8cf62971f0b242503d9e1fbd10c3",
+      "family": "alertmanager",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/dex:latest@sha256:309873dcedbbf4f4a8e09560ce33ad90ba37ccc9483722b8da7d0d3eec567c9f",
+      "family": "dex",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/fluent-bit:latest@sha256:80538e53e3c0dbd40905800fffbf5e09cf8b38a6662b304d0b111f161a36759f",
+      "family": "fluent",
+      "v2": null,
+      "library": null,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/loki:latest@sha256:cfd1f81bee525f74b4530eb0fbe207544b77e577ecd5ade943bb6ee83ff5f9ec",
+      "family": "loki",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/mimir:latest@sha256:f9490a651436f67d124ff08f91debec792bd0eda39229ea712862b03b8e14056",
+      "family": "mimir",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/rapidfort-bigbang-pilot/thanos:latest@sha256:8c8890f0a6cf9e3806046772a19824ac457e6f8a3252ac8f74600bfd0c349e2d",
+      "family": "thanos",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/security-compass/sd-elements/exim:latest@sha256:2f54f7fe95e38261a0478e900a81aad26d9e8b3e7e96259c3cc45e33a29598f8",
+      "family": "exim",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "registry1.dso.mil/ironbank/security-compass/sd-elements/postfix:latest@sha256:38f86423e2c4398dc5d0d087059f171ab86826467668cefeaad346bfbddc3b08",
+      "family": "postfix",
+      "v2": null,
+      "library": null,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "rethinkdb:latest@sha256:2a19a4d4a7351fba859bdd02fb3d8e0ec942104c618fe4585707ddaf4470e6a7",
+      "family": "rethinkdb",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "scylladb/scylla:latest@sha256:2357101250d9192826ed0dd0b97808e20264bd85074481dd5f8e617ee2a1638a",
+      "family": "scylladb",
+      "v2": false,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    },
+    {
+      "image": "surrealdb/surrealdb:latest@sha256:815b6c5014bba3d4056cceae3f2cd5bfe0264fb55033ee2298978a190b91d56e",
+      "family": "surrealdb",
+      "v2": null,
+      "library": null,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "temporalio/server:latest@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670",
+      "family": "temporal",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "timberio/vector:latest-debian@sha256:1f0ce3c49f5638c500967fb377750e5cc01b35bfa83a552b2df2e86084c61cb8",
+      "family": "vector",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "victoriametrics/victoria-metrics:latest@sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af",
+      "family": "victoriametrics",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": true,
+      "outcome": "hybrid_preferred"
+    },
+    {
+      "image": "zabbix/zabbix-proxy-sqlite3:latest@sha256:4f32a4a1c20fffe685949a10ee95275e3ed4aca5e80656029528bbaf8ebce9a6",
+      "family": "zabbix",
+      "v2": true,
+      "library": true,
+      "classical": false,
+      "truth": false,
+      "outcome": "p256_only"
+    },
+    {
+      "image": "zookeeper:latest@sha256:43d5d54d5298aa5a3cc045395c0018cfe7f889492f7483db6f350f3297ff11b7",
+      "family": "zookeeper",
+      "v2": false,
+      "library": false,
+      "classical": false,
+      "truth": false,
+      "outcome": "classical_x25519"
+    }
+  ]
+}

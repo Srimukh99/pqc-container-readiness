@@ -100,6 +100,21 @@ Rows that start with "..." continue the row above them. Superseded numbers are k
 | Mind the Gap | 1 million domains; 11 vantage points; 3 rounds | arXiv:2607.29005 |
 | Venue limits (ComMag special issue) | 5,500 words; 6 figures or tables; deadline 15 February 2027 | call for papers |
 
+## M9 blind holdout
+
+All rows are blind results from `python -m analysis.m9_score`, using the sealed predictions, P3 inclusion records, C2 records and observer results in `evidence/loop3-m9/`. See `SCORE.json` for per-family counts and all misses. The inventory cohort is derived from `corpus/loop3/m9/images.csv`.
+
+| Claim | Result |
+|---|---|
+| Selection | 89 rows, 87 digests, 67 accepted, 20 excluded, 30 families |
+| Wire | 36 hybrid, 22 X25519, 7 P-256 only, 2 hybrid supported but not preferred |
+| Revised | 48/62 (77.4%, Wilson 95% 65.6% to 86.0%, kappa 0.543), 5 unknown, 9 false hybrid, 5 false classical |
+| Library | 45/62 (72.6%), 5 unknown, 15 false hybrid, 2 false classical |
+| Paired | 8 vs 5, 13 discordant, minimum 15, underpowered, exact p = 0.581 |
+| Constant classical | 29/62 on common subset, 28 vs 9, p = 0.0026 |
+| Family sensitivity | +10.6 percentage points, leave-one-out +7.5 to +12.6 |
+| Observer coverage | 45 of 49 arm64 |
+
 ## Superseded numbers (kept so earlier statements can be traced)
 
 | Claim | Old number | Replaced by | Source |
