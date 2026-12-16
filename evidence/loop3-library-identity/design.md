@@ -1,0 +1,5 @@
+# Exploratory identity audit
+
+This follow-up was designed after the M9 outcomes were known. It uses the fixed 67 included digests. It cannot confirm model superiority or increase the size of the holdout.
+
+Stream the filesystem of each stopped image, verify the image ID and collect SHA-256 hashes of regular ELF files named libssl.so* and libcrypto.so* in system library directories. Ignore private application paths, symlinks and hardlinks. Require one distinct hash for each library per image and compare entire pairs within architecture. As a sensitivity check also require identical sets of path and content hashes for regular openssl.cnf files. Report all strata, including uniform ones, without selecting combinations for significance. Compare the existing mixed-offer outcome at image level. The sum of minority counts across strata with both outcomes is a deterministic lower bound on in-sample errors by a classifier forced to use only those keys and answer every included image. It does not establish the library in use or an effect of any policy. Check observed process mappings where available. No additional handshake measurements.

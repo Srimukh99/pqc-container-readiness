@@ -129,6 +129,16 @@ The primary score and original mechanism score remain as reported above. The fol
 | Post-hoc | Earlier C0 exposure | 29 same digests, 3 completed earlier P1. Excluding these 3 gives 47/60 vs 44/60. Excluding all 29 gives 27/35 vs 22/35 |
 | Post-hoc | Family sign flips | 7 better, 4 worse, 19 tied. Exact two-sided p = 0.139 versus library, 0.075 versus constant |
 
+## Exploratory installed library audit after M9
+
+See evidence/loop3-library-identity/report.txt and verify.py. No change to M9 predictions or outcomes.
+
+| Scope | Measurement | Result |
+|---|---|---|
+| System libraries | 54 of 67 images eligible, 27 architecture and hash groups | 5 mixed groups containing 27 images, minimum 9 forced errors |
+| Also regular openssl.cnf | 29 groups | 5 mixed groups containing 26 images, minimum 8 forced errors |
+| Conditional wins assuming independent pairs | 8 of 13 | 61.5%, exact 95% interval 31.6% to 86.1% |
+
 ## Superseded numbers (kept so earlier statements can be traced)
 
 | Claim | Old number | Replaced by | Source |

@@ -1,0 +1,15 @@
+q 0.2000 win 0.6000 gain 0.0400 target 0.80: D=210 power 0.820, N=1025 power 0.802
+q 0.2000 win 0.6000 gain 0.0400 target 0.90: D=265 power 0.906, N=1350 power 0.900
+q 0.2000 win 0.6500 gain 0.0600 target 0.80: D=90 power 0.812, N=475 power 0.814
+q 0.2000 win 0.6500 gain 0.0600 target 0.90: D=125 power 0.926, N=625 power 0.911
+q 0.2000 win 0.7000 gain 0.0800 target 0.80: D=55 power 0.813, N=275 power 0.827
+q 0.2000 win 0.7000 gain 0.0800 target 0.90: D=65 power 0.910, N=350 power 0.911
+q 0.2000 win 0.7500 gain 0.1000 target 0.80: D=30 power 0.803, N=175 power 0.819
+q 0.2000 win 0.7500 gain 0.1000 target 0.90: D=45 power 0.925, N=225 power 0.915
+q 0.2000 win 0.8000 gain 0.1200 target 0.80: D=20 power 0.804, N=125 power 0.836
+q 0.2000 win 0.8000 gain 0.1200 target 0.90: D=30 power 0.939, N=150 power 0.903
+q 0.2097 win 0.6154 gain 0.0484 target 0.80: D=160 power 0.834, N=750 power 0.809
+q 0.2097 win 0.6154 gain 0.0484 target 0.90: D=210 power 0.916, N=975 power 0.902
+15 discordances, 80% conditional win: power 0.6481621045739522
+13 discordances: minimum wins for significance 11
+Cross-check: at D=13, two-sided p for 8 wins: 0.5810546875

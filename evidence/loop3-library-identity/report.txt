@@ -1,0 +1,112 @@
+linux/amd64 148ee513b3 eb1556d725 2 2 hybrid 0 classical - config files
+linux/amd64 4a764d83ab f12d9946b6 1 0 hybrid 1 classical - config files
+linux/amd64 51ee92e48c dc2c28a4fd 6 3 hybrid 3 classical - config files
+  opensearch registry1.dso.mil/ironbank/afdco/malcolm/opensearch:latest True unavailable False True
+  opensearch registry1.dso.mil/ironbank/afrl-dcgs/stream/opensearch-project/opensearch:latest False unavailable False True
+  activemq registry1.dso.mil/ironbank/opensource/apache/activemq:latest True unavailable False True
+  opentelemetry registry1.dso.mil/ironbank/opensource/opentelemetry/opentelemetry-collector:latest True unavailable True True
+  surrealdb registry1.dso.mil/ironbank/opensource/surrealdb/surrealdb:latest False unavailable False True
+  exim registry1.dso.mil/ironbank/security-compass/sd-elements/exim:latest False unavailable False True
+linux/amd64 8209a47c8a 562391bace 1 0 hybrid 1 classical - config files
+linux/amd64 9ad068009e 24ede2fedc 1 0 hybrid 1 classical - config files
+linux/amd64 ce08056805 0a19a8d025 1 1 hybrid 0 classical - config files
+linux/amd64 d1ba4aafff e39d0400c9 4 4 hybrid 0 classical - config files
+linux/amd64 fe48001e20 e147ea5bd2 1 0 hybrid 1 classical - config files
+linux/arm64 35ed0bf123 2275101773 1 1 hybrid 0 classical - config files
+linux/arm64 547a5c4bce 6c6e1fc47f 9 1 hybrid 8 classical - config files
+  alertmanager bitnamilegacy/alertmanager:latest False False False False
+  arangodb bitnamilegacy/arangodb:latest False True False False
+  dex bitnamilegacy/dex:latest True False True False
+  fluent bitnamilegacy/fluent-bit:latest False True False False
+  kafka bitnamilegacy/kafka:latest False False False False
+  opensearch bitnamilegacy/opensearch:latest False False False False
+  pushgateway bitnamilegacy/pushgateway:latest False False True False
+  scylladb bitnamilegacy/scylladb:latest False False False False
+  zookeeper bitnamilegacy/zookeeper:latest False False False False
+linux/arm64 57dd4c130e a18d32e9fd 2 1 hybrid 1 classical - config files
+  victoriametrics victoriametrics/victoria-metrics:latest True False True True
+  zabbix zabbix/zabbix-proxy-sqlite3:latest False True True True
+linux/arm64 6850b45c60 a21c7a427c 1 0 hybrid 1 classical - config files
+linux/arm64 74d73f8a6d 699d362147 4 2 hybrid 2 classical - config files
+  pulsar apachepulsar/pulsar:latest False False True True
+  arangodb arangodb:latest False False True True
+  dex dexidp/dex:latest True False True True
+  temporal temporalio/server:latest True False True True
+linux/arm64 7b23bf339e 322b1a55db 1 0 hybrid 1 classical - config files
+linux/arm64 932e085366 260d17c5fb 1 1 hybrid 0 classical - config files
+linux/arm64 9a3231f8b3 2abf208b7a 6 4 hybrid 2 classical - config files
+  neuvector registry1.dso.mil/ironbank/neuvector/neuvector/manager:latest False False False True
+  fluent registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:latest False True False True
+  loki registry1.dso.mil/ironbank/opensource/grafana/loki:latest True False True True
+  tempo registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.2 True False True True
+  alertmanager registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:latest True False True True
+  thanos registry1.dso.mil/ironbank/opensource/thanos/thanos:latest True False True True
+linux/arm64 a0867244ac 5626fa63f2 1 0 hybrid 1 classical - config files
+linux/arm64 a8b4483977 dfcf0d909d 1 0 hybrid 1 classical - config files
+linux/arm64 a92c8b3123 9c9ed2ec87 1 0 hybrid 1 classical - config files
+linux/arm64 b3b9a47953 809909371a 1 0 hybrid 1 classical - config files
+linux/arm64 b9398eca5e 09a28b8d2f 1 0 hybrid 1 classical - config files
+linux/arm64 c01593577a 87b12581c9 2 2 hybrid 0 classical - config files
+linux/arm64 cd89f6e6ee b27a239665 1 1 hybrid 0 classical - config files
+linux/arm64 e4a8742553 fa49b35ebd 1 0 hybrid 1 classical - config files
+linux/arm64 f901613b60 6df6c9ca3e 1 0 hybrid 1 classical - config files
+linux/arm64 fed3b3ab4e a9a5883c8a 1 1 hybrid 0 classical - config files
+linux/arm64 ff32868c17 90b9521a9b 1 0 hybrid 1 classical - config files
+('platform', 'ssl', 'crypto') eligible 54 groups 27 repeated images 35 mixed images 27 families 21 minimum errors 9
+linux/amd64 148ee513b3 eb1556d725 2 2 hybrid 0 classical 0 config files
+linux/amd64 4a764d83ab f12d9946b6 1 0 hybrid 1 classical 1 config files
+linux/amd64 51ee92e48c dc2c28a4fd 5 3 hybrid 2 classical 1 config files
+  opensearch registry1.dso.mil/ironbank/afdco/malcolm/opensearch:latest True unavailable False True
+  opensearch registry1.dso.mil/ironbank/afrl-dcgs/stream/opensearch-project/opensearch:latest False unavailable False True
+  activemq registry1.dso.mil/ironbank/opensource/apache/activemq:latest True unavailable False True
+  opentelemetry registry1.dso.mil/ironbank/opensource/opentelemetry/opentelemetry-collector:latest True unavailable True True
+  exim registry1.dso.mil/ironbank/security-compass/sd-elements/exim:latest False unavailable False True
+linux/amd64 51ee92e48c dc2c28a4fd 1 0 hybrid 1 classical 1 config files
+linux/amd64 8209a47c8a 562391bace 1 0 hybrid 1 classical 1 config files
+linux/amd64 9ad068009e 24ede2fedc 1 0 hybrid 1 classical 1 config files
+linux/amd64 ce08056805 0a19a8d025 1 1 hybrid 0 classical 1 config files
+linux/amd64 d1ba4aafff e39d0400c9 4 4 hybrid 0 classical 0 config files
+linux/amd64 fe48001e20 e147ea5bd2 1 0 hybrid 1 classical 1 config files
+linux/arm64 35ed0bf123 2275101773 1 1 hybrid 0 classical 1 config files
+linux/arm64 547a5c4bce 6c6e1fc47f 9 1 hybrid 8 classical 1 config files
+  alertmanager bitnamilegacy/alertmanager:latest False False False False
+  arangodb bitnamilegacy/arangodb:latest False True False False
+  dex bitnamilegacy/dex:latest True False True False
+  fluent bitnamilegacy/fluent-bit:latest False True False False
+  kafka bitnamilegacy/kafka:latest False False False False
+  opensearch bitnamilegacy/opensearch:latest False False False False
+  pushgateway bitnamilegacy/pushgateway:latest False False True False
+  scylladb bitnamilegacy/scylladb:latest False False False False
+  zookeeper bitnamilegacy/zookeeper:latest False False False False
+linux/arm64 57dd4c130e a18d32e9fd 2 1 hybrid 1 classical 1 config files
+  victoriametrics victoriametrics/victoria-metrics:latest True False True True
+  zabbix zabbix/zabbix-proxy-sqlite3:latest False True True True
+linux/arm64 6850b45c60 a21c7a427c 1 0 hybrid 1 classical 1 config files
+linux/arm64 74d73f8a6d 699d362147 4 2 hybrid 2 classical 1 config files
+  pulsar apachepulsar/pulsar:latest False False True True
+  arangodb arangodb:latest False False True True
+  dex dexidp/dex:latest True False True True
+  temporal temporalio/server:latest True False True True
+linux/arm64 7b23bf339e 322b1a55db 1 0 hybrid 1 classical 1 config files
+linux/arm64 932e085366 260d17c5fb 1 1 hybrid 0 classical 1 config files
+linux/arm64 9a3231f8b3 2abf208b7a 6 4 hybrid 2 classical 1 config files
+  neuvector registry1.dso.mil/ironbank/neuvector/neuvector/manager:latest False False False True
+  fluent registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:latest False True False True
+  loki registry1.dso.mil/ironbank/opensource/grafana/loki:latest True False True True
+  tempo registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.2 True False True True
+  alertmanager registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:latest True False True True
+  thanos registry1.dso.mil/ironbank/opensource/thanos/thanos:latest True False True True
+linux/arm64 a0867244ac 5626fa63f2 1 0 hybrid 1 classical 1 config files
+linux/arm64 a8b4483977 dfcf0d909d 1 0 hybrid 1 classical 1 config files
+linux/arm64 a92c8b3123 9c9ed2ec87 1 0 hybrid 1 classical 1 config files
+linux/arm64 b3b9a47953 809909371a 1 0 hybrid 1 classical 1 config files
+linux/arm64 b9398eca5e 09a28b8d2f 1 0 hybrid 1 classical 1 config files
+linux/arm64 c01593577a 87b12581c9 1 1 hybrid 0 classical 1 config files
+linux/arm64 c01593577a 87b12581c9 1 1 hybrid 0 classical 0 config files
+linux/arm64 cd89f6e6ee b27a239665 1 1 hybrid 0 classical 2 config files
+linux/arm64 e4a8742553 fa49b35ebd 1 0 hybrid 1 classical 1 config files
+linux/arm64 f901613b60 6df6c9ca3e 1 0 hybrid 1 classical 1 config files
+linux/arm64 fed3b3ab4e a9a5883c8a 1 1 hybrid 0 classical 1 config files
+linux/arm64 ff32868c17 90b9521a9b 1 0 hybrid 1 classical 1 config files
+('platform', 'ssl', 'crypto', 'config') eligible 54 groups 29 repeated images 32 mixed images 26 families 20 minimum errors 8
+Conditional win proportion 61.5%, exact 95% interval 31.6% to 86.1%
