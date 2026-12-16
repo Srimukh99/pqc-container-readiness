@@ -115,6 +115,20 @@ All rows are blind results from `python -m analysis.m9_score`, using the sealed 
 | Family sensitivity | +10.6 percentage points, leave-one-out +7.5 to +12.6 |
 | Observer coverage | 45 of 49 arm64 |
 
+## Independent reconstruction and post-hoc checks
+
+The primary score and original mechanism score remain as reported above. The following are additional analyses. Reproduce with `python3 analysis/m9_independent_audit.py` using Git history through d38f14e and `python3 evidence/loop3-m9-followup/check.py`. See `evidence/loop3-m9-followup/audit.txt` and `check.txt`.
+
+| Type | Scope | Result |
+|---|---|---|
+| Validation | Earlier mechanism matches excluding invisible calls | 38/42 with origin assigned, 34/38 after also excluding synthetic controls |
+| Descriptive | M9 observer | 45 completed, 8 assigned origin, 37 unobserved, 4 failed listener stages. Repeat P1 matched 48/48 jointly completed image/port pairs |
+| Descriptive | M9 mixed and hybrid-only offers | 38/67 completed hybrid alone, 36 selected hybrid in mixed. Hybrid alone completed on 44/82 classified listeners, 40 selected it in mixed and 4 took X25519. No mixed binary outcomes among 14 multi-listener images |
+| Validation | Targeted post-hoc Go 1.25.14 follow-up on exceptional listeners | 2 controls, 4 listeners, 16 fresh connections, 8 mixed X25519 and 8 hybrid-only X25519MLKEM768. Selected cases, outside M9 estimation |
+| Descriptive | Positive predictions | Layered 28 correct of 37 positives, library 31 of 46. Of 87 distinct digests, 67 passed P3 (49 native and 18 emulated) |
+| Post-hoc | Earlier C0 exposure | 29 same digests, 3 completed earlier P1. Excluding these 3 gives 47/60 vs 44/60. Excluding all 29 gives 27/35 vs 22/35 |
+| Post-hoc | Family sign flips | 7 better, 4 worse, 19 tied. Exact two-sided p = 0.139 versus library, 0.075 versus constant |
+
 ## Superseded numbers (kept so earlier statements can be traced)
 
 | Claim | Old number | Replaced by | Source |

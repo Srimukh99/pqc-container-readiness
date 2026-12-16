@@ -1,0 +1,37 @@
+Revision d38f14e9ee0ff30922564c0bc3c48f95862ee114
+C0 digest overlap, any / TLS status ok / completed primary 29 4 3
+Prior primary families ['couchbase', 'emqx', 'postfix']
+Eligibility by architecture Counter({('linux/arm64', 'True'): 49, ('linux/amd64', 'True'): 18, ('linux/arm64', 'False'): 11, ('linux/amd64', 'False'): 9})
+Endpoint classes Counter({'hybrid': 40, 'X25519': 31, 'P256': 7, 'accepts_only_when_forced_in_test': 4}) multi-listener images 14 mixed binary 0
+Completed observer jobs by origin Counter({'unobserved': 37, 'library_default': 3, 'legacy_ecdh': 2, 'app': 2, 'config': 1}) repeat port matches Counter({('P3', 'agree'): 54, ('P1', 'agree'): 48, ('P6', 'agree'): 29})
+M9 primary {'images': 67, 'answered': 62, 'v2': 48, 'comparator': 45, 'wins': 8, 'losses': 5, 'p': 0.5810546875, 'families': 30, 'better': 7, 'tied': 19, 'worse': 4, 'family_delta': 0.10555555555555556, 'exploratory_family_flip_p': 0.138671875}
+Always classical {'images': 67, 'answered': 62, 'v2': 48, 'comparator': 29, 'wins': 28, 'losses': 9, 'p': 0.0025632079923525453, 'families': 30, 'better': 13, 'tied': 10, 'worse': 7, 'family_delta': 0.23055555555555557, 'exploratory_family_flip_p': 0.07487869262695312}
+Exclude prior completed primary {'images': 64, 'answered': 60, 'v2': 47, 'comparator': 44, 'wins': 8, 'losses': 5, 'p': 0.5810546875, 'families': 29, 'better': 7, 'tied': 18, 'worse': 4, 'family_delta': 0.10919540229885058, 'exploratory_family_flip_p': 0.138671875}
+Exclude any prior C0 digest {'images': 38, 'answered': 35, 'v2': 27, 'comparator': 22, 'wins': 7, 'losses': 2, 'p': 0.1796875, 'families': 23, 'better': 6, 'tied': 16, 'worse': 1, 'family_delta': 0.2028985507246377, 'exploratory_family_flip_p': 0.03125}
+Exclude product families with a completed prior primary {'images': 61, 'answered': 58, 'v2': 47, 'comparator': 44, 'wins': 8, 'losses': 5, 'p': 0.5810546875, 'families': 27, 'better': 7, 'tied': 16, 'worse': 4, 'family_delta': 0.11728395061728394, 'exploratory_family_flip_p': 0.138671875}
+No prior C0 family among pinned digests {'images': 13, 'answered': 11, 'v2': 8, 'comparator': 5, 'wins': 4, 'losses': 1, 'p': 0.375, 'families': 8, 'better': 4, 'tied': 3, 'worse': 1, 'family_delta': 0.3958333333333333, 'exploratory_family_flip_p': 0.125}
+v2 prediction, observed hybrid Counter({(True, True): 28, (False, False): 20, (True, False): 9, (False, True): 5, (None, True): 3, (None, False): 2})
+library prediction, observed hybrid Counter({(True, True): 31, (True, False): 15, (False, False): 14, (None, True): 3, (None, False): 2, (False, True): 2})
+Family-level differences [('activemq', -1), ('alertmanager', 0), ('apisix', 0), ('arangodb', 0), ('cockroachdb', -1), ('couchbase', 0), ('dex', 1), ('emqx', 0), ('exim', 1), ('fluent', 1), ('jaeger', 0), ('kafka', 0), ('loki', 0), ('mimir', 0), ('neuvector', 1), ('opensearch', -1), ('opentelemetry', 0), ('postfix', 0), ('pulsar', 1), ('pushgateway', -1), ('rethinkdb', 0), ('scylladb', 1), ('surrealdb', 1), ('tempo', 0), ('temporal', 0), ('thanos', 0), ('vector', 0), ('victoriametrics', 0), ('zabbix', 0), ('zookeeper', 0)]
+Control and selection summary
+m9-controls-loop3.jsonl [('C0', 'ok', 4588, 29), ('C0', 'ok', 29, 29), ('C0', 'ok', 29, 29), ('C0', 'ok', None, 23), ('C0', 'ok', 4588, 29), ('C0', 'ok', 4588, 29)]
+m9-controls-negative.jsonl [('C0-neg-plain-http', 'no_tls_handshake', None, None), ('C0-neg-tls12-only', 'no_tls13', None, None), ('C0-neg-hang', 'timeout', None, None), ('C0-neg-exit', 'exited', None, None), ('C0-neg-client-cert', 'ok', 4588, 29)]
+Image offer matrix Counter({(True, True): 36, (False, False): 29, (False, True): 2})
+Listener offer matrix Counter({(4588, 4588): 40, (29, None): 31, (None, None): 7, (29, 4588): 4})
+Discordant listeners [('couchbase', 18091), ('couchbase', 18092), ('emqx', 8084), ('emqx', 8883)]
+Observer classifications Counter({'observed': 45, 'no_listener_after_restart': 3, 'no_listener_first_start': 1})
+Readiness checks
+v2 flagged hybrid 37 correct 28 false 9 unknown 5
+library flagged hybrid 46 correct 31 false 15 unknown 5
+P3 total / included / excluded 87 67 20
+Raw references 89
+First M9 wire UTC 2026-12-16T03:17:13+00:00
+Seal Git commit time 2026-12-15T20:27:29-06:00
+Confirmed list of distinct prior primary outcomes [('couchbase', 'sha256:41fa862e1cf0fd6614a72bdffdc5b3afeab2d56378edadc3d4bfccc2287a8bb1'), ('emqx', 'sha256:4337e8705d960d3b7d86506ef23332dab256b6bd165e664f3aad568b81d0826b'), ('postfix', 'sha256:38f86423e2c4398dc5d0d087059f171ab86826467668cefeaad346bfbddc3b08')]
+Completion checks passed
+Classified listeners accepting hybrid alone 44 of 82
+Exploratory primary family flip p rounded to three decimal places 0.139
+Family flip versus constant, rounded 0.075
+Earlier tracing (synthetic, assigned origin, match) Counter({(False, True, True): 34, (False, False, True): 5, (True, True, True): 4, (False, True, False): 4})
+All mechanism matches among origin-labelled records 38 of 42
+Non-synthetic mechanism matches among origin-labelled records 34 of 38
