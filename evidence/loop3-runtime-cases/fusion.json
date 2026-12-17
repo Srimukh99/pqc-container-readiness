@@ -1,0 +1,17 @@
+{
+  "family": "fusion",
+  "image": "ghcr.io/0x2e/fusion:latest@sha256:5470c6df6ff1f967fb4e5c9b36e9e8b0de070c51f08fc5e63de10c406af569d0",
+  "exe": "fusion/fusion",
+  "system": [
+    [
+      "usr/lib/libcrypto.so.3",
+      [
+        "3.3.2"
+      ]
+    ]
+  ],
+  "layered": true,
+  "library": false,
+  "sha256": "1cf92f1d1eb8b69bda8cf3ef556d9490e1879c04701e4198b216153776bac113",
+  "go": "go1.26.11"
+}

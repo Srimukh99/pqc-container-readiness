@@ -1,0 +1,26 @@
+{
+  "family": "openwa",
+  "image": "ghcr.io/rmyndharis/openwa:latest@sha256:ce0d479b42764ac02f00f8fc3d07448774392b23d12c820d58f2531d413961e9",
+  "exe": "usr/local/bin/node",
+  "system": [
+    [
+      "usr/lib/aarch64-linux-gnu/libcrypto.so.3",
+      [
+        "3.0.22"
+      ]
+    ]
+  ],
+  "layered": true,
+  "library": false,
+  "compiled_main": {
+    "sha256": "290e629d2acb1c937125ad02f698aba036bfe8967955a459e7381d906623d339",
+    "httpsOptions": false,
+    "NestFactory": true
+  },
+  "sha256": "1c6d564647e74cc38562d7d7b163a7bd81261a67a2adbe2b535129f0b560a7a4",
+  "node_runtime": {
+    "node": "22.24.0",
+    "openssl": "3.5.10",
+    "shared": false
+  }
+}

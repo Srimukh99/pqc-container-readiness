@@ -139,6 +139,12 @@ See evidence/loop3-library-identity/report.txt and verify.py. No change to M9 pr
 | Also regular openssl.cnf | 29 groups | 5 mixed groups containing 26 images, minimum 8 forced errors |
 | Conditional wins assuming independent pairs | 8 of 13 | 61.5%, exact 95% interval 31.6% to 86.1% |
 
+## Exploratory paired losses and runtime cases
+
+The frozen M9 common answers yield 7 false hybrid claims corrected and 1 introduced, plus 1 missed hybrid recovered and 4 introduced. The paired gain is 4.8 percentage points. The sample cost crossover is 0.50 with image weighting and 0.25 with equal family weights (evidence/loop3-runtime-cases/tradeoff.py and tradeoff.txt). No cost ratio was specified for a confirmatory test.
+
+Fusion (Go 1.26.11, system 3.3.2) and OpenWA (system 3.0.22, Node OpenSSL 3.5.10) are excluded examples from ongoing M10, without outcome labels. See evidence/loop3-runtime-cases, manuscript references 12 through 15 and the pinned source revisions.
+
 ## Superseded numbers (kept so earlier statements can be traced)
 
 | Claim | Old number | Replaced by | Source |

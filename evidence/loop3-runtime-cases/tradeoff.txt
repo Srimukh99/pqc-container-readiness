@@ -1,0 +1,6 @@
+both correct, both wrong, layered only, library only
+classical 29 13 8 7 1
+hybrid 33 27 1 1 4
+accuracy change 4.8 percentage points
+image threshold 0.50 leave one family out 0.20 to 0.67
+family threshold 0.25 leave one family out 0.14 to 0.33
