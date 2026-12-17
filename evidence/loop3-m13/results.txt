@@ -1,0 +1,8 @@
+step arm mixed_OpenSSL mixed_Go classical_control hybrid_only
+1 A 4588 4588 29 4588
+2 B 29 29 29 alert-40
+3 A 4588 4588 29 4588
+4 C 4588 4588 29 4588
+5 B 29 29 29 alert-40
+6 A 4588 4588 29 4588
+All 6 primary phases passed. Both clients agreed in 6 of 6. Classical controls passed in 6 of 6. Hybrid-only completed in 4 and returned alerts in 2.

@@ -145,6 +145,12 @@ The frozen M9 common answers yield 7 false hybrid claims corrected and 1 introdu
 
 Fusion (Go 1.26.11, system 3.3.2) and OpenWA (system 3.0.22, Node OpenSSL 3.5.10) are excluded examples from ongoing M10, without outcome labels. See evidence/loop3-runtime-cases, manuscript references 12 through 15 and the pinned source revisions.
 
+## M13 and exploratory false assurances
+
+Registered local synthetic Go 1.24 control (17f2099a08077f0ee15c83981cae0a71bea648f4). See evidence/loop3-m13/results.txt and verify.py. Six launches on one image. Both mixed clients agreed across all six, with hybrid on four and X25519 on the two disabled launches. P3 always chose X25519 and P6 returned alert 40 twice. No predictive sample increase.
+
+Exploratory M9 classical outcomes gave 7 corrected and 1 introduced false hybrid claims, two-sided exact paired p = 0.0703 (evidence/loop3-m13/false_assurance.py).
+
 ## Superseded numbers (kept so earlier statements can be traced)
 
 | Claim | Old number | Replaced by | Source |
