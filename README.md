@@ -1,6 +1,17 @@
 # Post-quantum key exchange in container images
 
-Does the server software in widely used container images actually negotiate hybrid post-quantum key exchange (X25519MLKEM768 for TLS; mlkem768x25519 or sntrup761x25519 for SSH)? And does a Cryptography Bill of Materials (CBOM) tell you?
+**[Findings](#findings) · [Evidence ledger](evidence/loop3-c2/CLAIMS.md) · [Reproduce the study](#run-it) · [Repository map](#repository-map)**
+
+A container can include a library that supports hybrid post-quantum key exchange. Does the server actually use it? This study compares what three cryptography bill of materials (CBOM) tools report with what servers negotiate in live connections.
+
+| Evidence | Question it answers |
+| --- | --- |
+| **Image inventory** | Which libraries and certificates did the scanner identify? |
+| **TLS 1.3 handshake** | Did the client and server agree on `X25519MLKEM768`? |
+| **SSH handshake** | Did they select a hybrid group such as `mlkem768x25519` or `sntrup761x25519`? |
+
+> **Key finding from the first two studies**  
+> None of the three tools reported which key exchange a server would negotiate. A missing inventory entry therefore leaves the runtime result unknown.
 
 This repository holds the measurement harness, the corpus rules, every raw result and the analysis code behind the paper *Post-quantum key exchange in container images: what CBOMs miss, and what their inventories already know* by Srimukh Yerneni (independent researcher, Austin, Texas). An arXiv preprint (cs.CR) is planned for late January 2027.
 
